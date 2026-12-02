@@ -1,10 +1,10 @@
 # FOODWISE UI/UX and Branding Specification
 
-> **Primary visual reference:** [UI Design Reference Guide](./UI_DESIGN_REFERENCE.md). Follow it alongside this screen inventory and the approved reference photos when those image files are available.
+> **Primary visual reference:** [Premium UI Reference v2](./UI_DESIGN_REFERENCE_V2.md). It supersedes the earlier first-pass SVG concepts in `ui-references/`. The v2 files are editable vector comps—not photographs or running-app screenshots.
 
 ## 1. Approved visual direction
 
-The owner selected a **Premium, Modern, iOS-inspired** visual direction based on the UI reference images shown in the planning conversation. These images are style references; they are not yet repository assets and must not be represented as shipped screens.
+The owner selected a **Premium, Modern, iOS-inspired** visual direction based on the UI reference images shown in the planning conversation. The v2 vector comps are committed in `docs/ui-final/`; they are design targets only and must not be represented as shipped screens or as photographic assets.
 
 ### Visual rules
 - Primary: forest green.
