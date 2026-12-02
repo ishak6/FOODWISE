@@ -25,14 +25,15 @@
 - [x] Identified USDA FDC CC0 candidate and API key/rate-limit requirements.
 - [x] Identified Open Food Facts ODbL/Database Contents License and CC BY-SA image terms and API constraints.
 - [x] Identified Bangladesh Food Composition Table 2013 PDF/XLSX through FAO.
-- [x] Identified FoodNetBD 2026 v1 (600 foods, 33 nutrient fields, bilingual names, declared CC BY 4.0); actual CSV audit and numeric coverage benchmark remain open.
+- [x] Identified FoodNetBD 2026 v1 (600 foods, 33 nutrient fields, bilingual names, declared CC BY 4.0); landing page inspected; actual CSV audit and numeric coverage benchmark remain open.
+- [x] Identified FoodBD 2025 image dataset (3,523 images, 67 categories, 1,837 nutrition-annotated images, declared CC BY 4.0); archive audit remains open.
 - [ ] Measure Bangladesh/South Asia food-data coverage and missing nutrient rates from the actual source files.
 - [ ] Complete item-level cookbook/open-license source audit and sample import.
 - [x] Reviewed ONNX Runtime Mobile availability at a high level.
 - [ ] Evaluate candidate model licenses, sizes, RAM/CPU and device performance.
 - [x] Documented privacy/data-minimization and PWA storage durability baseline.
 - [x] Documented Codex allergen baseline and conservative matching requirements.
-- [x] Located Bangladesh Packaged Food Labelling Regulations 2017 and BFSA 2023 draft list; authoritative Gazette/amendment/commencement review remains open.
+- [x] Verified Bangladesh Government Press Extraordinary Gazette archive entry dated 09-May-2017 for S.R.O. 93-Law/2017, Packaged Food Labelling Regulations 2017; amendment/current-status legal review remains open.
 - [ ] Audit Bangladesh allergen declarations and applicable rules against authoritative Gazette text and legal review.
 - [ ] Complete risk scoring and operating-cost analysis for external dependencies.
 
@@ -53,5 +54,6 @@
 | 2026-12-03 | Data rights audit and ADR candidates committed | Source obligations and open architecture decisions recorded |
 | 2026-12-03 | Privacy/allergen baseline and risk register committed | Safety/privacy requirements and major risks made traceable |
 | 2026-12-03 | FAO Bangladesh FCT and FoodNetBD records reviewed | Two Bangladesh-specific data candidates identified; source files still require audit |
-| 2026-12-03 | BFSA/FAOLEX regulation indexes reviewed | 2017 packaged-food labelling regulation identified; 2023 BFSA item explicitly listed as draft |
+| 2026-12-03 | Bangladesh Government Press Gazette archive and FAOLEX record inspected | Official 09-May-2017 Gazette entry confirmed; amendment/current-status review remains open |
+| 2026-12-03 | FoodNetBD and FoodBD Mendeley landing pages inspected | Candidate bilingual nutrition and meal-image datasets identified; binaries not yet downloaded or parsed |
 | 2026-12-03 | Execution environment inspected | Java/Node available; Android SDK, adb and Gradle absent; no Android build claimed |

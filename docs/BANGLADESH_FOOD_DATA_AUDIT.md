@@ -58,7 +58,15 @@ For every benchmark group report:
 
 Unknown nutrient values remain null/unknown. Never convert missing values to zero.
 
-## 3. Bangladesh packaged-food and allergen regulation
+### 1.4 FoodBD — Bangladesh meal-image dataset (2025)
+- Dataset: 3,523 smartphone-captured Bangladeshi meal images, polygon segmentation across 67 food categories; 1,837 images also include expert-estimated carbohydrate, protein, fat, fiber, calorie and glycemic-load annotations.
+- Declared license: CC BY 4.0.
+- Dataset page: https://data.mendeley.com/datasets/xh3ghf3jbg/1
+- DOI: https://doi.org/10.17632/xh3ghf3jbg.1
+- Use: candidate training/evaluation benchmark for Food Image Intelligence; not an authoritative nutrition source.
+- Validation required: inspect archive contents, annotation schema, train/test leakage, class balance, image quality, portion-size uncertainty, annotation methodology, label provenance, and licensing/attribution. Nutrition estimates are model/dataset annotations, not clinical measurements. Do not infer exact portion mass or nutrient quantity from image pixels without calibrated uncertainty.
+
+## 2. Bangladesh coverage benchmark — not yet measured
 - FAOLEX indexes Bangladesh's Packaged Food Labelling Regulations, S.R.O. No. 93-Law/2017 (dated 2017-04-19), covering general packaged-food labelling, nutrition declarations, traceability and packaged/processed foods containing allergenic or intolerance-producing ingredients.
 - Official BFSA page lists a 2023 packaged-food labelling regulation under **Draft Regulations for WTO Notification**. Treat it as a draft unless an authoritative Gazette/commencement source proves otherwise.
 - Source links:
@@ -76,3 +84,10 @@ Unknown nutrient values remain null/unknown. Never convert missing values to zer
 
 ## 5. M0 decision
 **Decision:** Bangladesh-specific food composition candidates are sufficiently identified to proceed with a controlled data-validation spike in a later milestone, but production ingestion is not approved yet. Numeric coverage, actual file integrity, legal text review and clinical-safety review remain open. Keep M0 open until these checks have evidence.
+
+
+## 6. New evidence added 2026-12-03
+- FoodNetBD landing page inspected: 600 rows × 56 columns, 33 nutrient fields, Bengali/English names, declared CC BY 4.0. File itself was not downloaded/parsed in this pass.
+- FoodBD landing page inspected: 3,523 images, 67 categories, 1,837 nutrition-annotated images, declared CC BY 4.0. Archive itself was not downloaded/parsed in this pass.
+- Bangladesh Government Press Gazette archive inspected: official 09-May-2017 entry for packaged-food labelling regulation, S.R.O. 93-Law/2017.
+- No numeric coverage/missingness results claimed; dataset binaries remain to be audited.

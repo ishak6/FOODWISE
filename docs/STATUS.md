@@ -7,8 +7,8 @@
 ## Current state
 - Requirements traceability: FW-01–FW-15 and cross-cutting requirements committed; all 15 modules remain in scope.
 - M0 feasibility: in progress. Official-source research, source rights audit, privacy/allergen baseline, risk register, Bangladesh food data and regulation source audit are committed.
-- Bangladesh nutrition candidates: FAO Food Composition Table for Bangladesh (2013 PDF/XLSX) and FoodNetBD 2026 v1 (600 foods; 33 nutrient fields; English/Bengali names; declared CC BY 4.0). Neither is approved for production ingestion until the source files and row-level quality/provenance are audited.
-- Bangladesh labelling law: 2017 packaged-food labelling regulation identified in FAOLEX; BFSA's 2023 packaged-food labelling item is listed as a draft. Gazette/amendment/commencement review is still required.
+- Bangladesh nutrition candidates: FAO Food Composition Table for Bangladesh (2013 PDF/XLSX) and FoodNetBD 2026 v1 (600 foods; 33 nutrient fields; English/Bengali names; declared CC BY 4.0). FoodBD 2025 is an image benchmark candidate (3,523 images; 67 categories; 1,837 nutrition-annotated images; declared CC BY 4.0). No dataset binary has yet been row-level/image-level audited; none is approved for production ingestion.
+- Bangladesh labelling law: Bangladesh Government Press archive confirms 09-May-2017 Gazette entry for S.R.O. 93-Law/2017, Packaged Food Labelling Regulations. Current amendment/commencement/legal review remains required.
 - Initial architecture options: ADR-001 through ADR-006 drafted as candidates; not final until M1 proof-of-concept.
 - Android: Kotlin + Jetpack Compose proposed. Website: React + TypeScript leading candidate. Shared domain boundary remains open.
 - Food data: USDA FDC and Open Food Facts remain supplementary candidates with different license/quality constraints.
@@ -24,7 +24,8 @@
 3. Added data source/content rights audit and M1 architecture decision candidates.
 4. Added privacy, Android permissions, PWA storage durability and Codex-based allergen baseline.
 5. Added initial project risk register.
-6. Reviewed FAO's Bangladesh FCT 2013 PDF/XLSX record and FoodNetBD 2026 v1 metadata/license.
+6. Reviewed FAO's Bangladesh FCT 2013 PDF/XLSX record, FoodNetBD 2026 v1 metadata/license, and FoodBD 2025 image dataset metadata/license.
+7. Verified the Bangladesh Government Press 09-May-2017 Extraordinary Gazette archive entry for S.R.O. 93-Law/2017.
 7. Reviewed Bangladesh packaged-food labelling regulation index and BFSA's 2023 draft list.
 8. Inspected local build environment; Android toolchain is absent here.
 9. Re-fetched committed files from GitHub to verify publication.
