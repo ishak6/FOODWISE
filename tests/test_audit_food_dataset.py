@@ -1,0 +1,41 @@
+import csv
+import tempfile
+import unittest
+from pathlib import Path
+
+from audit_food_dataset import audit
+
+
+class FoodDatasetAuditTests(unittest.TestCase):
+    def test_reports_shape_missing_values_and_bengali_unicode(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.csv"
+            with path.open("w", encoding="utf-8", newline="") as f:
+                writer = csv.DictWriter(f, fieldnames=["English Name", "Bengali Name", "Protein (g)", "Source Citation"])
+                writer.writeheader()
+                writer.writerow({"English Name": "Rice, raw", "Bengali Name": "চাল", "Protein (g)": "7.1", "Source Citation": "FCTB"})
+                writer.writerow({"English Name": "Lentil, raw", "Bengali Name": "মসুর ডাল", "Protein (g)": "", "Source Citation": "IFCT"})
+            result = audit(path)
+            self.assertEqual(result["rows"], 2)
+            self.assertEqual(result["columns"], 4)
+            self.assertEqual(result["missing_by_column"]["Protein (g)"], 1)
+            self.assertEqual(result["name_quality"]["bengali_unicode_rows"], 2)
+            self.assertEqual(result["provenance_columns_detected"], ["Source Citation"])
+            self.assertFalse(result["shape_matches_description"])
+
+    def test_flags_duplicate_names_and_negative_numeric_candidates(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.csv"
+            with path.open("w", encoding="utf-8", newline="") as f:
+                writer = csv.DictWriter(f, fieldnames=["English Name", "Bengali Name", "Iron mg", "Source"])
+                writer.writeheader()
+                writer.writerow({"English Name": "Rice", "Bengali Name": "ভাত", "Iron mg": "-1", "Source": "A"})
+                writer.writerow({"English Name": " rice ", "Bengali Name": "ভাত", "Iron mg": "2", "Source": "B"})
+            result = audit(path)
+            self.assertEqual(result["name_quality"]["duplicate_english_normalized_values"], 1)
+            self.assertEqual(result["name_quality"]["duplicate_bengali_values"], 1)
+            self.assertEqual(result["suspicious_negative_values"]["Iron mg"], 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
