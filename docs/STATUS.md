@@ -15,7 +15,8 @@
 - Recipe content: title/edition-level rights audit required; no bulk cookbook ingestion approved.
 - Safety/privacy: local-first, consent, data minimization and conservative allergen matching requirements documented; legal review remains open.
 - UI/UX: premium iOS-inspired forest-green/cream direction documented; six SVG design comps committed, not running-app screenshots.
-- Build environment: current container has Java 21 and Node 22/npm, but no Gradle, Android SDK or adb. Android build/run cannot be truthfully claimed from this container; a GitHub Actions runner must be validated for Android builds.\n- M0 data validation tooling: deterministic CSV audit CLI, two unit-test cases and a GitHub Actions workflow are committed. No successful Actions run is visible yet; source CSV/XLSX files still need to be acquired and audited.
+- Build environment: current container has Java 21 and Node 22/npm, but no Gradle, Android SDK or adb. Android build/run cannot be truthfully claimed from this container; a GitHub Actions runner must be validated for Android builds.
+- M0 data validation tooling: deterministic CSV audit CLI, two unit-test cases and a GitHub Actions workflow are committed. No successful Actions run is visible yet; source CSV/XLSX files still need to be acquired and audited.
 - Source implementation: not started. APK not built. Website not deployed. CI/tests not established.
 
 ## Work log — 2026-12-03
