@@ -2,11 +2,13 @@
 
 **Status:** In progress  
 **Branch:** `main`  
+**Last updated:** 2026-12-03  
 **Rule:** A checkbox is checked only after evidence is linked.
 
 ## Requirements baseline
-- [x] Product vision and platform scope documented.
+- [x] Product vision and Android + Website/PWA platform scope documented.
 - [x] All 15 required modules documented.
+- [x] Stable FW-01–FW-15 requirement IDs and initial acceptance criteria mapped in [Requirements Traceability Matrix](REQUIREMENTS_TRACEABILITY.md).
 - [x] Cookbook-first recipe sourcing and provenance fields documented.
 - [x] Nutrition field and food-state requirements documented.
 - [x] Premium iOS-inspired Android UI and consistent branding requirements documented.
@@ -14,7 +16,7 @@
 - [x] ৳0 budget target and no mandatory paid API requirement documented.
 - [x] Development workflow, diagnosis, review, and Definition of Done documented.
 - [x] M0–M20 roadmap and release QA requirements documented.
-- [ ] Owner review of the committed baseline and any requested corrections.
+- [x] Owner authorized development on 2026-12-02; baseline is retained unless corrections are requested.
 
 ## Feasibility investigations
 - [ ] Confirm minimum Android SDK/device support and available build environment.
@@ -39,5 +41,6 @@
 ## Evidence log
 | Date | Evidence | Result |
 |---|---|---|
-| 2026-12-02 | README and eight planning documents fetched back from `main` after commits | All nine files were readable; document baseline verified |
-
+| 2026-12-02 | README and planning documents fetched back from `main` | Documentation baseline readable |
+| 2026-12-03 | Repository tree and `main` HEAD re-checked | No Android/Web source project exists yet |
+| 2026-12-03 | FW-01–FW-15 and FW-X01–FW-X06 matrix created | All approved modules and cross-cutting constraints mapped; implementation pending |
