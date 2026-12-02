@@ -17,19 +17,23 @@
 
 ## Feasibility investigations
 - [ ] Confirm target Android OS/device range and actual build runner availability.
+- [x] Local execution environment inspected: Java 21 and Node 22/npm available; Gradle, Android SDK, adb and Android environment variables are absent. Android builds cannot run in this container; validate GitHub Actions runner capability before selecting CI as the authoritative Android build runner.
 - [x] Reviewed official Compose setup and compiler configuration.
 - [x] Reviewed AGP/Gradle compatibility; exact project toolchain lock pending.
 - [x] Reviewed Kotlin Multiplatform maturity; Compose Web suitability remains unproven.
 - [x] Reviewed GitHub Pages static-hosting limits; persistent backend not included.
 - [x] Identified USDA FDC CC0 candidate and API key/rate-limit requirements.
 - [x] Identified Open Food Facts ODbL/Database Contents License and CC BY-SA image terms and API constraints.
-- [ ] Measure Bangladesh/South Asia food-data coverage and missing nutrient rates.
+- [x] Identified Bangladesh Food Composition Table 2013 PDF/XLSX through FAO.
+- [x] Identified FoodNetBD 2026 v1 (600 foods, 33 nutrient fields, bilingual names, declared CC BY 4.0); actual CSV audit and numeric coverage benchmark remain open.
+- [ ] Measure Bangladesh/South Asia food-data coverage and missing nutrient rates from the actual source files.
 - [ ] Complete item-level cookbook/open-license source audit and sample import.
 - [x] Reviewed ONNX Runtime Mobile availability at a high level.
 - [ ] Evaluate candidate model licenses, sizes, RAM/CPU and device performance.
 - [x] Documented privacy/data-minimization and PWA storage durability baseline.
 - [x] Documented Codex allergen baseline and conservative matching requirements.
-- [ ] Audit Bangladesh food-label/allergen rules and authoritative local sources.
+- [x] Located Bangladesh Packaged Food Labelling Regulations 2017 and BFSA 2023 draft list; authoritative Gazette/amendment/commencement review remains open.
+- [ ] Audit Bangladesh allergen declarations and applicable rules against authoritative Gazette text and legal review.
 - [ ] Complete risk scoring and operating-cost analysis for external dependencies.
 
 ## M0 exit criteria
@@ -48,3 +52,6 @@
 | 2026-12-03 | Official Android/Kotlin/AGP, Pages, USDA, OFF and ONNX docs reviewed | Initial feasibility evidence recorded |
 | 2026-12-03 | Data rights audit and ADR candidates committed | Source obligations and open architecture decisions recorded |
 | 2026-12-03 | Privacy/allergen baseline and risk register committed | Safety/privacy requirements and major risks made traceable |
+| 2026-12-03 | FAO Bangladesh FCT and FoodNetBD records reviewed | Two Bangladesh-specific data candidates identified; source files still require audit |
+| 2026-12-03 | BFSA/FAOLEX regulation indexes reviewed | 2017 packaged-food labelling regulation identified; 2023 BFSA item explicitly listed as draft |
+| 2026-12-03 | Execution environment inspected | Java/Node available; Android SDK, adb and Gradle absent; no Android build claimed |
