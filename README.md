@@ -40,3 +40,7 @@ See [M0–M20 Roadmap](docs/ROADMAP.md). Current state and next steps are in [ST
 
 ## Build status
 No APK, production Website, or runtime verification is claimed by this documentation baseline. Setup and build instructions will be added after the M1/M3 technology and project setup decisions are verified.
+
+
+## Photo UI reference
+- [Six-screen FOODWISE UI photo reference (JPG)](docs/ui-photo-reference/foodwise-all-six-screens.jpg)
