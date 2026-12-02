@@ -12,6 +12,21 @@ The user previously shared UI reference photos in ChatGPT and asked that they gu
 
 Use the reference photos as visual guidance, not as permission to copy third-party branding, proprietary assets, or copyrighted photography.
 
+## 1A. Repository visual mockup references
+
+The following original FOODWISE screen mockups were created for this project and committed as SVG image assets. They are the working visual references for implementation; they are not screenshots of a running build and do not replace final in-app screenshot QA.
+
+| Screen | Repository image |
+|---|---|
+| Home Dashboard | [home-dashboard.svg](./ui-references/home-dashboard.svg) |
+| Recipe Library | [recipe-library.svg](./ui-references/recipe-library.svg) |
+| Smart Meal Planner | [meal-planner.svg](./ui-references/meal-planner.svg) |
+| Nutrition Dashboard | [nutrition-dashboard.svg](./ui-references/nutrition-dashboard.svg) |
+| Smart Grocery Manager | [grocery-manager.svg](./ui-references/grocery-manager.svg) |
+| FOODWISE AI Assistant | [ai-assistant.svg](./ui-references/ai-assistant.svg) |
+
+These SVGs are editable vector mockups with illustrative food symbols, not photographic food assets. Use them to guide layout, hierarchy, spacing, colors, and navigation. Replace illustrative food symbols with properly licensed or original food photography during asset production. Preserve the locked visual direction below.
+
 ## 2. Locked visual direction
 
 - Premium, modern, iOS-inspired interface.
