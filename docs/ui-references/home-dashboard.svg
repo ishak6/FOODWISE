@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" role="img" aria-label="FOODWISE Home Dashboard UI reference mockup">
+<title>FOODWISE — Home Dashboard UI Reference</title>
+<defs><style>
+.bg{fill:#F7F5EF}.card{fill:#FFFFFF;stroke:#E9E5DC;stroke-width:1}.white{fill:#FFFFFF}.mint{fill:#D9E9D9}.dark{fill:#183D31}.section{font:700 19px Arial,sans-serif;fill:#183D31}.label{font:700 13px Arial,sans-serif;fill:#244638}.muted{font:12px Arial,sans-serif;fill:#78857C}.small{font:10px Arial,sans-serif;letter-spacing:1.4px}.big{font:700 22px Arial,sans-serif}.metric{font:700 22px Arial,sans-serif;fill:#174C3B}.tiny{font:10px Arial,sans-serif;fill:#78857C}
+</style></defs>
+<rect width="390" height="844" class="bg"/>
+<text x="24" y="42" font-family="Arial" font-size="12" font-weight="700" fill="#174C3B">9:41</text><text x="312" y="42" font-family="Arial" font-size="11" fill="#174C3B">●●●  ▰</text>
+<text x="24" y="82" font-family="Arial" font-size="24" font-weight="700" fill="#174C3B">FOODWISE</text><circle cx="345" cy="74" r="19" fill="#E7EDE3"/><text x="336" y="80" font-size="16">☻</text>
+
+    <rect x="24" y="118" width="342" height="150" rx="22" fill="#174C3B"/><text x="46" y="158" class="white small">GOOD MORNING</text><text x="46" y="190" class="white big">Eat well, live well.</text><text x="46" y="222" class="mint">Your daily food overview</text><circle cx="316" cy="183" r="36" fill="#D9A85B"/><text x="294" y="194" font-size="31">🥑</text>
+    <text x="26" y="310" class="section">Today at a glance</text>
+    <g><rect x="24" y="330" width="160" height="94" rx="17" class="card"/><text x="42" y="360" class="muted">Calories</text><text x="42" y="397" class="metric">1,240</text><text x="122" y="397" class="muted">/ 2,000</text></g>
+    <g><rect x="202" y="330" width="164" height="94" rx="17" class="card"/><text x="220" y="360" class="muted">Protein</text><text x="220" y="397" class="metric">62 g</text><text x="287" y="397" class="muted">today</text></g>
+    <text x="26" y="472" class="section">Today's meals</text>
+    <rect x="24" y="490" width="342" height="86" rx="17" class="card"/><circle cx="70" cy="533" r="29" fill="#E9C98B"/><text x="51" y="543" font-size="25">🥣</text><text x="116" y="525" class="label">Breakfast</text><text x="116" y="550" class="muted">Oats, banana &amp; milk</text><text x="310" y="540" class="label">380 kcal</text>
+    <rect x="24" y="590" width="342" height="86" rx="17" class="card"/><circle cx="70" cy="633" r="29" fill="#D8A66C"/><text x="51" y="643" font-size="25">🥗</text><text x="116" y="625" class="label">Lunch</text><text x="116" y="650" class="muted">Rice, lentils &amp; vegetables</text><text x="310" y="640" class="label">520 kcal</text>
+    <rect x="24" y="696" width="342" height="1" fill="#E5E1D8"/>
+  
+<rect x="0" y="752" width="390" height="92" fill="#FFFFFF" stroke="#E9E5DC"/>
+<g font-family="Arial" font-size="10" text-anchor="middle" fill="#718076"><text x="39" y="785" font-size="18">⌂</text><text x="39" y="805">Home</text><text x="117" y="785" font-size="18">▤</text><text x="117" y="805">Recipes</text><text x="195" y="785" font-size="18">▦</text><text x="195" y="805">Plan</text><text x="273" y="785" font-size="18">◉</text><text x="273" y="805">Nutrition</text><text x="351" y="785" font-size="18">☰</text><text x="351" y="805">More</text></g>
+<rect x="139" y="829" width="112" height="4" rx="2" fill="#183D31"/>
+</svg>
