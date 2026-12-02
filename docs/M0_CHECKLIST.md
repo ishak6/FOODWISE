@@ -20,9 +20,9 @@
 
 ## Feasibility investigations
 - [ ] Confirm minimum Android SDK/device support and available build environment.
-- [ ] Verify Kotlin/Compose/KMP/Web framework compatibility with current official documentation.
-- [ ] Select Android/Web shared-code boundaries; document trade-offs.
-- [ ] Evaluate PWA static hosting and realistic zero-cost backend options; record quotas and limitations.
+- [x] Initial official documentation review completed for Compose setup and Kotlin web target stability; final toolchain compatibility lock remains open.
+- [ ] Select Android/Web shared-code boundaries; document trade-offs and proof-of-concept.
+- [x] GitHub Pages static-hosting limits reviewed; backend/sync strategy remains open.
 - [ ] Audit candidate food/nutrition dataset licenses, attribution, API terms, coverage, and update policy.
 - [ ] Audit cookbook source discovery, public-domain status, open-license terms, and permission workflow.
 - [ ] Evaluate on-device AI model licenses, download sizes, memory/CPU requirements, and supported devices.
@@ -32,8 +32,8 @@
 - [ ] Identify technical, legal, data-quality, cost, and operational risks.
 
 ## M0 exit criteria
-- [ ] Every requirement has an identifier and traceable acceptance criteria.
-- [ ] Feasibility findings and source links are recorded.
+- [x] Every requirement has an identifier and initial traceable acceptance criteria.
+- [ ] Feasibility findings and source links are complete for all major dependencies and data sources.
 - [ ] Open decisions have options, trade-offs, and owner decision points.
 - [ ] No unapproved feature removal or hidden scope reduction.
 - [ ] M0 review completed; M1 architecture inputs are ready.
@@ -44,3 +44,4 @@
 | 2026-12-02 | README and planning documents fetched back from `main` | Documentation baseline readable |
 | 2026-12-03 | Repository tree and `main` HEAD re-checked | No Android/Web source project exists yet |
 | 2026-12-03 | FW-01–FW-15 and FW-X01–FW-X06 matrix created | All approved modules and cross-cutting constraints mapped; implementation pending |
+| 2026-12-03 | Official Android/Kotlin, GitHub Pages, USDA and Open Food Facts documentation reviewed | Initial framework, hosting and data-license evidence recorded in [FEASIBILITY_RESEARCH.md](FEASIBILITY_RESEARCH.md) |
