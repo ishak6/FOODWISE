@@ -1,5 +1,7 @@
 # FOODWISE UI/UX and Branding Specification
 
+> **Primary visual reference:** [UI Design Reference Guide](./UI_DESIGN_REFERENCE.md). Follow it alongside this screen inventory and the approved reference photos when those image files are available.
+
 ## 1. Approved visual direction
 
 The owner selected a **Premium, Modern, iOS-inspired** visual direction based on the UI reference images shown in the planning conversation. These images are style references; they are not yet repository assets and must not be represented as shipped screens.
