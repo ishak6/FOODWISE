@@ -27,7 +27,7 @@
 - [x] Identified Bangladesh Food Composition Table 2013 PDF/XLSX through FAO.
 - [x] Identified FoodNetBD 2026 v1 (600 foods, 33 nutrient fields, bilingual names, declared CC BY 4.0); landing page inspected; actual CSV audit and numeric coverage benchmark remain open.
 - [x] Identified FoodBD 2025 image dataset (3,523 images, 67 categories, 1,837 nutrition-annotated images, declared CC BY 4.0); archive audit remains open.
-- [ ] Measure Bangladesh/South Asia food-data coverage and missing nutrient rates from the actual source files.
+- [ ] Measure Bangladesh/South Asia food-data coverage and missing nutrient rates from the actual source files.\n- [x] Create a deterministic CSV audit CLI, unit-test cases and GitHub Actions workflow for repeatable dataset validation.\n- [ ] Obtain publisher source CSV/XLSX files and run the audit; CI execution is not yet observed.
 - [ ] Complete item-level cookbook/open-license source audit and sample import.
 - [x] Reviewed ONNX Runtime Mobile availability at a high level.
 - [ ] Evaluate candidate model licenses, sizes, RAM/CPU and device performance.
@@ -56,4 +56,4 @@
 | 2026-12-03 | FAO Bangladesh FCT and FoodNetBD records reviewed | Two Bangladesh-specific data candidates identified; source files still require audit |
 | 2026-12-03 | Bangladesh Government Press Gazette archive and FAOLEX record inspected | Official 09-May-2017 Gazette entry confirmed; amendment/current-status review remains open |
 | 2026-12-03 | FoodNetBD and FoodBD Mendeley landing pages inspected | Candidate bilingual nutrition and meal-image datasets identified; binaries not yet downloaded or parsed |
-| 2026-12-03 | Execution environment inspected | Java/Node available; Android SDK, adb and Gradle absent; no Android build claimed |
+| 2026-12-03 | Execution environment inspected | Java/Node available; Android SDK, adb and Gradle absent; no Android build claimed |\n| 2026-12-03 | Food dataset audit CLI, unit tests and GitHub Actions workflow committed | Tooling published; real source-file audit and CI run still pending |

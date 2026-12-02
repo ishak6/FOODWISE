@@ -15,7 +15,7 @@
 - Recipe content: title/edition-level rights audit required; no bulk cookbook ingestion approved.
 - Safety/privacy: local-first, consent, data minimization and conservative allergen matching requirements documented; legal review remains open.
 - UI/UX: premium iOS-inspired forest-green/cream direction documented; six SVG design comps committed, not running-app screenshots.
-- Build environment: current container has Java 21 and Node 22/npm, but no Gradle, Android SDK or adb. Android build/run cannot be truthfully claimed from this container; a GitHub Actions runner must be validated for Android builds.
+- Build environment: current container has Java 21 and Node 22/npm, but no Gradle, Android SDK or adb. Android build/run cannot be truthfully claimed from this container; a GitHub Actions runner must be validated for Android builds.\n- M0 data validation tooling: deterministic CSV audit CLI, two unit-test cases and a GitHub Actions workflow are committed. No successful Actions run is visible yet; source CSV/XLSX files still need to be acquired and audited.
 - Source implementation: not started. APK not built. Website not deployed. CI/tests not established.
 
 ## Work log — 2026-12-03
@@ -31,7 +31,7 @@
 9. Re-fetched committed files from GitHub to verify publication.
 
 ## Next gates — M0 remains open
-1. Obtain and audit actual Bangladesh FCT XLSX and FoodNetBD CSV; calculate food-group coverage and per-nutrient missingness.
+1. Obtain and audit actual Bangladesh FCT XLSX and FoodNetBD CSV with the committed audit harness; calculate food-group coverage and per-nutrient missingness.
 2. Complete item-level cookbook/open-license source audit and a lawful sample import.
 3. Verify authoritative Bangladesh Gazette text, amendments and commencement status for labelling/allergen rules.
 4. Evaluate offline model license, artifact size and target-device runtime feasibility.
