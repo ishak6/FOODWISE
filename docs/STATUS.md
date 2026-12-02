@@ -5,32 +5,29 @@
 **Working branch:** main
 
 ## Current state
-- M0 documentation baseline: committed and readable from `main`.
-- Requirements traceability: initial FW-01–FW-15 and cross-cutting FW-X01–FW-X06 matrix committed; implementation/test links remain pending.
-- M0 feasibility: in progress; initial official-source research is recorded in [M0 Feasibility Research](FEASIBILITY_RESEARCH.md).
-- Product scope: all 15 modules remain required; see [Product Specification](PRODUCT_SPEC.md) and [Requirements Traceability Matrix](REQUIREMENTS_TRACEABILITY.md).
-- Work rules: active; milestones must pass their gates and no build/test/runtime claim is made without evidence.
-- Android baseline: Kotlin + Jetpack Compose remains the approved product direction; exact SDK/toolchain lock is pending.
-- Web baseline: responsive PWA remains required; React + TypeScript is the leading candidate, but final M1 decision is pending.
-- Shared logic: KMP vs language-neutral contracts remains open pending a proof-of-concept.
-- Data: USDA FoodData Central is a CC0 candidate with requested attribution; Open Food Facts has ODbL/Database Contents License and CC BY-SA image obligations. Dataset audit remains pending.
-- UI/UX direction: premium iOS-inspired forest-green/cream visual language documented; six SVG design references are committed under `docs/ui-final/`. These are design comps, not running-app screenshots.
-- Source implementation: not started. Recent commits are M0 planning/research only.
-- APK: not built. Website: not deployed. Automated tests/CI: not established. Runtime screenshots: not available.
+- Requirements traceability: FW-01–FW-15 and cross-cutting requirements committed.
+- M0 feasibility: in progress; framework, hosting, AI-runtime and data-license research is recorded in FEASIBILITY_RESEARCH.md and DATA_SOURCE_AUDIT.md.
+- Initial architecture options: ADR-001 through ADR-006 drafted as candidates; not final and not yet backed by project proof-of-concept.
+- Android: Kotlin + Jetpack Compose proposed.
+- Website: React + TypeScript proposed as leading candidate; Compose Web remains subject to maturity/proof-of-concept.
+- Shared domain: language-neutral contracts first is a proposed low-risk approach; KMP remains open pending interop experiment.
+- Data: USDA FDC and Open Food Facts are candidates with different license and quality constraints. Recipe rights require title/edition-level review.
+- UI/UX: premium iOS-inspired forest-green/cream direction documented; six SVG design comps committed. They are not running-app screenshots.
+- Source implementation: not started. APK not built. Website not deployed. CI/tests not established.
 
-## Work started — 2026-12-03
-1. Re-checked repository permissions, `main` HEAD, root tree and existing documentation.
-2. Confirmed there is no Android or Web source project in the current repository tree.
-3. Added stable requirement IDs for all 15 modules and cross-cutting constraints.
-4. Recorded initial official-source research for Compose, Kotlin web stability, GitHub Pages and food-data licensing.
-5. Kept implementation behind M0/M1/M2 gates as required by the committed working agreement.
+## Work log — 2026-12-03
+1. Re-checked main and committed requirement traceability.
+2. Added official-source feasibility notes for Android Compose, Kotlin web maturity, GitHub Pages, ONNX Runtime Mobile and food data APIs.
+3. Added data source/content rights audit.
+4. Drafted six M1 architecture decision candidates.
+5. Re-fetch committed files to verify publication.
 
-## Next execution gates
-1. Complete remaining M0 feasibility investigations and evidence.
-2. Close M1 architecture decisions with ADRs and verified dependency/version choices.
-3. Complete M2 design system and screen flows using approved references.
-4. Start M3 project setup: native Android + responsive PWA scaffold, reproducible CI and baseline tests.
-5. Continue M4–M20 with build/run and QA gates.
+## Next gates
+1. Complete M0 device/toolchain, representative dataset, cookbook sample, privacy and allergen taxonomy investigations.
+2. Close M0 with source-backed feasibility and owner-visible decisions.
+3. Run M1 proof-of-concepts and finalize architecture ADRs.
+4. Complete M2 screen flows/design tokens; then begin M3 app/PWA scaffold and CI.
+5. Continue M4–M20 with build, test and runtime evidence at each gate.
 
-## Evidence policy
-A planning document, generated mockup or source-code commit is not proof of a working feature. APK installation, real-device UI checks, browser tests, screenshots and logs must be linked only after they actually exist.
+## Truthful delivery status
+No application code, APK, deployed website, automated test run or runtime screenshot is claimed yet. Current commits are planning/research artifacts only.

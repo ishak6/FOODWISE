@@ -1,47 +1,48 @@
 # M0 — Requirements & Feasibility Checklist
 
 **Status:** In progress  
-**Branch:** `main`  
-**Last updated:** 2026-12-03  
-**Rule:** A checkbox is checked only after evidence is linked.
+**Branch:** main  
+**Last updated:** 2026-12-03
 
 ## Requirements baseline
-- [x] Product vision and Android + Website/PWA platform scope documented.
-- [x] All 15 required modules documented.
-- [x] Stable FW-01–FW-15 requirement IDs and initial acceptance criteria mapped in [Requirements Traceability Matrix](REQUIREMENTS_TRACEABILITY.md).
-- [x] Cookbook-first recipe sourcing and provenance fields documented.
-- [x] Nutrition field and food-state requirements documented.
-- [x] Premium iOS-inspired Android UI and consistent branding requirements documented.
-- [x] Guest Mode, optional account, and optional cloud sync policy documented.
-- [x] ৳0 budget target and no mandatory paid API requirement documented.
-- [x] Development workflow, diagnosis, review, and Definition of Done documented.
-- [x] M0–M20 roadmap and release QA requirements documented.
-- [x] Owner authorized development on 2026-12-02; baseline is retained unless corrections are requested.
+- [x] Product vision and Android + Website/PWA scope documented.
+- [x] All 15 modules retained.
+- [x] Stable FW-01–FW-15 requirement IDs and acceptance criteria mapped.
+- [x] Cookbook-first sourcing and provenance documented.
+- [x] Nutrition fields, food states and unknown-value policy documented.
+- [x] Premium iOS-inspired UI and brand requirements documented.
+- [x] Guest Mode, optional account and optional sync documented.
+- [x] ৳0 target and no mandatory paid API requirement documented.
+- [x] Development rules, Diagnose process, Definition of Done and M0–M20 roadmap documented.
 
 ## Feasibility investigations
-- [ ] Confirm minimum Android SDK/device support and available build environment.
-- [x] Initial official documentation review completed for Compose setup and Kotlin web target stability; final toolchain compatibility lock remains open.
-- [ ] Select Android/Web shared-code boundaries; document trade-offs and proof-of-concept.
-- [x] GitHub Pages static-hosting limits reviewed; backend/sync strategy remains open.
-- [ ] Audit candidate food/nutrition dataset licenses, attribution, API terms, coverage, and update policy.
-- [ ] Audit cookbook source discovery, public-domain status, open-license terms, and permission workflow.
-- [ ] Evaluate on-device AI model licenses, download sizes, memory/CPU requirements, and supported devices.
-- [ ] Evaluate image recognition feasibility and estimate uncertainty.
-- [ ] Define privacy/data retention and online AI consent requirements.
-- [ ] Define food allergen taxonomy and deterministic matching requirements.
-- [ ] Identify technical, legal, data-quality, cost, and operational risks.
+- [ ] Confirm target Android OS/device range and actual build runner availability.
+- [x] Reviewed official Compose setup and compiler configuration.
+- [x] Reviewed AGP/Gradle compatibility; exact project toolchain lock pending.
+- [x] Reviewed Kotlin Multiplatform maturity; Compose Web suitability remains unproven.
+- [x] Reviewed GitHub Pages static-hosting limits; persistent backend not included.
+- [x] Identified USDA FDC CC0 candidate, API key requirement and published rate limit.
+- [x] Identified Open Food Facts ODbL/Database Contents License and CC BY-SA image terms, quality caveats and API limits.
+- [ ] Measure Bangladesh/South Asia food-data coverage and missing nutrient rates.
+- [ ] Complete item-level cookbook/open-license source audit and sample import.
+- [x] Reviewed ONNX Runtime Mobile availability and model/device constraints at a high level.
+- [ ] Evaluate candidate model licenses, binary sizes, RAM/CPU and device performance.
+- [ ] Define privacy retention, consent and online AI data-flow policy.
+- [ ] Define allergen taxonomy and deterministic matching rules with authoritative references.
+- [ ] Complete risk register and operating-cost analysis for external dependencies.
 
 ## M0 exit criteria
-- [x] Every requirement has an identifier and initial traceable acceptance criteria.
-- [ ] Feasibility findings and source links are complete for all major dependencies and data sources.
-- [ ] Open decisions have options, trade-offs, and owner decision points.
-- [ ] No unapproved feature removal or hidden scope reduction.
-- [ ] M0 review completed; M1 architecture inputs are ready.
+- [x] Every product module has a stable ID and initial acceptance criteria.
+- [ ] All major technical/data dependencies have source-backed feasibility findings.
+- [ ] Open decisions and trade-offs are recorded with owner decision points.
+- [ ] M0 review confirms no scope loss and readiness for M1.
+- [ ] M0 formally closed.
 
 ## Evidence log
 | Date | Evidence | Result |
 |---|---|---|
-| 2026-12-02 | README and planning documents fetched back from `main` | Documentation baseline readable |
-| 2026-12-03 | Repository tree and `main` HEAD re-checked | No Android/Web source project exists yet |
-| 2026-12-03 | FW-01–FW-15 and FW-X01–FW-X06 matrix created | All approved modules and cross-cutting constraints mapped; implementation pending |
-| 2026-12-03 | Official Android/Kotlin, GitHub Pages, USDA and Open Food Facts documentation reviewed | Initial framework, hosting and data-license evidence recorded in [FEASIBILITY_RESEARCH.md](FEASIBILITY_RESEARCH.md) |
+| 2026-12-02 | Baseline docs fetched from main | Baseline readable |
+| 2026-12-03 | Repository tree and branch inspected | No Android/Web source project or CI yet |
+| 2026-12-03 | Requirement matrix committed | All 15 modules mapped |
+| 2026-12-03 | Official Android/Kotlin/AGP, Pages, USDA, OFF and ONNX docs reviewed | Initial feasibility evidence recorded |
+| 2026-12-03 | Data rights audit and ADR candidates committed | Source obligations and open architecture decisions recorded |
