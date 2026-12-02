@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" role="img" aria-label="FOODWISE FOODWISE AI Assistant UI reference mockup">
+<title>FOODWISE — FOODWISE AI Assistant UI Reference</title>
+<defs><style>
+.bg{fill:#F7F5EF}.card{fill:#FFFFFF;stroke:#E9E5DC;stroke-width:1}.white{fill:#FFFFFF}.mint{fill:#D9E9D9}.dark{fill:#183D31}.section{font:700 19px Arial,sans-serif;fill:#183D31}.label{font:700 13px Arial,sans-serif;fill:#244638}.muted{font:12px Arial,sans-serif;fill:#78857C}.small{font:10px Arial,sans-serif;letter-spacing:1.4px}.big{font:700 22px Arial,sans-serif}.metric{font:700 22px Arial,sans-serif;fill:#174C3B}.tiny{font:10px Arial,sans-serif;fill:#78857C}
+</style></defs>
+<rect width="390" height="844" class="bg"/>
+<text x="24" y="42" font-family="Arial" font-size="12" font-weight="700" fill="#174C3B">9:41</text><text x="312" y="42" font-family="Arial" font-size="11" fill="#174C3B">●●●  ▰</text>
+<text x="24" y="82" font-family="Arial" font-size="24" font-weight="700" fill="#174C3B">FOODWISE</text><circle cx="345" cy="74" r="19" fill="#E7EDE3"/><text x="336" y="80" font-size="16">☻</text>
+
+    <text x="25" y="143" class="section">Your food companion</text><text x="25" y="169" class="muted">Offline first · Online when enabled</text>
+    <rect x="24" y="198" width="342" height="102" rx="18" fill="#E6EEE3"/><text x="45" y="229" class="dark label">FOODWISE AI</text><text x="45" y="256" class="dark muted">I can help plan meals, explain nutrition</text><text x="45" y="278" class="dark muted">and use ingredients you already have.</text>
+    <rect x="104" y="330" width="262" height="76" rx="18" fill="#174C3B"/><text x="126" y="361" class="white label">What can I cook with</text><text x="126" y="384" class="white label">lentils and spinach?</text>
+    <rect x="24" y="430" width="318" height="174" rx="18" class="card"/><text x="45" y="463" class="label">Try a spinach lentil stew</text><text x="45" y="493" class="muted">• Uses your pantry ingredients</text><text x="45" y="520" class="muted">• Approx. 25 minutes</text><text x="45" y="547" class="muted">• Nutrition values marked as estimates</text><text x="45" y="578" class="tiny">Check allergy and food-safety data before cooking</text>
+    <rect x="24" y="632" width="342" height="54" rx="18" class="card"/><text x="45" y="665" class="muted">Ask FOODWISE anything...</text><circle cx="330" cy="659" r="17" fill="#174C3B"/><text x="322" y="666" class="white label">↑</text>
+  
+<rect x="0" y="752" width="390" height="92" fill="#FFFFFF" stroke="#E9E5DC"/>
+<g font-family="Arial" font-size="10" text-anchor="middle" fill="#718076"><text x="39" y="785" font-size="18">⌂</text><text x="39" y="805">Home</text><text x="117" y="785" font-size="18">▤</text><text x="117" y="805">Recipes</text><text x="195" y="785" font-size="18">▦</text><text x="195" y="805">Plan</text><text x="273" y="785" font-size="18">◉</text><text x="273" y="805">Nutrition</text><text x="351" y="785" font-size="18">☰</text><text x="351" y="805">More</text></g>
+<rect x="139" y="829" width="112" height="4" rx="2" fill="#183D31"/>
+</svg>
