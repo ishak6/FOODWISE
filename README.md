@@ -10,7 +10,7 @@ FOODWISE brings cookbook-based recipes, nutrition intelligence, meal planning, p
 All 15 modules are required: Dashboard; Global Cookbook/Recipe Library; Meal Planner; Ingredient Intelligence/Pantry; Grocery Manager; Nutrition Intelligence; Budget Engine; Offline AI; Online AI; Food Image Intelligence; Recipe Creator Studio; Food Safety & Allergy Center; Food Waste Reduction; Optional Cloud Sync; Settings & Customization.
 
 ## Design direction
-Premium, modern, iOS-inspired UI across Android screens: forest-green and warm cream/white palette, deep forest/charcoal dark theme, rounded cards, clean typography, minimal line icons, high-quality food photography, clean navigation, and subtle motion. FOODWISE branding appears from the first splash/launch screen. See the dedicated [UI Design Reference Guide](docs/UI_DESIGN_REFERENCE.md), [UI Reference Images](docs/ui-references/), and [UI/UX Specification](docs/UI_UX_SPEC.md).
+Premium, modern, iOS-inspired UI across Android screens: forest-green and warm cream/white palette, deep forest/charcoal dark theme, rounded cards, clean typography, minimal line icons, high-quality food photography, clean navigation, and subtle motion. FOODWISE branding appears from the first splash/launch screen. See the [Premium UI Reference v2](docs/UI_DESIGN_REFERENCE_V2.md) and its six screen assets in [docs/ui-final](docs/ui-final/), alongside the [UI Design Reference Guide](docs/UI_DESIGN_REFERENCE.md), legacy [UI Reference Images](docs/ui-references/), and [UI/UX Specification](docs/UI_UX_SPEC.md).
 
 ## Documentation
 - [Complete Product & Feature Specification](docs/PRODUCT_SPEC.md)
