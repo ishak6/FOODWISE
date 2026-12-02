@@ -5,23 +5,25 @@
 **Working branch:** main
 
 ## Current state
-- M0 documentation baseline: in progress until all baseline documents are committed and checked.
-- Product scope: 15 modules documented in `PRODUCT_SPEC.md`.
-- Work rules: documented in `WORK_RULES.md`.
+- M0 documentation baseline: committed and verified by fetching all nine files from `main`.
+- M0 requirements and feasibility: in progress; track evidence in [M0 Checklist](M0_CHECKLIST.md).
+- Product scope: all 15 modules documented in [Product Specification](PRODUCT_SPEC.md).
+- Work rules: documented in [Development Rules](WORK_RULES.md).
 - Proposed architecture: documented; M1 decisions remain open.
-- UI/UX direction: documented; final assets and implemented screens do not yet exist.
+- UI/UX direction: documented; final logo artwork, design assets, and implemented screens do not yet exist.
 - Roadmap: M0–M20 documented.
-- Source implementation: not yet verified / not started in this baseline.
+- Source implementation: not started.
 - APK: not built.
 - Website: not deployed.
 - Automated tests: not established.
 - Runtime screenshots: not available.
 
 ## Important distinction
-This repository currently contains planning documentation only. Do not describe planned features as implemented or verified. Update this file only when there is commit/build/test/runtime evidence.
+This repository currently contains planning documentation only. Do not describe planned features as implemented or verified. Update this file only when code, build, test, and runtime evidence exists.
 
 ## Next work
-1. Verify M0 documentation and repository consistency.
-2. Complete M1 architecture decisions and feasibility checks.
-3. Prepare M2 UI/UX artifacts using the approved reference direction.
-4. Begin M3 project setup only after M1/M2 gates are satisfied.
+1. Finish M0 feasibility investigations and requirement traceability.
+2. Close M0 exit criteria and review open decisions.
+3. Proceed to M1 architecture decisions and feasibility prototypes.
+4. Prepare M2 UI/UX assets and screen flows using the approved reference direction.
+5. Begin M3 project setup after M1/M2 gates are satisfied.
