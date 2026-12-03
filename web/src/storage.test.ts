@@ -1,0 +1,3 @@
+import "fake-indexeddb/auto";import{beforeEach,describe,it,expect}from"vitest";import{deleteFood,listFoods,saveFood}from"./storage";
+beforeEach(async()=>{const all=await listFoods();await Promise.all(all.map(x=>deleteFood(x.id)));});
+describe("local food storage",()=>{it("persists and lists foods",async()=>{await saveFood({id:"rice",name:"Rice",createdAt:1});expect(await listFoods()).toEqual([{id:"rice",name:"Rice",createdAt:1}]);});it("deletes a food",async()=>{await saveFood({id:"rice",name:"Rice",createdAt:1});await deleteFood("rice");expect(await listFoods()).toEqual([]);});});
