@@ -19,7 +19,7 @@ All milestones are planned until work and evidence prove otherwise.
 | M12 | Budget engine | Expense/cost calculations and source-backed prices |
 | M13 | Food safety and waste | Deterministic allergen matching, warnings, leftovers and expiry |
 | M14 | Online AI (first) | Provider adapters, explicit consent, secure credential handling, output validation, quota/network failure handling, deterministic fallback and mock-provider tests |
-| M15 | Online AI | Provider adapters, consent, validation, failure handling |
+| M15 | Offline AI (deferred) | Device/model license, size/RAM/CPU/thermal feasibility, optional model download, local inference and offline fallback tests |
 | M16 | Food image intelligence | Recognition pipeline, uncertainty labels, device/browser tests |
 | M17 | Optional cloud sync | Auth, backup/restore, offline queue, conflict tests |
 | M18 | Website PWA and cross-platform | Responsive pages, browser tests, parity checks |
