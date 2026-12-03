@@ -76,7 +76,7 @@ jobs:
         run: ./gradlew --no-daemon :app:ktlintCheck
       - name: Print ktlint diagnostics
         if: always()
-        run: find app/build/reports/ktlint -type f -name '*.txt' -print -exec cat {} \\; 2>/dev/null || true
+        run: find app/build/reports/ktlint -type f -name '*.txt' -print -exec cat {} \; 2>/dev/null || true
       - name: Enforce Kotlin formatting gate
         if: steps.ktlint.outcome != 'success'
         run: exit 1
