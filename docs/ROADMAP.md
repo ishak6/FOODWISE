@@ -5,7 +5,7 @@ All milestones require implementation and evidence before closure.
 | M0 | Requirements, feasibility, scope and risks | **Complete — 2026-12-03** |
 | M1 | Architecture and technology decisions | **Complete — accepted ADR-009 plus system, dependency, local-first, import, Online AI consent, optional sync and 14-context ownership diagrams** |
 | M2 | UI/UX design system and screen flows | **Complete — visual tokens, icon, six core prototypes, all-14-module screen specifications and navigation flows** |
-| M3 | Android/Web project setup and CI | **Complete — Android/Web builds and unit tests pass in hosted CI; emulator instrumentation remains an M4 verification gate** |
+| M3 | Android/Web project setup and CI | **In progress — add wrapper, lint/dependency gates, formatting/static analysis and reproducible release setup** |
 | M4 | Local database, schema, migrations and persistence | **In progress — Room v1, source-linked nutrient/allergen tables, atomic save and IndexedDB; emulator persistence test pending** |
 | M5 | Global food schema | **In progress — food/nutrient/allergen/source contracts and import validator implemented; dataset-specific mapping/staging import pending** |
 | M6 | Recipe engine | Planned |
