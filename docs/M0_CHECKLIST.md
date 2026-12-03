@@ -41,7 +41,8 @@
 - [x] Documented Codex allergen baseline and conservative matching requirements.
 - [x] Verified Bangladesh Government Press Extraordinary Gazette archive entry dated 09-May-2017 for S.R.O. 93-Law/2017, Packaged Food Labelling Regulations 2017; amendment/current-status legal review remains open.
 - [x] Review the 2017 packaged-food labelling allergen section against the Gazette index and a published English translation; record the allergen groups and limitations.
-- [ ] Obtain/review controlling Bengali Gazette text, subsequent amendments/current status and qualified legal interpretation.
+- [x] Obtain the controlling Bengali Gazette PDF from the Ministry of Food's official law list; verify S.R.O. identity, Gazette date/pages and sampled provisions against the primary publication.
+- [ ] Complete clause-by-clause Bengali text review, verify subsequent amendments/repeal/current legal status with BFSA records, and obtain qualified Bangladesh legal interpretation.
 - [x] Add provisional likelihood/severity scoring and a zero-budget dependency cost assessment; revalidate estimates during M1 (see `docs/M0_RISK_AND_COST_ASSESSMENT.md`).
 
 ## M0 exit criteria
@@ -70,4 +71,5 @@
 | 2026-12-03 | GitHub Actions run #47043152695 on `eb3f0e1` | Success: five unit tests and Python syntax check passed; streaming auditor hardening verified. See `docs/evidence/M0_CI_EVIDENCE_2026-12-03.md` |
 | 2026-12-03 | Owner priority decision: Online AI first; Offline AI deferred to M15 | AI delivery sequence updated in roadmap, architecture and traceability; core application remains local-first |
 | 2026-12-03 | Bangladesh packaged-food labelling regulation text reviewed via official Gazette index and USDA GAIN unofficial English translation | Allergen declaration section and listed allergen groups recorded; Bengali Gazette remains controlling and amendment/legal review remains open; see `docs/BANGLADESH_LABEL_LAW_AUDIT.md` |
+| 2026-12-03 | Retrieved official Bengali S.R.O. 93-Law/2017 PDF from Ministry of Food law list; cross-checked Gazette identity/date/pages and sampled sections against official publication and BG Press index | Primary source obtained; PDF text extraction uses legacy font encoding and does not support a reliable complete clause transcription here. Full Bengali legal review and amendment/current-status check remain open. |
 

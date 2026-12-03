@@ -8,7 +8,7 @@
 - Requirements traceability: FW-01–FW-15 and cross-cutting requirements committed; all 15 modules remain in scope.
 - M0 feasibility: in progress. Official-source research, source rights audit, privacy/allergen baseline, risk register, Bangladesh food data and regulation source audit are committed.
 - Bangladesh nutrition candidates: FAO Food Composition Table for Bangladesh (2013 PDF/XLSX) and FoodNetBD 2026 v1 (600 foods; 33 nutrient fields; English/Bengali names; declared CC BY 4.0). FoodBD 2025 is an image benchmark candidate (3,523 images; 67 categories; 1,837 nutrition-annotated images; declared CC BY 4.0). No dataset binary has yet been row-level/image-level audited; none is approved for production ingestion.
-- Bangladesh labelling law: Bangladesh Government Press archive confirms 09-May-2017 Gazette entry for S.R.O. 93-Law/2017, Packaged Food Labelling Regulations. The 2017 English translation says the regulation came into force immediately and contains an explicit allergen declaration section; the Bengali Gazette controls. Subsequent amendment/current-status and qualified legal review remain required (see `docs/BANGLADESH_LABEL_LAW_AUDIT.md`).
+- Bangladesh labelling law: the Ministry of Food's official law list provides the Bengali Gazette PDF for S.R.O. 93-Law/2017; its identity/date/pages were cross-checked against the BG Press archive. The 2017 English translation contains an explicit allergen declaration section, but is unofficial. Full Bengali clause review, amendment/current-status verification and qualified legal review remain open (see `docs/BANGLADESH_LABEL_LAW_AUDIT.md`).
 - Initial architecture options: ADR-001 through ADR-006 drafted as candidates; not final until M1 proof-of-concept. Owner's AI sequencing decision is recorded: Online AI first (M14), Offline AI later (M15); core app remains local-first.
 - Android: Kotlin + Jetpack Compose proposed. Website: React + TypeScript leading candidate. Shared domain boundary remains open.
 - Food data: USDA FDC and Open Food Facts remain supplementary candidates with different license/quality constraints.
@@ -43,7 +43,7 @@
 ## Next gates — M0 remains open
 1. Obtain and audit actual Bangladesh FCT XLSX and FoodNetBD CSV with the committed audit harness; calculate food-group coverage and per-nutrient missingness.
 2. Apply the committed cookbook rights audit to a real candidate title and perform a lawful sample import only if its license/permission permits it.
-3. Obtain and review the controlling Bengali Gazette text, verify subsequent amendments/current status, and obtain qualified legal interpretation.
+3. Complete clause-by-clause review of the now-located official Bengali Gazette PDF, verify subsequent amendments/current status with BFSA/legal records, and obtain qualified legal interpretation.
 4. Define Online AI provider adapter, explicit consent, secure credential and free-tier/quota fallback architecture for the first AI implementation milestone; offline model license/size/device feasibility is deferred until M15.
 5. Confirm target Android OS/device range and test GitHub Actions Android toolchain.
 6. Complete dependency cost/risk scoring and architecture decision records.
