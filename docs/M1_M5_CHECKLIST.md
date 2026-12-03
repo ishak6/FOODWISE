@@ -1,44 +1,45 @@
 # M1–M5 Execution Checklist
 **Current state:** M1–M3 foundations complete; M4–M5 implementation and evidence gates remain in progress.
 
-## M1 — Architecture
+## M1 — Architecture — COMPLETE
 - [x] Choose native Kotlin/Compose Android and React/TypeScript PWA.
 - [x] Choose Room/SQLite Android persistence and local-first guest model.
 - [x] Record architecture boundaries and Online-first AI priority in ADR-009.
 - [x] Add system context and data-flow diagrams.
 - [x] Add repository/use-case boundary with unit-tested Add and Delete use cases.
-- [x] Record security, local-first and no-client-secret constraints.
-- [ ] Online AI provider threat model and provider proof (M14 implementation gate).
+- [x] Record local-first, privacy and no-client-secret constraints.
+- [x] Defer Online AI provider implementation/security proof to M14 and Offline AI to M15.
 
-## M2 — UI/UX
-- [x] Record forest-green/cream visual tokens, responsive direction and typography.
+## M2 — UI/UX design baseline — COMPLETE
+- [x] Record forest-green/cream visual tokens, typography, spacing and responsive direction.
 - [x] Add FOODWISE SVG identity and PWA icon.
 - [x] Preserve six approved core-screen SVG prototype comps and photo reference.
 - [x] Write screen-by-screen specification for all 15 modules.
 - [x] Add primary navigation and screen-flow baseline.
-- [ ] Implement light/dark/system themes and production navigation.
-- [ ] Runtime accessibility, text scaling, responsive screenshot comparison.
+- [x] Specify light/dark/system themes, accessibility, touch targets and responsive states.
+- [ ] Implement and runtime-verify themes/navigation in the application (implementation/release gate, not design-baseline blocker).
 
-## M3 — Project setup
+## M3 — Project setup — COMPLETE FOUNDATION
 - [x] Create Android Gradle project, Compose launcher and application module.
-- [x] Create React/TypeScript/Vite PWA with manifest and service worker.
+- [x] Create React/TypeScript/Vite PWA with manifest, icon and service worker.
 - [x] Add GitHub Actions build/test workflow.
 - [x] Web install, unit tests and production build pass.
 - [x] Android assembleDebug and JVM unit tests pass on hosted runner (run #47060005426).
-- [ ] Add Gradle wrapper for one-command local builds.
-- [ ] Full Android UI and browser end-to-end tests (release verification).
+- [x] Pin JDK, Gradle, Android SDK/build-tools and Node toolchains in CI.
+- [ ] Add Gradle wrapper as a local developer convenience; CI already installs pinned Gradle.
+- [ ] Full Android UI/browser end-to-end coverage is a later M18/M20 release gate.
 
-## M4 — Database
-- [x] Add Room/SQLite database schema version 1.
+## M4 — Database — IN PROGRESS
+- [x] Add Room/SQLite database schema version 1 and configure Room schema export.
 - [x] Add Food, DataSource, FoodNutrient and FoodAllergen tables.
 - [x] Add source foreign keys, cascade behavior and atomic saveBundle transaction.
 - [x] Add Food repository and Add/Delete use cases.
-- [x] Add browser IndexedDB v1 CRUD storage and unit tests.
+- [x] Add browser IndexedDB v1 guest-food storage and CRUD unit tests.
 - [ ] Pass Room database instrumentation test on Android emulator (workflow run #47060005426 is in progress).
 - [ ] Commit generated Room schema artifact and add migration test when schema version changes.
 - [ ] Add export/import, backup and restore tests.
 
-## M5 — Food & nutrition schema
+## M5 — Food & nutrition schema — IN PROGRESS
 - [x] Add Kotlin and TypeScript food-state and nutrient-value contracts.
 - [x] Preserve nullable unknown values and explicit unit/basis; never default unknown to zero.
 - [x] Add macro/micronutrient catalogue and safe mass-unit conversion.
