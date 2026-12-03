@@ -1,7 +1,7 @@
 # FOODWISE
 **Personal Food & Nutrition Intelligence Platform** — native Android + responsive Website/PWA.
 
-All 15 modules remain in scope: dashboard, cookbook/recipe library, meal planner, pantry, grocery manager, nutrition, budget, Offline AI (later), Online AI (first), food image intelligence, recipe studio, food safety/allergy, food waste, optional sync and settings.
+The 14 active modules are: dashboard, cookbook/recipe library, meal planner, pantry, grocery manager, nutrition, budget, Online AI, food image intelligence, recipe studio, food safety/allergy, food waste, optional sync and settings. Offline AI is not part of the current scope; it can be reconsidered later if needed.
 
 ## Current status
 M0–M3 foundations are complete. M4–M5 are partially complete; Room emulator instrumentation now passes in hosted CI, while backup/restore and production food-data mapping remain open. The current source contains an Android Compose starter with Room-backed local food records and a React/TypeScript Web starter with local guest food records. The Website shell is deployed, but most module pages are not yet implemented. This is not yet the full product.
@@ -15,7 +15,7 @@ M0–M3 foundations are complete. M4–M5 are partially complete; Room emulator 
 - Website: https://ishak6.github.io/FOODWISE/
 
 ## Product and design rules
-Local-first guest use; optional account/sync; zero mandatory paid APIs; cookbook-first recipes with verified provenance and rights; nutrition unknowns stay null; allergens are deterministic and evidence-backed; Online AI precedes Offline AI. Forest-green and warm-cream visual direction; see `docs/UI_UX_SPEC.md`.
+Local-first guest use; optional account/sync; zero mandatory paid APIs; cookbook-first recipes with verified provenance and rights; nutrition unknowns stay null; allergens are deterministic and evidence-backed; Online AI is the only AI engine in the current scope. Forest-green and warm-cream visual direction; see `docs/UI_UX_SPEC.md`.
 
 ## Key documents
 - **Master checklist (all work):** `docs/MASTER_WORK_CHECKLIST.md`
