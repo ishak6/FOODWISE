@@ -73,7 +73,10 @@ class MainActivity : ComponentActivity() {
             val onRemoveFood: (String) -> Unit = { foodId ->
                 scope.launch {
                     runCatching { deleteFood(foodId) }
-                        .onSuccess { foods = repository.listFoods() }
+                        .onSuccess {
+                            foods = repository.listFoods()
+                            error = ""
+                        }
                         .onFailure { error = it.message ?: "Could not remove food" }
                 }
             }
