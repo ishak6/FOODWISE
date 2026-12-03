@@ -8,7 +8,7 @@
 - Requirements traceability: FW-01–FW-15 and cross-cutting requirements committed; all 15 modules remain in scope.
 - M0 feasibility: in progress. Official-source research, source rights audit, privacy/allergen baseline, risk register, Bangladesh food data and regulation source audit are committed.
 - Bangladesh nutrition candidates: FAO Food Composition Table for Bangladesh (2013 PDF/XLSX) and FoodNetBD 2026 v1 (600 foods; 33 nutrient fields; English/Bengali names; declared CC BY 4.0). FoodBD 2025 is an image benchmark candidate (3,523 images; 67 categories; 1,837 nutrition-annotated images; declared CC BY 4.0). No dataset binary has yet been row-level/image-level audited; none is approved for production ingestion.
-- Bangladesh labelling law: Bangladesh Government Press archive confirms 09-May-2017 Gazette entry for S.R.O. 93-Law/2017, Packaged Food Labelling Regulations. Current amendment/commencement/legal review remains required.
+- Bangladesh labelling law: Bangladesh Government Press archive confirms 09-May-2017 Gazette entry for S.R.O. 93-Law/2017, Packaged Food Labelling Regulations. The 2017 English translation says the regulation came into force immediately and contains an explicit allergen declaration section; the Bengali Gazette controls. Subsequent amendment/current-status and qualified legal review remain required (see `docs/BANGLADESH_LABEL_LAW_AUDIT.md`).
 - Initial architecture options: ADR-001 through ADR-006 drafted as candidates; not final until M1 proof-of-concept.
 - Android: Kotlin + Jetpack Compose proposed. Website: React + TypeScript leading candidate. Shared domain boundary remains open.
 - Food data: USDA FDC and Open Food Facts remain supplementary candidates with different license/quality constraints.
@@ -17,11 +17,11 @@
 - Safety/privacy: local-first, consent, data minimization and conservative allergen matching requirements documented; legal review remains open.
 - UI/UX: premium iOS-inspired forest-green/cream direction documented; six SVG design comps committed, not running-app screenshots.
 - Build environment: current container has Java 21 and Node 22/npm, but no Gradle, Android SDK or adb. Android build/run cannot be truthfully claimed from this container; a GitHub Actions runner must be validated for Android builds.
-- M0 data validation tooling: deterministic CSV audit CLI, two unit-test cases and a GitHub Actions workflow are committed. Both unit tests and Python syntax compilation passed locally under Python 3.13.5 on 2026-12-03. GitHub Actions still has no observed run; publisher source CSV/XLSX files still need to be acquired and audited.
+- M0 data validation tooling: deterministic CSV audit CLI, two unit-test cases and a GitHub Actions workflow are committed. Both unit tests and Python syntax compilation passed locally under Python 3.13.5 on 2026-12-03. GitHub Actions run #47042410983 for latest commit `31ce49e` completed successfully: unit tests and syntax check passed. Publisher source CSV/XLSX files still need to be acquired and audited.
 - Source implementation: not started. APK not built. Website not deployed. Runtime UI tests/screenshots not established.
 
 - Data acquisition follow-up: publisher metadata for FoodNetBD v1 was cross-checked against NLM; FAO Bangladesh FCT official XLSX/PDF links and FoodBD v2 image benchmark were recorded. Binary downloads remain blocked; see `docs/BANGLADESH_DATA_ACQUISITION.md`.
-- GitHub Actions trigger broadened to every push/PR on `main` so documentation-only evidence commits can also expose whether Actions is enabled; no CI success is assumed until a run is observed.
+- GitHub Actions trigger broadened to every push/PR on `main`; verified successful runs now exist for commits `fdfb12b`, `496cc44` and `31ce49e`. Latest run evidence is recorded in `docs/evidence/M0_CI_EVIDENCE_2026-12-03.md`.
 
 - FAO Bangladesh FCT 2013 searchable PDF reviewed: 381 foods, 87 components, 15 food-group counts, 100 g edible-portion basis, unique food codes and raw/cooked yield-retention notes documented. XLSX cell-level audit and reuse clearance remain open; see `docs/FAO_BANGLADESH_FCT_2013_PDF_AUDIT.md`.
 
@@ -33,19 +33,19 @@
 5. Added initial project risk register.
 6. Reviewed FAO's Bangladesh FCT 2013 PDF/XLSX record, FoodNetBD 2026 v1 metadata/license, and FoodBD 2025 image dataset metadata/license.
 7. Verified the Bangladesh Government Press 09-May-2017 Extraordinary Gazette archive entry for S.R.O. 93-Law/2017.
-8. Reviewed Bangladesh packaged-food labelling regulation index and BFSA's 2023 draft list.
+8. Reviewed Bangladesh packaged-food labelling regulation index, USDA GAIN unofficial English translation (including allergen section), and BFSA's 2023 draft list.
 9. Inspected local build environment; Android toolchain is absent here.
 10. Re-fetched committed files from GitHub to verify publication.
-11. Ran the committed dataset-audit unit tests locally: 2 tests passed; Python syntax compilation passed. Evidence: `docs/evidence/M0_LOCAL_TEST_RUN_2026-12-03.md`.
+11. Ran the committed dataset-audit unit tests locally: 2 tests passed; Python syntax compilation passed. Evidence: `docs/evidence/M0_LOCAL_TEST_RUN_2026-12-03.md`.\n12. Verified GitHub Actions run #47042410983 on latest `main` commit `31ce49e`: audit-tool unit tests and Python syntax check passed.\n13. Recorded the Bangladesh 2017 allergen declaration provisions and preliminary risk/cost scores; controlling-language legal review remains open.
 
 ## Next gates — M0 remains open
 1. Obtain and audit actual Bangladesh FCT XLSX and FoodNetBD CSV with the committed audit harness; calculate food-group coverage and per-nutrient missingness.
 2. Apply the committed cookbook rights audit to a real candidate title and perform a lawful sample import only if its license/permission permits it.
-3. Verify authoritative Bangladesh Gazette text, amendments and commencement status for labelling/allergen rules.
+3. Obtain and review the controlling Bengali Gazette text, verify subsequent amendments/current status, and obtain qualified legal interpretation.
 4. Evaluate offline model license, artifact size and target-device runtime feasibility.
 5. Confirm target Android OS/device range and test GitHub Actions Android toolchain.
 6. Complete dependency cost/risk scoring and architecture decision records.
-7. Conduct M0 exit review against every checklist item. Only then start M1.
+7. Close source-data acquisition/audit, lawful cookbook sample import or owner-approved metadata-only decision, offline-model feasibility, Android build-runner/device matrix and final legal review.\n8. Conduct M0 exit review against every checklist item. Only then start M1.
 
 ## Truthful delivery status
 No application code, APK, deployed website or runtime screenshot is claimed. The audit harness has local unit-test evidence, but GitHub Actions execution and real dataset validation remain unverified. No milestone may be marked complete without its build/run/test evidence.
