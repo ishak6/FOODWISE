@@ -13,3 +13,11 @@
 ## Status
 
 A corrected workflow is being run. Do not mark Android runner capability verified until the corrected run completes all SDK and Gradle checks.
+
+
+## Corrected run — 2026-12-03
+
+- Run: https://github.com/ishak6/FOODWISE/actions/runs/47046527014
+- Result: success.
+- Verified Java 21, Android SDK platform 35, build-tools 35.0.0, platform-tools/ADB, and Gradle 8.14.3.
+- This confirms hosted runner provisioning only; no app project exists and no Gradle Android app build was run.

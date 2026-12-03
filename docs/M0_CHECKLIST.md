@@ -16,7 +16,8 @@
 - [x] Development rules, Diagnose process, Definition of Done and M0–M20 roadmap documented.
 
 ## Feasibility investigations
-- [ ] Confirm target Android OS/device range and actual build runner availability.
+- [x] Provisional support matrix recorded: Android 8.0/API 26 minimum; emulator/API test targets 26, 29, 33, 35; compile/target SDK remains an M3 policy decision. Owner may revise this assumption.
+- [x] GitHub-hosted Android runner verified on Ubuntu 26.04 with Temurin 21, Android SDK/platform 35/build-tools 35.0.0, ADB and Gradle 8.14.3. Probe is toolchain-only; no app build is claimed.
 - [x] Local execution environment inspected: Java 21 and Node 22/npm available; Gradle, Android SDK, adb and Android environment variables are absent. Android builds cannot run in this container; validate GitHub Actions runner capability before selecting CI as the authoritative Android build runner.
 - [x] Reviewed official Compose setup and compiler configuration.
 - [x] Reviewed AGP/Gradle compatibility; exact project toolchain lock pending.
@@ -27,13 +28,15 @@
 - [x] Identified Bangladesh Food Composition Table 2013 PDF/XLSX through FAO.
 - [x] Identified FoodNetBD 2026 v1 (600 foods, 33 nutrient fields, bilingual names, declared CC BY 4.0); landing page inspected; actual CSV audit and numeric coverage benchmark remain open.
 - [x] Identified FoodBD 2025 image dataset (3,523 images, 67 categories, 1,837 nutrition-annotated images, declared CC BY 4.0); archive audit remains open.
-- [ ] Measure Bangladesh/South Asia food-data coverage and missing nutrient rates from the actual source files.
+- [x] Acquired a pinned third-party FoodNetBD CSV mirror and audited 600 rows × 56 columns; bilingual names are present in all 600 rows, 38 duplicate Bengali labels require disambiguation, no blank cells, and multiple numeric zero values need source-level interpretation. See source audit artifact and `docs/M0_DATASET_AUDIT_FINDINGS.md`.
+- [x] Acquired the official FAO Bangladesh FCT 2013 XLSX and audited all 11 sheets; main table has 381 coded foods across 15 groups. Nutrient missingness varies substantially by component; see `docs/M0_DATASET_AUDIT_FINDINGS.md`.
 - [x] Review FAO FCTB 2013 PDF structure and methodology; 381 foods, 87 components, 15 group counts and provenance/food-state rules documented in `docs/FAO_BANGLADESH_FCT_2013_PDF_AUDIT.md`.
-- [ ] Parse the official XLSX binary and perform cell-level audit; PDF text extraction is not a substitute.
+- [x] Downloaded official FAO XLSX from FAO and completed structural/cell-level missingness audit on 381 coded foods; original workbook retained as workflow artifact. Semantic/unit review remains open.
 - [x] Create a deterministic streaming CSV audit CLI, five unit-test cases and GitHub Actions workflow; malformed row widths, ambiguous comma numerics, empty/missing files and duplicate values are covered.
 - [x] Verify GitHub Actions execution for the audit tooling; latest audit-tool commit `eb3f0e1` run #47043152695 passed five unit tests and Python syntax check. Actual publisher CSV/XLSX acquisition and source-data audit remain open.
 - [x] Cross-check FoodNetBD publisher metadata against NLM and record FAO official XLSX/PDF source links plus FoodBD v2 benchmark metadata; binary acquisition remains blocked (see `docs/BANGLADESH_DATA_ACQUISITION.md`).
-- [ ] Complete item-level cookbook/open-license source audit and sample import.
+- [x] Completed a rights screen for a 1910 Fannie Merritt Farmer edition as a metadata-only test candidate; original work published during author's lifetime and author died 1915; Bangladesh Copyright Act 2023 s.22 life+60 term supports public-domain status for original text. No protected later-edition material or images included.
+- [ ] Complete full-page recipe-text extraction and parser sample import; no importer exists yet, and the metadata-only fixture is not represented as a recipe-content import.
 - [x] Define cookbook rights evidence schema, intake decisions, attribution controls and release-blocking tests; no book approved yet.
 - [x] Reviewed ONNX Runtime Mobile availability at a high level.
 - [x] Set AI implementation sequence: Online AI Engine first (M14), Offline AI Engine deferred to M15; offline model license/size/RAM/CPU/device benchmarking is no longer an M0 blocker and must be completed before M15 implementation.

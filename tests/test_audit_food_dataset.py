@@ -52,6 +52,19 @@ class FoodDatasetAuditTests(unittest.TestCase):
             self.assertEqual(result["malformed_rows"][1]["extra_field_count"], 1)
             self.assertIsNone(parse_number("1,2"))
 
+
+    def test_counts_reported_zero_values_separately_from_missing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "zeros.csv"
+            with path.open("w", encoding="utf-8", newline="") as f:
+                writer = csv.DictWriter(f, fieldnames=["English Name", "Bengali Name", "Protein (g)", "Source"])
+                writer.writeheader()
+                writer.writerow({"English Name": "Rice", "Bengali Name": "চাল", "Protein (g)": "0", "Source": "A"})
+                writer.writerow({"English Name": "Lentil", "Bengali Name": "মসুর", "Protein (g)": "", "Source": "B"})
+            result = audit(path)
+            self.assertEqual(result["numeric_field_stats_candidate_only"]["Protein (g)"]["zero_count"], 1)
+            self.assertEqual(result["missing_by_column"]["Protein (g)"], 1)
+
     def test_missing_file_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaises(FileNotFoundError):

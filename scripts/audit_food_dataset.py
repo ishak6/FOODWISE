@@ -113,6 +113,7 @@ def audit(path: Path) -> dict[str, Any]:
                     "min": None,
                     "max": None,
                     "negative_count": 0,
+                    "zero_count": 0,
                 })
                 number = parse_number(value)
                 if number is None:
@@ -121,6 +122,8 @@ def audit(path: Path) -> dict[str, Any]:
                     stats["numeric_count"] += 1
                     stats["min"] = number if stats["min"] is None else min(stats["min"], number)
                     stats["max"] = number if stats["max"] is None else max(stats["max"], number)
+                    if number == 0:
+                        stats["zero_count"] += 1
                     if number < 0:
                         stats["negative_count"] += 1
                         suspicious_negative[header] += 1
