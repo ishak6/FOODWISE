@@ -26,20 +26,21 @@
 - [x] Identified USDA FDC CC0 candidate and API key/rate-limit requirements.
 - [x] Identified Open Food Facts ODbL/Database Contents License and CC BY-SA image terms and API constraints.
 - [x] Identified Bangladesh Food Composition Table 2013 PDF/XLSX through FAO.
-- [x] Identified FoodNetBD 2026 v1 (600 foods, 33 nutrient fields, bilingual names, declared CC BY 4.0); landing page inspected; actual CSV audit and numeric coverage benchmark remain open.
+- [x] Identified FoodNetBD 2026 v1 (600 foods, 33 nutrient fields, bilingual names, declared CC BY 4.0); publisher metadata and a pinned third-party mirror were audited; mirror-to-publisher byte verification and nutrition review remain open.
 - [x] Identified FoodBD 2025 image dataset (3,523 images, 67 categories, 1,837 nutrition-annotated images, declared CC BY 4.0); archive audit remains open.
 - [x] Acquired a pinned third-party FoodNetBD CSV mirror and audited 600 rows × 56 columns; bilingual names are present in all 600 rows, 38 duplicate Bengali labels require disambiguation, no blank cells, and multiple numeric zero values need source-level interpretation. See source audit artifact and `docs/M0_DATASET_AUDIT_FINDINGS.md`.
 - [x] Acquired the official FAO Bangladesh FCT 2013 XLSX and audited all 11 sheets; main table has 381 coded foods across 15 groups. Nutrient missingness varies substantially by component; see `docs/M0_DATASET_AUDIT_FINDINGS.md`.
 - [x] Review FAO FCTB 2013 PDF structure and methodology; 381 foods, 87 components, 15 group counts and provenance/food-state rules documented in `docs/FAO_BANGLADESH_FCT_2013_PDF_AUDIT.md`.
 - [x] Downloaded official FAO XLSX from FAO and completed structural/cell-level missingness audit on 381 coded foods; original workbook retained as workflow artifact. Semantic/unit review remains open.
 - [x] Create a deterministic streaming CSV audit CLI, five unit-test cases and GitHub Actions workflow; malformed row widths, ambiguous comma numerics, empty/missing files and duplicate values are covered.
-- [x] Verify GitHub Actions execution for the audit tooling; latest audit-tool commit `eb3f0e1` run #47043152695 passed five unit tests and Python syntax check. Actual publisher CSV/XLSX acquisition and source-data audit remain open.
+- [x] Verify GitHub Actions execution for the audit tooling; run #47046646081 passed both source acquisition/audit jobs and run #47046664256 passed the CSV/XLSX audit unit tests. Latest zero-value audit enhancement is being re-tested.
 - [x] Cross-check FoodNetBD publisher metadata against NLM and record FAO official XLSX/PDF source links plus FoodBD v2 benchmark metadata; binary acquisition remains blocked (see `docs/BANGLADESH_DATA_ACQUISITION.md`).
 - [x] Completed a rights screen for a 1910 Fannie Merritt Farmer edition as a metadata-only test candidate; original work published during author's lifetime and author died 1915; Bangladesh Copyright Act 2023 s.22 life+60 term supports public-domain status for original text. No protected later-edition material or images included.
 - [ ] Complete full-page recipe-text extraction and parser sample import; no importer exists yet, and the metadata-only fixture is not represented as a recipe-content import.
 - [x] Define cookbook rights evidence schema, intake decisions, attribution controls and release-blocking tests; no book approved yet.
 - [x] Reviewed ONNX Runtime Mobile availability at a high level.
 - [x] Set AI implementation sequence: Online AI Engine first (M14), Offline AI Engine deferred to M15; offline model license/size/RAM/CPU/device benchmarking is no longer an M0 blocker and must be completed before M15 implementation.
+- [x] Record Online AI provider, BYOK credential, Android Keystore, PWA session-only key, per-request consent and no-silent-provider-switch candidate in ADR-008; validate through M1/M14 tests.
 - [x] Documented privacy/data-minimization and PWA storage durability baseline.
 - [x] Documented Codex allergen baseline and conservative matching requirements.
 - [x] Verified Bangladesh Government Press Extraordinary Gazette archive entry dated 09-May-2017 for S.R.O. 93-Law/2017, Packaged Food Labelling Regulations 2017; amendment/current-status legal review remains open.
@@ -50,7 +51,7 @@
 
 ## M0 exit criteria
 - [x] Every product module has a stable ID and initial acceptance criteria.
-- [ ] All major technical/data dependencies have source-backed feasibility findings.
+- [x] All major technical/data dependencies have source-backed feasibility findings and measured binary/runner audit evidence; production approval, expert review and legal sign-off are tracked as separate open gates.
 - [x] Open decisions and trade-offs have owner-visible decision records in ADR candidates, risk register and M0 evidence docs.
 - [ ] M0 review confirms no scope loss and readiness for M1.
 - [ ] M0 formally closed.
