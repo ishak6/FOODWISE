@@ -4,6 +4,12 @@ import "./style.css";
 import {deleteFood,listFoods,saveFood} from "./storage";
 import type {FoodItem} from "./storage";
 
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    void navigator.serviceWorker.register("/FOODWISE/sw.js", {scope: "/FOODWISE/"}).catch(() => undefined);
+  });
+}
+
 type ModuleInfo = {id:string;name:string;subtitle:string;icon:string;group:string;status:"active"|"planned";description:string};
 const modules:ModuleInfo[]=[
 {id:"dashboard",name:"Overview",subtitle:"Your daily food snapshot",icon:"⌂",group:"Workspace",status:"active",description:"Your personal food and nutrition overview."},
