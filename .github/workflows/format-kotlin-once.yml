@@ -37,7 +37,7 @@ jobs:
       - name: Print ktlint reports
         if: always()
         run: |
-          find app/build/reports/ktlint -type f -name '*.txt' -print -exec cat {} \\; 2>/dev/null || true
+          find app/build/reports/ktlint -type f -name '*.txt' -print -exec cat {} \; 2>/dev/null || true
       - name: Commit formatting-only changes
         shell: bash
         run: |
