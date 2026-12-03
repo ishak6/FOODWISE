@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from audit_food_dataset import audit
+from audit_food_dataset import audit, parse_number
 
 
 class FoodDatasetAuditTests(unittest.TestCase):
@@ -35,6 +35,36 @@ class FoodDatasetAuditTests(unittest.TestCase):
             self.assertEqual(result["name_quality"]["duplicate_english_normalized_values"], 1)
             self.assertEqual(result["name_quality"]["duplicate_bengali_values"], 1)
             self.assertEqual(result["suspicious_negative_values"]["Iron mg"], 1)
+
+    def test_flags_malformed_rows_and_does_not_strip_ambiguous_commas(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "malformed.csv"
+            path.write_text(
+                "English Name,Bengali Name,Protein (g),Source\n"
+                "Rice,চাল,7.2,FCTB\n"
+                "Lentil,মসুর ডাল,8\n"
+                "Fish,মাছ,6.5,USDA,unexpected\n",
+                encoding="utf-8",
+            )
+            result = audit(path)
+            self.assertEqual(len(result["malformed_rows"]), 2)
+            self.assertEqual(result["malformed_rows"][0]["missing_header_cells"], ["Source"])
+            self.assertEqual(result["malformed_rows"][1]["extra_field_count"], 1)
+            self.assertIsNone(parse_number("1,2"))
+
+    def test_missing_file_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(FileNotFoundError):
+                audit(Path(tmp) / "missing.csv")
+
+    def test_empty_file_has_explicit_schema_issues(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "empty.csv"
+            path.write_text("", encoding="utf-8")
+            result = audit(path)
+            self.assertEqual(result["rows"], 0)
+            self.assertEqual(result["columns"], 0)
+            self.assertIn("Could not identify an English food-name column.", result["issues_requiring_human_review"])
 
 
 if __name__ == "__main__":
