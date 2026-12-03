@@ -9,8 +9,9 @@
 - Shared domain: Kotlin Multiplatform is proposed for reusable business rules where platform support and build complexity justify it.
 - Local persistence: Room/SQLite on Android; IndexedDB on Web.
 - Optional backend: Kotlin Ktor API and PostgreSQL for account, backup, and optional synchronization.
-- Offline inference: evaluate ONNX Runtime and/or LiteRT with quantized models; choose per task/device after feasibility tests.
-- Web inference: evaluate ONNX Runtime Web and WebGPU with fallback paths.
+- AI delivery priority: implement the Online AI Engine first (FW-09); defer the Offline AI Engine (FW-08) to the later milestone after online functionality is stable.
+- Online inference: provider-adapter architecture with explicit per-request consent, user-configurable provider/model, secure credential handling and deterministic fallback. A free tier is optional and never guaranteed; no paid provider is mandatory.
+- Offline inference: later evaluate ONNX Runtime and/or LiteRT with quantized models; select per task/device only after license, artifact-size, RAM, latency and thermal benchmarks.
 - Image processing: evaluate OpenCV or platform-native alternatives.
 - API contracts: REST with OpenAPI.
 - Quality: Kotlin/JUnit tests, browser automation (e.g. Playwright), GitHub Actions.
@@ -28,7 +29,7 @@ Local databases, import/export, source adapters, remote API adapters, cache, syn
 
 Dependency direction: Presentation → Domain; Data implements Domain interfaces. Domain logic must not depend on UI or network frameworks.
 
-## 3. Offline-first flow
+## 3. Local-first application flow
 1. Validate user action locally.
 2. Apply deterministic domain rules.
 3. Persist to local database in a transaction.
@@ -38,8 +39,13 @@ Dependency direction: Presentation → Domain; Data implements Domain interfaces
 7. On reconnect, authenticate if needed, exchange versioned changes, detect conflicts, and merge only according to documented rules.
 8. Ask the user when an important conflict cannot be safely resolved automatically.
 
-## 4. AI routing
-Task classifier → check device/model capability → local model if suitable → online provider only when enabled/consented → deterministic/rule-based fallback when possible → validate output and label uncertainty.
+## 4. AI routing and delivery order
+
+**Delivery order:** Online AI Engine first; Offline AI Engine later. This changes AI implementation priority only. FOODWISE core data, pantry, recipes, planning and calculations remain local-first and must continue to work without a network.
+
+Online-first request flow: task classifier → check user AI setting and per-request/data-category consent → select configured provider/model → send only the minimum approved context → validate schema, provenance and safety constraints → display uncertainty and provider status. On missing consent, no network, quota/rate limit or provider error, use deterministic/rule-based functionality where possible and explain that AI is unavailable. Never silently transmit personal data or silently switch to a different provider.
+
+Provider credentials must never be embedded in APK/PWA source. Support secure user-managed credentials where the provider requires them; any shared server-side key requires a separately reviewed backend, explicit budget/hosting decision and abuse controls. A provider free tier is best-effort, not a product guarantee. Offline model execution and downloads are deferred to the later Offline AI milestone.
 
 AI must not be the sole source of allergen safety decisions, medical advice, financial prices, or factual nutrition values. AI-generated recipe variants must be distinguished from sourced book recipes.
 

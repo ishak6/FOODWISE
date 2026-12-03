@@ -36,7 +36,7 @@
 - [ ] Complete item-level cookbook/open-license source audit and sample import.
 - [x] Define cookbook rights evidence schema, intake decisions, attribution controls and release-blocking tests; no book approved yet.
 - [x] Reviewed ONNX Runtime Mobile availability at a high level.
-- [ ] Evaluate candidate model licenses, sizes, RAM/CPU and device performance.
+- [x] Set AI implementation sequence: Online AI Engine first (M14), Offline AI Engine deferred to M15; offline model license/size/RAM/CPU/device benchmarking is no longer an M0 blocker and must be completed before M15 implementation.
 - [x] Documented privacy/data-minimization and PWA storage durability baseline.
 - [x] Documented Codex allergen baseline and conservative matching requirements.
 - [x] Verified Bangladesh Government Press Extraordinary Gazette archive entry dated 09-May-2017 for S.R.O. 93-Law/2017, Packaged Food Labelling Regulations 2017; amendment/current-status legal review remains open.
@@ -68,5 +68,6 @@
 | 2026-12-03 | Cookbook rights audit gate and UI reference inventory committed | No cookbook rights approval or runtime screenshot claimed |
 | 2026-12-03 | Local audit harness verification (Python 3.13.5) | 2/2 unit tests passed; `py_compile` passed; publisher dataset remains unverified |
 | 2026-12-03 | GitHub Actions run #47043152695 on `eb3f0e1` | Success: five unit tests and Python syntax check passed; streaming auditor hardening verified. See `docs/evidence/M0_CI_EVIDENCE_2026-12-03.md` |
+| 2026-12-03 | Owner priority decision: Online AI first; Offline AI deferred to M15 | AI delivery sequence updated in roadmap, architecture and traceability; core application remains local-first |
 | 2026-12-03 | Bangladesh packaged-food labelling regulation text reviewed via official Gazette index and USDA GAIN unofficial English translation | Allergen declaration section and listed allergen groups recorded; Bengali Gazette remains controlling and amendment/legal review remains open; see `docs/BANGLADESH_LABEL_LAW_AUDIT.md` |
 

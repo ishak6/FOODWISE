@@ -17,7 +17,7 @@ Likelihood (L) and severity (S) use 1–5 scales. Risk score = L × S. Scores ar
 | API/hosting free-tier changes or outages | 4 | 3 | 12 | High | Local-first core, adapters, quotas, offline fallback; never promise unlimited free |
 | Client-side secret leakage | 3 | 5 | 15 | Critical | No secrets in APK/PWA; server-side secret storage only if a backend is justified |
 | PWA storage eviction / device data loss | 3 | 4 | 12 | High | Export/restore, storage persistence request, quota/error handling |
-| Offline model exceeds storage/RAM/thermal budget | 4 | 3 | 12 | High | Optional download, quantization, model/device benchmark before selection |
+| Deferred offline model exceeds storage/RAM/thermal budget | 4 | 3 | 12 | High | Not an M0/M14 blocker; before M15, optional download, quantization, license and model/device benchmark required |
 | Android/Web domain logic diverges | 3 | 3 | 9 | Medium | Versioned contracts and shared golden fixtures |
 | Sync conflict or privacy failure | 3 | 5 | 15 | Critical | Opt-in only, threat model, encryption, versioning and conflict recovery |
 | UI mockups mistaken for working screens | 3 | 4 | 12 | High | Runtime screenshots and interaction evidence required for Done |
@@ -31,8 +31,8 @@ Likelihood (L) and severity (S) use 1–5 scales. Risk score = L × S. Scores ar
 | Local database/storage | ৳0 | Device/browser capacity, backup and eviction risks | Preferred for core Guest mode |
 | USDA FoodData Central | Public-domain CC0 dataset; API usage may have keys/limits | Quotas, network availability, Bangladesh coverage | Supplementary candidate; cache and audit |
 | Open Food Facts | No mandatory data fee; ODbL/Database Contents License and CC BY-SA image obligations | Attribution/share-alike, API limits and quality variation | Optional adapter after compliance audit |
-| Online AI | ৳0 only if a currently available free tier is used | Free tier can change, rate-limit or disappear; no SLA | Optional, user-configurable, never required for core |
-| Offline AI | No per-request API fee after download | Model artifact, app size, RAM, latency, thermal and license costs | Defer model selection until benchmark |
+| Online AI (first AI milestone) | ৳0 target via optional free tiers or user-supplied provider credentials | Free tier can change, rate-limit or disappear; user credentials and personal data need strict protection | Implement M14 with provider adapters, explicit consent, credential isolation, quotas and deterministic fallback; never required for core |
+| Offline AI (later) | No per-request API fee after download | Model artifact, app size, RAM, latency, thermal and license costs | Defer to M15; benchmark before implementation |
 | Optional sync/backend | ৳0 cannot be guaranteed | Free quotas, storage, egress, auth and maintenance | Not required for core; provider choice deferred |
 
 ## M0 decisions and constraints
