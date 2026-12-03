@@ -18,7 +18,7 @@ All milestones are planned until work and evidence prove otherwise.
 | M11 | Nutrition engine | Validated calculations, units, comparisons and reports |
 | M12 | Budget engine | Expense/cost calculations and source-backed prices |
 | M13 | Food safety and waste | Deterministic allergen matching, warnings, leftovers and expiry |
-| M14 | Offline AI | Device/model feasibility, local inference and fallback tests |
+| M14 | Online AI (first) | Provider adapters, explicit consent, secure credential handling, output validation, quota/network failure handling, deterministic fallback and mock-provider tests |
 | M15 | Online AI | Provider adapters, consent, validation, failure handling |
 | M16 | Food image intelligence | Recognition pipeline, uncertainty labels, device/browser tests |
 | M17 | Optional cloud sync | Auth, backup/restore, offline queue, conflict tests |
