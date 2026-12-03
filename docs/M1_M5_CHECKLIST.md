@@ -1,20 +1,22 @@
 # M1–M5 Execution Checklist
-**Current state:** M1–M3 foundations complete; M4–M5 implementation and evidence gates remain in progress. The complete project checklist is [MASTER_WORK_CHECKLIST.md](MASTER_WORK_CHECKLIST.md).
+**Current state:** M0, M1 and M2 complete; M3 foundation exists but reproducibility/static-analysis/release setup gaps remain; M4–M5 are in progress. The complete project checklist is [MASTER_WORK_CHECKLIST.md](MASTER_WORK_CHECKLIST.md).
 
-## M1 — Architecture — COMPLETE
+## M1 — Architecture — COMPLETE (2026-12-04)
 - [x] Choose native Kotlin/Compose Android and React/TypeScript PWA.
 - [x] Choose Room/SQLite Android persistence and local-first guest model.
 - [x] Record architecture boundaries and Online-first AI priority in ADR-009.
-- [x] Add system context and data-flow diagrams.
+- [x] Add system context, dependency, local-first, import, Online AI consent, optional sync and data-ownership diagrams.
 - [x] Add repository/use-case boundary with unit-tested Add and Delete use cases.
 - [x] Record local-first, privacy and no-client-secret constraints.
-- [x] Defer Online AI provider implementation/security proof to M14; Offline AI is outside current scope.
+- [x] Assign ownership boundaries for all 14 active product contexts.
+- [x] Finalize ADR-009 with platform, persistence, sync, Online AI and import decisions.
+- [x] Record Online AI provider implementation/security proof as M14 work; current architecture contains one AI engine.
 
 ## M2 — UI/UX design baseline — COMPLETE
 - [x] Record forest-green/cream visual tokens, typography, spacing and responsive direction.
 - [x] Add FOODWISE SVG identity and PWA icon.
 - [x] Preserve six approved core-screen SVG prototype comps and photo reference.
-- [x] Write screen-by-screen specification for all 15 modules.
+- [x] Write screen-by-screen specification for all 14 active modules.
 - [x] Add primary navigation and screen-flow baseline.
 - [x] Specify light/dark/system themes, accessibility, touch targets and responsive states.
 - [ ] Implement and runtime-verify themes/navigation in the application (implementation/release gate, not design-baseline blocker).
