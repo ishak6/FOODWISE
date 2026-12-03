@@ -8,7 +8,7 @@
 - [x] Add system context and data-flow diagrams.
 - [x] Add repository/use-case boundary with unit-tested Add and Delete use cases.
 - [x] Record local-first, privacy and no-client-secret constraints.
-- [x] Defer Online AI provider implementation/security proof to M14 and Offline AI to M15.
+- [x] Defer Online AI provider implementation/security proof to M14; Offline AI is outside current scope.
 
 ## M2 — UI/UX design baseline — COMPLETE
 - [x] Record forest-green/cream visual tokens, typography, spacing and responsive direction.
@@ -50,4 +50,4 @@
 - [ ] Nutrition expert review and production-data approval before ingestion.
 
 ## Exit policy
-A milestone is complete only when its own acceptance criteria and evidence pass. Dataset provenance, expert approval and production licensing remain explicit gates; no unverified data is silently promoted. Offline AI remains deferred to M15; Online AI remains first at M14.
+A milestone is complete only when its own acceptance criteria and evidence pass. Dataset provenance, expert approval and production licensing remain explicit gates; no unverified data is silently promoted. Online AI is planned at M14; Offline AI is outside current scope.
