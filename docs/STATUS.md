@@ -4,13 +4,13 @@
 **Branch:** main
 
 ## Single source of truth
-See **[MASTER_WORK_CHECKLIST.md](MASTER_WORK_CHECKLIST.md)** for the complete M0–M20, all 15 product modules, platform, data, AI, QA and release checklist. This file is a short status snapshot; the master checklist governs task-level tracking.
+See **[MASTER_WORK_CHECKLIST.md](MASTER_WORK_CHECKLIST.md)** for the complete M0–M19, all 14 active product modules, platform, data, AI, QA and release checklist. This file is a short status snapshot; the master checklist governs task-level tracking.
 
 ## Milestone status
 - M0: Complete — audit scripts/tests; latest M0 workflow #47179112805 passed.
 - M1: Complete — ADR-009 finalized; system, dependency, local-first, import, Online AI consent, optional sync and 14-context ownership diagrams committed.
 - M2: Complete design baseline — brand tokens, six core-screen design comps, 14-module screen specifications and navigation flows. Design comps are not implemented runtime screens.
-- M3: Complete foundation — Android Kotlin/Compose and React/TypeScript/Vite PWA projects, manifest/service worker and CI. Latest Web tests/build and Android assembleDebug/JVM tests passed.
+- M3: In progress — Android/Web project foundation exists. Android lint and Web dependency-audit CI gates have been added; Gradle Wrapper, formatting/static analysis, license/SBOM and reproducible release setup remain open.
 - M4: Partial — Room v1 Food/DataSource/FoodNutrient/FoodAllergen entities, source-linked foreign keys, atomic saveBundle, repository and IndexedDB v1. **Room emulator instrumentation passed** in latest CI #47179112913. Backup/export/import/restore and migration coverage remain open.
 - M5: Partial — Kotlin/TypeScript food and nutrient contracts, expanded nutrient catalogue, nullable values, safe unit conversions, serving scaling, deterministic allergen status and source/license-gated import validator. Dataset-specific mapping/staging import and nutrition expert approval remain open.
 - M6–M13: Not implemented yet — recipe engine/cookbook, meal planner, pantry, grocery, nutrition, budget, safety/allergy and food-waste modules.
