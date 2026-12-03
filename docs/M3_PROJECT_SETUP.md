@@ -41,7 +41,7 @@ The M1–M5 workflow provisions JDK 21 and Android SDK 36/build-tools 36.0.0, va
 - [x] Add ktlint formatting enforcement; ktlintCheck passed in workflow #47185123392.
 - [x] Android lintDebug and Web TypeScript build provide platform static-analysis gates; Android lint passed in workflow #47183116988.
 - [~] Web CycloneDX SBOM generated successfully (85 components; license metadata present for all components; see WEB_DEPENDENCY_LICENSE_AUDIT.md). Android SBOM generation is configured and awaiting CI; ship third-party notices including CC-BY attribution.
-- [ ] Add reproducible release build configuration and artifact retention/verification.
+- [~] CI now builds and retains an unsigned release APK candidate via assembleRelease; verify it in the latest CI. Production signing/keystore handling remains a later release gate because no signing secret has been supplied.
 - [ ] Confirm all new CI gates pass on the latest main commit.
 - [ ] Document local setup and validate from a clean checkout.
 
