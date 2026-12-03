@@ -1,0 +1,2 @@
+# M4 — Database Foundation
+Android uses Room/SQLite schema version 1, stable string IDs and source references. DAO supports ordered read, upsert and delete. Room schema export is enabled; every future version increment requires explicit tested migration. Web foundation uses device-local storage for the starter food list only; replace with IndexedDB and versioned migrations before larger food/recipe datasets. No data is sent to a server. Local data is guest-owned; export/backup/restore and deletion are release gates.

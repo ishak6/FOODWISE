@@ -1,0 +1,2 @@
+# M3 — Project Setup
+Repository layout: app/ native Android; web/ React TypeScript PWA; docs/ decisions; data/ licensed fixtures only. Toolchain: JDK 21, Gradle 8.13, AGP 8.13.2, Kotlin 2.2.20, compile/target SDK 35, min SDK 26; Node 22, Vite 7, TypeScript 5.9. Android command: gradle assembleDebug testDebugUnitTest. Web commands: cd web && npm install && npm test && npm run build. CI workflow builds both and uploads APK on success.
