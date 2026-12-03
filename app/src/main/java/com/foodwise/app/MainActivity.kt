@@ -58,7 +58,7 @@ class MainActivity : ComponentActivity() {
                     .onFailure { error = it.message ?: "Could not load foods" }
             }
 
-            val onAddFood = {
+            val onAddFood: () -> Unit = {
                 scope.launch {
                     runCatching { addFood(name) }
                         .onSuccess {
