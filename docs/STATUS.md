@@ -10,7 +10,7 @@ See **[MASTER_WORK_CHECKLIST.md](MASTER_WORK_CHECKLIST.md)** for the complete M0
 - M0: Complete — audit scripts/tests; latest M0 workflow #47179112805 passed.
 - M1: Complete — ADR-009 finalized; system, dependency, local-first, import, Online AI consent, optional sync and 14-context ownership diagrams committed.
 - M2: Complete design baseline — brand tokens, six core-screen design comps, 14-module screen specifications and navigation flows. Design comps are not implemented runtime screens.
-- M3: In progress — Android/Web project foundation exists. Android lint and Web dependency-audit CI gates have been added; Gradle Wrapper, formatting/static analysis, license/SBOM and reproducible release setup remain open.
+- M3: In progress — verified Gradle Wrapper committed; Android lint and ktlint gates configured, Web audit/tests/build/SBOM passed. Android SBOM and integrated CI verification plus formal license-policy/release setup remain open.
 - M4: Partial — Room v1 Food/DataSource/FoodNutrient/FoodAllergen entities, source-linked foreign keys, atomic saveBundle, repository and IndexedDB v1. **Room emulator instrumentation passed** in latest CI #47179112913. Backup/export/import/restore and migration coverage remain open.
 - M5: Partial — Kotlin/TypeScript food and nutrient contracts, expanded nutrient catalogue, nullable values, safe unit conversions, serving scaling, deterministic allergen status and source/license-gated import validator. Dataset-specific mapping/staging import and nutrition expert approval remain open.
 - M6–M13: Not implemented yet — recipe engine/cookbook, meal planner, pantry, grocery, nutrition, budget, safety/allergy and food-waste modules.
