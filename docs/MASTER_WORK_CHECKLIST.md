@@ -20,18 +20,18 @@
 | Area | Status | Evidence / limitation |
 |---|---|---|
 | M0 requirements and audit harness | [x] Done | M0 audit workflow #47179112805 passed. |
-| M1 architecture | [x] Done | ADR-009, architecture/data-flow docs, repository/use-case boundary. |
-| M2 design baseline | [x] Done | Tokens, six core design comps, screen specifications for all 15 modules. Design comps are not runtime UI. |
+| M1 architecture | [~] Partial | ADR-009 and core boundaries exist; complete sync, AI-provider, import-pipeline and module data-ownership diagrams before M1 exit. |
+| M2 design baseline | [x] Done | Tokens, six core design comps, screen specifications for all 14 active modules. Design comps are not runtime UI. |
 | M3 Android/Web foundations | [x] Done | Latest CI #47179112913: Web tests/build and Android assembleDebug/JVM tests passed. |
 | M4 database foundation | [~] Partial | Room v1 + IndexedDB CRUD; Room emulator instrumentation passed in #47179112913. Backup/restore and migration coverage remain open. |
 | M5 food/nutrition schema | [~] Partial | Contracts, null semantics, units, source/license validator and allergen evidence model exist. Dataset-specific mapping/import and expert approval remain open. |
 | Website/PWA | [~] Partial | Responsive shell deployed by workflow #47179112789; core food CRUD/theme/navigation exist, many modules are still placeholders. |
 | Dependency security CI | [x] CI gate passed | Workflow #47179112789 dependency-fix and high-severity audit steps passed. This is not a complete application security audit. |
 | Android device installation / real-device UI | [ ] Not verified | Hosted assemble and emulator instrumentation are not proof of physical-device installation or full UI walkthrough. |
-| Full 15-module product | [ ] Not complete | See module-by-module checklist below. |
-| Online AI | [ ] Not implemented | Priority AI milestone; implement before Offline AI. |
-| Offline AI | [D] Deferred | Must start only after Online AI is stable and acceptance-tested. |
-| Final release audit | [ ] Not started | M19–M20. |
+| Full 14-module product | [ ] Not complete | See module-by-module checklist below. |
+| Online AI | [ ] Not implemented | Active product scope; implement after core food workflows. |
+
+| Final release audit | [ ] Not started | M15–M15. |
 
 **Latest CI evidence**
 - M0 audit: https://github.com/ishak6/FOODWISE/actions/runs/47179112805
@@ -41,13 +41,13 @@
 
 ---
 
-# Part A — Milestone checklist (M0–M20)
+# Part A — Milestone checklist (M0–M15)
 
 ## M0 — Requirements, feasibility and audit harness
 - [x] Capture product vision, platform scope and zero-budget constraint.
-- [x] Record all 15 required modules; no silent feature removal.
+- [x] Record all 14 active product modules; Offline AI is excluded from current scope.
 - [x] Record Guest Mode, local-first, optional account/sync and privacy principles.
-- [x] Record Online AI first and Offline AI later.
+- [x] Record Online AI as the only currently planned AI engine.
 - [x] Define cookbook-first sourcing and copyright/licensing boundaries.
 - [x] Define nutrition provenance, food-state, null/unknown and unit rules.
 - [x] Define deterministic allergen safety and price provenance requirements.
@@ -55,7 +55,7 @@
 - [x] Create XLSX/data-audit validation tooling and tests.
 - [x] Create recipe provenance validation rules and tests.
 - [x] Run M0 audit workflow successfully (#47179112805).
-- [ ] Keep M0 checklist synchronized whenever new requirements are approved.
+- [x] Synchronize M0 checklist with the user's latest scope decision (2026-12-04).
 
 ## M1 — Architecture and technical decisions
 - [x] Native Android Kotlin + Jetpack Compose architecture.
@@ -64,8 +64,8 @@
 - [x] Repository/use-case boundaries and initial Add/Delete use cases.
 - [x] Guest-first/local-first data flow and privacy boundaries.
 - [x] Record architecture decisions in ADR-009.
-- [x] Define Online AI before Offline AI sequencing.
-- [ ] Complete architecture diagrams for sync, AI provider boundary, import pipeline and all module data ownership as implementation evolves.
+- [x] Define Online AI provider/security boundary.
+- [ ] Complete architecture diagrams for sync, Online AI provider boundary, import pipeline and all module data ownership.
 - [ ] Review architecture for every new module before adding cross-layer dependencies.
 
 ## M2 — UI/UX design system and specification
@@ -74,7 +74,7 @@
 - [x] Typography, spacing, radii, icon and component tokens.
 - [x] FOODWISE visual identity and PWA icon baseline.
 - [x] Six core screen design comps.
-- [x] Screen-by-screen specification for all 15 modules.
+- [x] Screen-by-screen specification for all 14 active modules.
 - [x] Primary navigation and flow baseline.
 - [ ] Implement all specified screens in Android.
 - [ ] Implement all specified pages in Website/PWA.
@@ -265,19 +265,7 @@
 - [ ] Android/Web AI screens and end-to-end tests.
 - [ ] Validate online AI with real configured providers before marking complete.
 
-## M15 — Offline AI Engine (DEFERRED until M14 stable)
-- [D] Do not start full implementation before M14 acceptance.
-- [ ] Define on-device model/runtime and supported device baseline.
-- [ ] Local model download, storage size, integrity and version management.
-- [ ] Offline recipe search/recommendation and ingredient matching.
-- [ ] Supported local food knowledge/chat with clear model limitations.
-- [ ] Optional local image model only if device/budget permits.
-- [ ] Battery, memory, thermal and latency profiling.
-- [ ] No-network tests and model-missing/low-storage fallback.
-- [ ] User-controlled model deletion and storage management.
-- [ ] Clearly distinguish offline model answers from verified food/nutrition data.
-
-## M16 — Food Image Intelligence
+## M15 — Food Image Intelligence
 - [ ] Camera/gallery permission explanations and consent.
 - [ ] Capture/import image and local photo journal.
 - [ ] Food/ingredient classification.
@@ -288,7 +276,7 @@
 - [ ] Test low-light, mixed dishes, multiple foods and poor-quality images.
 - [ ] Android camera flow and Web support where browser permissions allow.
 
-## M17 — Optional cross-device cloud sync
+## M15 — Optional cross-device cloud sync
 - [ ] Keep sync optional; local guest mode must remain usable without account.
 - [ ] Account creation/sign-in only if required and user-approved.
 - [ ] Explicit guest-to-account migration preview and consent.
@@ -303,10 +291,10 @@
 - [ ] Sync-disabled, interrupted, duplicate and stale-version tests.
 - [!] Choose zero-cost hosting/backend only after capacity, privacy and maintenance trade-offs are documented.
 
-## M18 — Website/PWA and Android-Web feature parity
+## M15 — Website/PWA and Android-Web feature parity
 - [~] React/TypeScript/Vite web foundation.
 - [~] PWA manifest, icon and service-worker app shell.
-- [~] Responsive forest-green/cream dashboard shell and navigation for 15 modules.
+- [~] Responsive forest-green/cream dashboard shell and navigation for 14 modules.
 - [~] Guest food add/list/remove using IndexedDB.
 - [~] Theme selection and local persistence.
 - [~] GitHub Pages build/deploy workflow passed (#47179112789).
@@ -320,7 +308,7 @@
 - [ ] Verify PWA install/update/cache invalidation and base-path routing on GitHub Pages.
 - [ ] Test Chrome, Firefox and other target browsers; document unsupported behavior.
 
-## M19 — Security, privacy, performance and accessibility audit
+## M15 — Security, privacy, performance and accessibility audit
 - [ ] Threat model Android, Website, local database, imports, AI and optional sync.
 - [ ] Secret scanning and credential hygiene.
 - [ ] Dependency vulnerability audit for Android and Web; resolve critical/high findings.
@@ -334,7 +322,7 @@
 - [ ] WCAG-oriented keyboard, contrast, focus and screen-reader checks.
 - [ ] Fix findings and rerun all affected tests; document accepted residual risks explicitly.
 
-## M20 — Final integration, release and handoff
+## M15 — Final integration, release and handoff
 - [ ] Complete cross-module integration and data-flow regression tests.
 - [ ] Full Android build and all unit/instrumentation/UI tests pass.
 - [ ] Full Web tests, production build and browser E2E tests pass.
@@ -425,15 +413,7 @@ This section is the product-level view. The detailed implementation tasks live i
 - [ ] Currency formatting, rounding and arithmetic tests.
 - [ ] Android + Web UI and tests.
 
-## 08. Offline AI Engine
-- [D] Deliberately deferred until Online AI is stable.
-- [ ] Local recipe search/recommendation.
-- [ ] Ingredient matching and supported food Q&A.
-- [ ] Optional local image recognition if feasible.
-- [ ] Model management, storage and device compatibility.
-- [ ] Honest limitations and offline tests.
-
-## 09. Online AI Engine
+## 08. Online AI Engine
 - [ ] Configurable free/open provider and model selection.
 - [ ] Recipe/meal assistance and natural-language search.
 - [ ] Substitution and explanation features.
@@ -442,7 +422,7 @@ This section is the product-level view. The detailed implementation tasks live i
 - [ ] Safety/provenance guardrails and uncertainty labels.
 - [ ] Provider failure/rate-limit handling and tests.
 
-## 10. Food Image Intelligence
+## 08. Food Image Intelligence
 - [ ] Camera/gallery image input.
 - [ ] Food and ingredient recognition.
 - [ ] Approximate portion estimate with uncertainty.
@@ -450,7 +430,7 @@ This section is the product-level view. The detailed implementation tasks live i
 - [ ] Photo journal and deletion controls.
 - [ ] Privacy and image quality tests.
 
-## 11. Recipe Creator Studio
+## 08. Recipe Creator Studio
 - [ ] Create/edit/delete user recipes.
 - [ ] Recipe notes, collections and cookbook management.
 - [ ] Lawful PDF upload and OCR review.
@@ -458,7 +438,7 @@ This section is the product-level view. The detailed implementation tasks live i
 - [ ] Distinguish original, edited and AI-modified recipes.
 - [ ] Android + Web UI and tests.
 
-## 12. Food Safety & Allergy Center
+## 08. Food Safety & Allergy Center
 - [ ] User allergy and dietary profile.
 - [ ] Deterministic ingredient/allergen matching.
 - [ ] Unknown/ambiguous status handled conservatively.
@@ -467,14 +447,14 @@ This section is the product-level view. The detailed implementation tasks live i
 - [ ] AI cannot override safety warning.
 - [ ] Regulatory/content review and tests.
 
-## 13. Food Waste Reduction
+## 08. Food Waste Reduction
 - [ ] Expiry alerts and leftover tracking.
 - [ ] Pantry-first and leftover recipe suggestions.
 - [ ] Waste history and analytics.
 - [ ] Notification controls.
 - [ ] Android + Web UI and tests.
 
-## 14. Optional Cross-device Cloud Sync
+## 08. Optional Cross-device Cloud Sync
 - [ ] Sync off by default and local mode remains complete for supported features.
 - [ ] Optional account/device management.
 - [ ] Guest migration preview and explicit consent.
@@ -483,14 +463,14 @@ This section is the product-level view. The detailed implementation tasks live i
 - [ ] Encryption, export/delete and privacy controls.
 - [ ] No silent overwrites; integration tests.
 
-## 15. Settings & Customization
+## 08. Settings & Customization
 - [ ] Language and localization.
 - [ ] Light/dark/system theme.
 - [ ] Currency, units and region.
 - [ ] Dietary preferences and allergies.
 - [ ] Budget and nutrition goals.
 - [ ] AI provider/model and online data-sharing consent.
-- [ ] Offline storage/model controls.
+- [ ] Online AI provider/model and data-sharing controls.
 - [ ] Privacy, export, backup, restore and delete controls.
 - [ ] Account and optional sync settings.
 - [ ] Android + Web parity and tests.
@@ -530,26 +510,29 @@ This section is the product-level view. The detailed implementation tasks live i
 
 ---
 
-# Part D — Next execution queue (ordered)
+# Part D — Next execution queue (strict milestone order)
 
-1. [ ] M4: retain generated Room schema artifact; add migration, export/import, backup and restore.
-2. [ ] M5: complete FoodNetBD/FAO mapping, staging import, provenance audit and expert approval.
-3. [ ] M6: build recipe engine and tested recipe/ingredient data model.
-4. [ ] M7: cookbook library, lawful book import/OCR and recipe discovery.
-5. [ ] M8: meal planner.
-6. [ ] M9: pantry/ingredient intelligence.
-7. [ ] M10: grocery manager.
-8. [ ] M11: nutrition diary, analytics and reports.
-9. [ ] M12: budget engine.
-10. [ ] M13: food safety/allergy + food waste.
-11. [ ] M14: Online AI Engine.
-12. [ ] M15: Offline AI only after M14 acceptance.
-13. [ ] M16: food image intelligence.
-14. [ ] M17: optional cloud sync.
-15. [ ] M18: complete Website/PWA module parity and browser E2E.
-16. [ ] M19: full security/privacy/performance/accessibility audit.
-17. [ ] M20: complete integration, real-device install/run, screenshots, signed release and handoff.
+1. [ ] M0: closed on 2026-12-04 after scope/checklist synchronization; retain audit regression tests.
+2. [ ] M1: complete remaining architecture diagrams and review boundaries; run architecture checks before M1 exit.
+3. [ ] M2: maintain the completed design baseline; implement/runtime-verify screens in the relevant feature milestones and compare against references.
+4. [ ] M3: close reproducibility, lint/static-analysis, license/dependency and release-build setup gaps.
+5. [ ] M4: retain generated Room schema; add migrations, export/import, backup and restore.
+6. [ ] M5: complete FoodNetBD/FAO mapping, staging import, provenance audit and expert approval.
+7. [ ] M6: recipe engine and tested recipe/ingredient data model.
+8. [ ] M7: cookbook library, lawful book import/OCR and recipe discovery.
+9. [ ] M8: meal planner.
+10. [ ] M9: pantry/ingredient intelligence.
+11. [ ] M10: grocery manager.
+12. [ ] M11: nutrition diary, analytics and reports.
+13. [ ] M12: budget engine.
+14. [ ] M13: food safety/allergy + food waste.
+15. [ ] M14: Online AI Engine.
+16. [ ] M15: food image intelligence.
+17. [ ] M16: optional cloud sync.
+18. [ ] M17: complete Website/PWA module parity and browser E2E.
+19. [ ] M18: full security/privacy/performance/accessibility audit.
+20. [ ] M19: complete integration, real-device install/run, screenshots, signed release and handoff.
 
 ## Checklist maintenance rule
 
-For every task: assign/retain its ID or section, update status, add implementation path(s), test name/result, workflow URL or runtime evidence, and any blocker. If work is incomplete, leave it [~], [ ], [D] or [!]. Never mark it [x] based only on intention, design, code presence or a successful unrelated build.
+For every task: assign/retain its ID or section, update status, add implementation path(s), test name/result, workflow URL or runtime evidence, and any blocker. Work strictly in milestone order: do not start the next milestone until the current milestone's exit criteria, defect fixes and tests pass. If work is incomplete, leave it [~], [ ], [D] or [!]. Never mark it [x] based only on intention, design, code presence or a successful unrelated build.
