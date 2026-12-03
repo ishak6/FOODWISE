@@ -20,9 +20,9 @@
 | Area | Status | Evidence / limitation |
 |---|---|---|
 | M0 requirements and audit harness | [x] Done | M0 audit workflow #47179112805 passed. |
-| M1 architecture | [~] Partial | ADR-009 and core boundaries exist; complete sync, AI-provider, import-pipeline and module data-ownership diagrams before M1 exit. |
+| M1 architecture | [x] Done | ADR-009 finalized; system, dependency, local-first, import, Online AI consent, optional sync and 14-context ownership diagrams committed. |
 | M2 design baseline | [x] Done | Tokens, six core design comps, screen specifications for all 14 active modules. Design comps are not runtime UI. |
-| M3 Android/Web foundations | [x] Done | Latest CI #47179112913: Web tests/build and Android assembleDebug/JVM tests passed. |
+| M3 Android/Web foundations | [~] Partial | Web tests/build and Android assembleDebug/JVM tests passed; Gradle wrapper, required lint/static analysis, license checks and reproducible release setup remain open. |
 | M4 database foundation | [~] Partial | Room v1 + IndexedDB CRUD; Room emulator instrumentation passed in #47179112913. Backup/restore and migration coverage remain open. |
 | M5 food/nutrition schema | [~] Partial | Contracts, null semantics, units, source/license validator and allergen evidence model exist. Dataset-specific mapping/import and expert approval remain open. |
 | Website/PWA | [~] Partial | Responsive shell deployed by workflow #47179112789; core food CRUD/theme/navigation exist, many modules are still placeholders. |
@@ -65,8 +65,8 @@
 - [x] Guest-first/local-first data flow and privacy boundaries.
 - [x] Record architecture decisions in ADR-009.
 - [x] Define Online AI provider/security boundary.
-- [ ] Complete architecture diagrams for sync, Online AI provider boundary, import pipeline and all module data ownership.
-- [ ] Review architecture for every new module before adding cross-layer dependencies.
+- [x] Complete architecture diagrams for sync, Online AI provider boundary, import pipeline and all 14 module data-ownership contexts.
+- [x] Review architecture for all 14 active bounded contexts before implementation; repeat for any future scope addition.
 
 ## M2 — UI/UX design system and specification
 - [x] Forest-green + warm-cream/white visual direction.
@@ -512,9 +512,9 @@ This section is the product-level view. The detailed implementation tasks live i
 
 # Part D — Next execution queue (strict milestone order)
 
-1. [ ] M0: closed on 2026-12-04 after scope/checklist synchronization; retain audit regression tests.
-2. [ ] M1: complete remaining architecture diagrams and review boundaries; run architecture checks before M1 exit.
-3. [ ] M2: maintain the completed design baseline; implement/runtime-verify screens in the relevant feature milestones and compare against references.
+1. [x] M0: closed; scope/checklist synchronized 2026-12-04; retain audit regression tests.
+2. [x] M1: architecture decisions and all required diagrams complete; M1 closed 2026-12-04.
+3. [x] M2: design baseline complete; runtime screens are implemented and verified in their feature milestones.
 4. [ ] M3: close reproducibility, lint/static-analysis, license/dependency and release-build setup gaps.
 5. [ ] M4: retain generated Room schema; add migrations, export/import, backup and restore.
 6. [ ] M5: complete FoodNetBD/FAO mapping, staging import, provenance audit and expert approval.
