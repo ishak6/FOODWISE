@@ -24,6 +24,13 @@ jobs:
         run: npm audit --audit-level=high
       - run: npm test
       - run: npm run build
+      - name: Generate Web CycloneDX SBOM
+        run: npm sbom --sbom-format cyclonedx > sbom.cdx.json
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: foodwise-web-sbom
+          path: web/sbom.cdx.json
   android:
     runs-on: ubuntu-24.04
     timeout-minutes: 50
@@ -64,7 +71,12 @@ jobs:
           fi
       - uses: gradle/actions/setup-gradle@v6
       - name: Android lint, assemble and unit tests
-        run: ./gradlew --no-daemon :app:ktlintCheck lintDebug assembleDebug testDebugUnitTest
+        run: ./gradlew --no-daemon :app:ktlintCheck cyclonedxBom lintDebug assembleDebug testDebugUnitTest
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: foodwise-android-sbom
+          path: build/reports/cyclonedx/bom.json
       - uses: actions/upload-artifact@v4
         if: success()
         with:
