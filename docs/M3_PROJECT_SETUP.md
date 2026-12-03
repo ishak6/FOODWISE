@@ -19,7 +19,7 @@
 ## Build and verification commands
 Android (JDK 21 and Android SDK 36 required; Gradle is provisioned by the wrapper):
 ```bash
-./gradlew --no-daemon lintDebug assembleDebug testDebugUnitTest
+./gradlew --no-daemon :app:ktlintCheck cyclonedxBom lintDebug assembleDebug testDebugUnitTest
 ./gradlew --no-daemon connectedDebugAndroidTest
 ```
 
