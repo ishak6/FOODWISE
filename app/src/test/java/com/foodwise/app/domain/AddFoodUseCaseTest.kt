@@ -6,6 +6,7 @@ class AddFoodUseCaseTest {
   val saved=mutableListOf<FoodRecord>()
   override suspend fun listFoods()=saved.toList()
   override suspend fun saveFood(food:FoodRecord){saved.add(food)}
+  override suspend fun deleteFood(id:String){saved.removeAll{it.id==id}}
  }
  @Test fun trimsAndPersistsFoodName() {
   val repo=FakeRepository()
