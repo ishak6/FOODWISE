@@ -36,7 +36,9 @@
 8. Reviewed Bangladesh packaged-food labelling regulation index, USDA GAIN unofficial English translation (including allergen section), and BFSA's 2023 draft list.
 9. Inspected local build environment; Android toolchain is absent here.
 10. Re-fetched committed files from GitHub to verify publication.
-11. Ran the committed dataset-audit unit tests locally: 2 tests passed; Python syntax compilation passed. Evidence: `docs/evidence/M0_LOCAL_TEST_RUN_2026-12-03.md`.\n12. Verified GitHub Actions run #47042410983 on latest `main` commit `31ce49e`: audit-tool unit tests and Python syntax check passed.\n13. Recorded the Bangladesh 2017 allergen declaration provisions and preliminary risk/cost scores; controlling-language legal review remains open.
+11. Ran the committed dataset-audit unit tests locally: 2 tests passed; Python syntax compilation passed. Evidence: `docs/evidence/M0_LOCAL_TEST_RUN_2026-12-03.md`.
+12. Verified GitHub Actions run #47042410983 on latest `main` commit `31ce49e`: audit-tool unit tests and Python syntax check passed.
+13. Recorded the Bangladesh 2017 allergen declaration provisions and preliminary risk/cost scores; controlling-language legal review remains open.
 
 ## Next gates — M0 remains open
 1. Obtain and audit actual Bangladesh FCT XLSX and FoodNetBD CSV with the committed audit harness; calculate food-group coverage and per-nutrient missingness.
@@ -45,7 +47,8 @@
 4. Evaluate offline model license, artifact size and target-device runtime feasibility.
 5. Confirm target Android OS/device range and test GitHub Actions Android toolchain.
 6. Complete dependency cost/risk scoring and architecture decision records.
-7. Close source-data acquisition/audit, lawful cookbook sample import or owner-approved metadata-only decision, offline-model feasibility, Android build-runner/device matrix and final legal review.\n8. Conduct M0 exit review against every checklist item. Only then start M1.
+7. Close source-data acquisition/audit, lawful cookbook sample import or owner-approved metadata-only decision, offline-model feasibility, Android build-runner/device matrix and final legal review.
+8. Conduct M0 exit review against every checklist item. Only then start M1.
 
 ## Truthful delivery status
-No application code, APK, deployed website or runtime screenshot is claimed. The audit harness has local unit-test evidence, but GitHub Actions execution and real dataset validation remain unverified. No milestone may be marked complete without its build/run/test evidence.
+No application code, APK, deployed website or runtime screenshot is claimed. The audit harness has local and GitHub Actions test evidence; real publisher dataset validation remains unverified. No milestone may be marked complete without its build/run/test evidence.

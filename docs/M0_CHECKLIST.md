@@ -40,13 +40,14 @@
 - [x] Documented privacy/data-minimization and PWA storage durability baseline.
 - [x] Documented Codex allergen baseline and conservative matching requirements.
 - [x] Verified Bangladesh Government Press Extraordinary Gazette archive entry dated 09-May-2017 for S.R.O. 93-Law/2017, Packaged Food Labelling Regulations 2017; amendment/current-status legal review remains open.
-- [x] Review the 2017 packaged-food labelling allergen section against the Gazette index and a published English translation; record the allergen groups and limitations.\n- [ ] Obtain/review controlling Bengali Gazette text, subsequent amendments/current status and qualified legal interpretation.
+- [x] Review the 2017 packaged-food labelling allergen section against the Gazette index and a published English translation; record the allergen groups and limitations.
+- [ ] Obtain/review controlling Bengali Gazette text, subsequent amendments/current status and qualified legal interpretation.
 - [x] Add provisional likelihood/severity scoring and a zero-budget dependency cost assessment; revalidate estimates during M1 (see `docs/M0_RISK_AND_COST_ASSESSMENT.md`).
 
 ## M0 exit criteria
 - [x] Every product module has a stable ID and initial acceptance criteria.
 - [ ] All major technical/data dependencies have source-backed feasibility findings.
-- [ ] Open decisions and trade-offs have owner-visible decision records.
+- [x] Open decisions and trade-offs have owner-visible decision records in ADR candidates, risk register and M0 evidence docs.
 - [ ] M0 review confirms no scope loss and readiness for M1.
 - [ ] M0 formally closed.
 
@@ -63,7 +64,9 @@
 | 2026-12-03 | Bangladesh Government Press Gazette archive and FAOLEX record inspected | Official 09-May-2017 Gazette entry confirmed; amendment/current-status review remains open |
 | 2026-12-03 | FoodNetBD and FoodBD Mendeley landing pages inspected | Candidate bilingual nutrition and meal-image datasets identified; binaries not yet downloaded or parsed |
 | 2026-12-03 | Execution environment inspected | Java/Node available; Android SDK, adb and Gradle absent; no Android build claimed |
-| 2026-12-03 | Food dataset audit CLI, unit-test cases and GitHub Actions workflow committed | Tooling published; real source-file audit and CI run still pending |
+| 2026-12-03 | Food dataset audit CLI, unit-test cases and GitHub Actions workflow committed | Tooling published; real source-file audit remains pending; CI success verified on `31ce49e` |
 | 2026-12-03 | Cookbook rights audit gate and UI reference inventory committed | No cookbook rights approval or runtime screenshot claimed |
-| 2026-12-03 | Local audit harness verification (Python 3.13.5) | 2/2 unit tests passed; `py_compile` passed; publisher dataset remains unverified |\n| 2026-12-03 | GitHub Actions run #47042410983 on `31ce49e` | Success: checkout, Python setup, audit-tool unit tests and syntax check all completed successfully; see `docs/evidence/M0_CI_EVIDENCE_2026-12-03.md` |\n| 2026-12-03 | Bangladesh packaged-food labelling regulation text reviewed via official Gazette index and USDA GAIN unofficial English translation | Allergen declaration section and listed allergen groups recorded; Bengali Gazette remains controlling and amendment/legal review remains open; see `docs/BANGLADESH_LABEL_LAW_AUDIT.md` |
+| 2026-12-03 | Local audit harness verification (Python 3.13.5) | 2/2 unit tests passed; `py_compile` passed; publisher dataset remains unverified |
+| 2026-12-03 | GitHub Actions run #47042410983 on `31ce49e` | Success: checkout, Python setup, audit-tool unit tests and syntax check all completed successfully; see `docs/evidence/M0_CI_EVIDENCE_2026-12-03.md` |
+| 2026-12-03 | Bangladesh packaged-food labelling regulation text reviewed via official Gazette index and USDA GAIN unofficial English translation | Allergen declaration section and listed allergen groups recorded; Bengali Gazette remains controlling and amendment/legal review remains open; see `docs/BANGLADESH_LABEL_LAW_AUDIT.md` |
 
