@@ -4,12 +4,12 @@
 The 14 active modules are: dashboard, cookbook/recipe library, meal planner, pantry, grocery manager, nutrition, budget, Online AI, food image intelligence, recipe studio, food safety/allergy, food waste, optional sync and settings. Offline AI is not part of the current scope; it can be reconsidered later if needed.
 
 ## Current status
-M0–M3 foundations are complete. M4–M5 are partially complete; Room emulator instrumentation now passes in hosted CI, while backup/restore and production food-data mapping remain open. The current source contains an Android Compose starter with Room-backed local food records and a React/TypeScript Web starter with local guest food records. The Website shell is deployed, but most module pages are not yet implemented. This is not yet the full product.
+M0, M1 and M2 are complete. M3 project setup/CI is in progress: Android lint and Web high-severity dependency audit gates have been added and are awaiting the current CI result. M4–M5 are partially complete; Room emulator instrumentation now passes in hosted CI, while backup/restore and production food-data mapping remain open. The current source contains an Android Compose starter with Room-backed local food records and a React/TypeScript Web starter with local guest food records. The Website shell is deployed, but most module pages are not yet implemented. This is not yet the full product.
 
 **The single source of truth for all completed, partial, deferred and remaining work is [docs/MASTER_WORK_CHECKLIST.md](docs/MASTER_WORK_CHECKLIST.md). Update it after every task; do not silently omit requirements.**
 
 ## Build
-- Android (JDK 21, Android SDK 35, Gradle 8.14.3): `gradle assembleDebug testDebugUnitTest`.
+- Android (JDK 21, Android SDK 35, Gradle 8.14.3): `./gradlew lintDebug assembleDebug testDebugUnitTest`.
 - Web (Node 22): `cd web && npm install && npm test && npm run build`.
 - CI: `.github/workflows/m1-m5-build.yml`.
 - Website: https://ishak6.github.io/FOODWISE/
@@ -22,6 +22,6 @@ Local-first guest use; optional account/sync; zero mandatory paid APIs; cookbook
 - Product specification: `docs/PRODUCT_SPEC.md`
 - Architecture and ADR-009: `docs/ARCHITECTURE.md`, `docs/ADR/ADR-009-M1-ARCHITECTURE-DECISIONS.md`
 - UI/UX specification: `docs/UI_UX_SPEC.md`
-- M0–M20 roadmap: `docs/ROADMAP.md`
+- M0–M19 roadmap: `docs/ROADMAP.md`
 - M1–M5 execution checklist: `docs/M1_M5_CHECKLIST.md`
 - QA/release criteria: `docs/QA_RELEASE.md`
