@@ -1,31 +1,35 @@
 # FOODWISE Project Status
 **Updated:** 2026-12-03  
 **Repository:** https://github.com/ishak6/FOODWISE  
-**Branch:** main  
-**M0:** Complete.  
-**M1–M5:** Foundation implementation in progress; none is yet declared complete.
+**Branch:** main
 
-## Implemented and committed
-- Architecture baseline: Android native Kotlin/Compose, React/TypeScript/Vite PWA, local-first guest mode, Room/SQLite on Android, no mandatory backend; ADR-009.
-- UI foundation: forest-green/cream tokens and responsive direction; approved SVG comps remain references, not runtime screenshots.
-- Android project: Gradle app module, Compose launcher screen, Room database v1.
-- Database: Food, DataSource, FoodNutrient and FoodAllergen entities; DAO read/upsert/delete methods.
-- Domain: explicit food states, nullable nutrient values, units, basis grams, source references and serving-size scaling.
-- Web: React/TypeScript/Vite shell; guest food list stored locally in browser localStorage.
-- Tests: Android unit tests for known/unknown nutrient scaling; Web tests for scaling, unknown preservation and invalid serving size.
-- CI: m1-m5-build.yml builds Web and Android and uploads debug APK if Android build succeeds.
+## Milestone status
+- M0: Complete.
+- M1: Complete — ADR-009, architecture boundaries and Mermaid data-flow diagrams committed; Add/Delete use cases have tests.
+- M2: Complete design baseline — brand tokens, SVG app identity, six core-screen design comps, 15-module screen specifications and navigation flows committed. This does not mean all UI screens are implemented.
+- M3: Complete foundation — Android Kotlin/Compose and React/TypeScript/Vite PWA projects, manifest/service worker, CI. Web build/tests and Android assembleDebug/JVM unit tests passed on CI.
+- M4: In progress — Room v1 Food/DataSource/FoodNutrient/FoodAllergen entities, source-linked foreign keys, atomic saveBundle, repository and IndexedDB v1. Room emulator instrumentation is being verified.
+- M5: In progress — Kotlin/TypeScript food and nutrient contracts, expanded nutrient catalogue, nullable values, safe unit conversions, serving scaling, deterministic allergen status and source/license-gated import validator. Dataset-specific mapping and staging import remain open.
 
-## Current CI evidence
-- Web build and tests passed on run #47057923681: https://github.com/ishak6/FOODWISE/actions/runs/47057923681
-- Android build/test was still running at last check. Do not treat it as passed until the run completes.
-- Earlier Android run #47057760405 failed because SDK setup attempted to install obsolete tools; workflow corrected to install platform-tools, platform 35 and build-tools 35.0.0.
-- Earlier M0 dataset-audit tests remain separately evidenced in M0_EXIT_REVIEW.md.
+## Implementation delivered
+- Android: local food add/list/remove UI using Compose, Room, repository and use cases.
+- Web: guest food add/list/remove using IndexedDB; PWA manifest, FOODWISE SVG icon and offline app-shell service worker.
+- Database: Room entities for food, source, nutrient and allergen records; source references, referential integrity, cascade delete and transactional bundle persistence.
+- Nutrition: food-state and nutrient unit models; null remains unknown; mass conversions reject incompatible dimensions.
+- Validation: import validator requires source ID, source food code and approved license; unapproved/unknown licenses are blocked.
+- Design: all 15 modules have screen-level behavior/state specs; six core screen reference comps remain design references, not runtime screenshots.
 
-## M1–M5 remaining acceptance work
-See M1_M5_CHECKLIST.md. Main gaps: architecture diagrams and repository/use-case proof; full screen-by-screen UI prototypes and theme/accessibility checks; Android build, wrapper and UI tests; Room schema export, migration and transactional tests; Web IndexedDB; canonical nutrient catalogue, source/food-code mapping, unit normalization, importer validation and nutrition expert review.
+## CI evidence
+- Latest complete Web + Android build/unit-test run: https://github.com/ishak6/FOODWISE/actions/runs/47060005426
+- On that run, Web install/tests/build passed and Android assembleDebug + testDebugUnitTest passed. Android emulator Room instrumentation was still in progress at last check.
+- Latest M0 audit workflow after docs update: https://github.com/ishak6/FOODWISE/actions/runs/47060152702 — success.
+- Earlier successful APK artifact exists on run #47059045851, but it predates the latest Add/Delete and Room transaction changes; do not use it as the current delivery APK.
 
-## Product/data release gates
-All 15 modules remain in scope. Online AI is first (M14); Offline AI deferred to M15. FoodNetBD mirror authenticity and nutrition expert approval, FAO reuse/unit mapping, cookbook per-title rights, Bangladesh regulatory legal review, and FoodBD image dataset audit remain downstream gates. Do not silently import unverified data or convert unknown values to zero.
+## Remaining M4–M5 work
+See M1_M5_CHECKLIST.md. Immediate gates: finish Room emulator instrumentation, retain generated Room schema artifact, add versioned migration test when schema changes, and complete source-specific FoodNetBD/FAO mapping plus staging import validation.
+
+## External data/legal gates
+FoodNetBD mirror authenticity, numeric-zero interpretation, FAO unit/food-state mapping, licensing and nutrition expert approval remain mandatory before production data ingestion. Cookbook rights checks remain M6/M7. Bangladesh regulatory legal review remains M13. Online AI is first (M14); Offline AI is deferred (M15).
 
 ## Truthful delivery status
-No production-ready app, APK verified on a physical device, deployed website, complete UI, or complete M1–M5 milestone closure is claimed. The committed app is an initial functional foundation (local food add/list on Android and Web), not the full FOODWISE product.
+This is a working foundation, not the complete FOODWISE product. No physical-device installation, production website deployment, full 15-module runtime UI, or final release is claimed. No screenshots are claimed as runtime evidence.
