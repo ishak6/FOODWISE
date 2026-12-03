@@ -12,12 +12,13 @@
 - Initial architecture options: ADR-001 through ADR-006 drafted as candidates; not final until M1 proof-of-concept.
 - Android: Kotlin + Jetpack Compose proposed. Website: React + TypeScript leading candidate. Shared domain boundary remains open.
 - Food data: USDA FDC and Open Food Facts remain supplementary candidates with different license/quality constraints.
-- Recipe content: title/edition-level rights audit template and release gates committed; no cookbook has passed item-level review, so no bulk ingestion is approved.\n- UI reference audit: six SVG comps plus one PNG are inventoried; screenshot comparison protocol is committed. No runtime screenshot exists because no app has been built.
+- Recipe content: title/edition-level rights audit template and release gates committed; no cookbook has passed item-level review, so no bulk ingestion is approved.
+- UI reference audit: six SVG comps plus one PNG are inventoried; screenshot comparison protocol is committed. No runtime screenshot exists because no app has been built.
 - Safety/privacy: local-first, consent, data minimization and conservative allergen matching requirements documented; legal review remains open.
 - UI/UX: premium iOS-inspired forest-green/cream direction documented; six SVG design comps committed, not running-app screenshots.
 - Build environment: current container has Java 21 and Node 22/npm, but no Gradle, Android SDK or adb. Android build/run cannot be truthfully claimed from this container; a GitHub Actions runner must be validated for Android builds.
-- M0 data validation tooling: deterministic CSV audit CLI, two unit-test cases and a GitHub Actions workflow are committed. No successful Actions run is visible yet; source CSV/XLSX files still need to be acquired and audited.
-- Source implementation: not started. APK not built. Website not deployed. CI/tests not established.
+- M0 data validation tooling: deterministic CSV audit CLI, two unit-test cases and a GitHub Actions workflow are committed. Both unit tests and Python syntax compilation passed locally under Python 3.13.5 on 2026-12-03. GitHub Actions still has no observed run; publisher source CSV/XLSX files still need to be acquired and audited.
+- Source implementation: not started. APK not built. Website not deployed. Runtime UI tests/screenshots not established.
 
 ## Work log — 2026-12-03
 1. Re-checked main and committed requirement traceability.
@@ -27,9 +28,10 @@
 5. Added initial project risk register.
 6. Reviewed FAO's Bangladesh FCT 2013 PDF/XLSX record, FoodNetBD 2026 v1 metadata/license, and FoodBD 2025 image dataset metadata/license.
 7. Verified the Bangladesh Government Press 09-May-2017 Extraordinary Gazette archive entry for S.R.O. 93-Law/2017.
-7. Reviewed Bangladesh packaged-food labelling regulation index and BFSA's 2023 draft list.
-8. Inspected local build environment; Android toolchain is absent here.
-9. Re-fetched committed files from GitHub to verify publication.
+8. Reviewed Bangladesh packaged-food labelling regulation index and BFSA's 2023 draft list.
+9. Inspected local build environment; Android toolchain is absent here.
+10. Re-fetched committed files from GitHub to verify publication.
+11. Ran the committed dataset-audit unit tests locally: 2 tests passed; Python syntax compilation passed. Evidence: `docs/evidence/M0_LOCAL_TEST_RUN_2026-12-03.md`.
 
 ## Next gates — M0 remains open
 1. Obtain and audit actual Bangladesh FCT XLSX and FoodNetBD CSV with the committed audit harness; calculate food-group coverage and per-nutrient missingness.
@@ -41,4 +43,4 @@
 7. Conduct M0 exit review against every checklist item. Only then start M1.
 
 ## Truthful delivery status
-No application code, APK, deployed website, automated test run or runtime screenshot is claimed. Current commits are planning/research artifacts only. No milestone may be marked complete without its build/run/test evidence.
+No application code, APK, deployed website or runtime screenshot is claimed. The audit harness has local unit-test evidence, but GitHub Actions execution and real dataset validation remain unverified. No milestone may be marked complete without its build/run/test evidence.

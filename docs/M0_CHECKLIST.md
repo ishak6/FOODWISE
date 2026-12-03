@@ -60,5 +60,7 @@
 | 2026-12-03 | Bangladesh Government Press Gazette archive and FAOLEX record inspected | Official 09-May-2017 Gazette entry confirmed; amendment/current-status review remains open |
 | 2026-12-03 | FoodNetBD and FoodBD Mendeley landing pages inspected | Candidate bilingual nutrition and meal-image datasets identified; binaries not yet downloaded or parsed |
 | 2026-12-03 | Execution environment inspected | Java/Node available; Android SDK, adb and Gradle absent; no Android build claimed |
-| 2026-12-03 | Food dataset audit CLI, unit tests and GitHub Actions workflow committed | Tooling published; real source-file audit and CI run still pending |
+| 2026-12-03 | Food dataset audit CLI, unit-test cases and GitHub Actions workflow committed | Tooling published; real source-file audit and CI run still pending |
 | 2026-12-03 | Cookbook rights audit gate and UI reference inventory committed | No cookbook rights approval or runtime screenshot claimed |
+| 2026-12-03 | Local audit harness verification (Python 3.13.5) | 2/2 unit tests passed; `py_compile` passed; publisher dataset and GitHub Actions still unverified |
+
