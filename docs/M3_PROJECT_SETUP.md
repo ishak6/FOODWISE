@@ -33,7 +33,7 @@ npm run build
 ```
 
 ## CI gates
-The M1–M5 workflow provisions JDK 21 and Android SDK 36/build-tools 36.0.0, validates the checked-in Gradle Wrapper, and runs builds through ./gradlew. It runs Android lint, assemble, JVM unit tests and Room emulator instrumentation. The Web job runs high-severity dependency audit, Vitest and TypeScript/Vite production build. Successful APK and Room schema artifacts are uploaded.
+The M1–M5 workflow provisions JDK 21 and Android SDK 36/build-tools 36.0.0, validates the checked-in Gradle Wrapper, and runs builds through ./gradlew. It runs ktlintCheck, Android lint, CycloneDX SBOM generation, assemble, JVM unit tests and Room emulator instrumentation. The Web job runs high-severity dependency audit, Vitest, TypeScript/Vite production build and npm CycloneDX SBOM generation. APK, SBOM and Room schema artifacts are uploaded.
 
 ## M3 remaining exit criteria
 - [x] Commit standard Gradle Wrapper scripts/JAR and pin Gradle 8.14.3 distribution SHA-256; bootstrap generation and official JAR checksum validation passed in workflow #47183562367.
