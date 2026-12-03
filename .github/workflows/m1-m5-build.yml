@@ -42,12 +42,6 @@ jobs:
         with:
           gradle-version: '8.14.3'
       - run: gradle assembleDebug testDebugUnitTest
-      - uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 35
-          arch: x86_64
-          profile: pixel_2
-          script: gradle connectedDebugAndroidTest
       - uses: actions/upload-artifact@v4
         if: success()
         with:
@@ -59,3 +53,9 @@ jobs:
           name: foodwise-room-schema
           path: app/schemas/
           if-no-files-found: warn
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_2
+          script: gradle connectedDebugAndroidTest
