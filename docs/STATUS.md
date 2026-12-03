@@ -8,19 +8,18 @@ See **[MASTER_WORK_CHECKLIST.md](MASTER_WORK_CHECKLIST.md)** for the complete M0
 
 ## Milestone status
 - M0: Complete — audit scripts/tests; latest M0 workflow #47179112805 passed.
-- M1: Complete — ADR-009, architecture boundaries/data-flow and repository/use-case baseline.
+- M1: Partial — ADR-009 and core boundaries exist; sync, Online AI provider, import-pipeline and module data-ownership diagrams remain before M1 exit.
 - M2: Complete design baseline — brand tokens, six core-screen design comps, 15-module screen specifications and navigation flows. Design comps are not implemented runtime screens.
 - M3: Complete foundation — Android Kotlin/Compose and React/TypeScript/Vite PWA projects, manifest/service worker and CI. Latest Web tests/build and Android assembleDebug/JVM tests passed.
 - M4: Partial — Room v1 Food/DataSource/FoodNutrient/FoodAllergen entities, source-linked foreign keys, atomic saveBundle, repository and IndexedDB v1. **Room emulator instrumentation passed** in latest CI #47179112913. Backup/export/import/restore and migration coverage remain open.
 - M5: Partial — Kotlin/TypeScript food and nutrient contracts, expanded nutrient catalogue, nullable values, safe unit conversions, serving scaling, deterministic allergen status and source/license-gated import validator. Dataset-specific mapping/staging import and nutrition expert approval remain open.
 - M6–M13: Not implemented yet — recipe engine/cookbook, meal planner, pantry, grocery, nutrition, budget, safety/allergy and food-waste modules.
-- M14 Online AI: Not implemented; first AI priority.
-- M15 Offline AI: Deferred until Online AI is stable.
-- M16 food image intelligence: Not implemented.
-- M17 optional cloud sync: Not implemented.
-- M18 Website/PWA: Partial — responsive shell, dashboard, navigation, guest food CRUD, theme and Pages deployment workflow. Most module pages remain placeholders.
-- M19 security/performance/accessibility audit: Not complete. Dependency high-severity audit CI gate passed; this is not a full product security audit.
-- M20 integration/release: Not complete; real-device install/run, full UI verification and release evidence remain open.
+- M14 Online AI: Not implemented; active AI scope.
+- M15 food image intelligence: Not implemented.
+- M16 optional cloud sync: Not implemented.
+- M17 Website/PWA: Partial — responsive shell, dashboard, navigation, guest food CRUD, theme and Pages deployment workflow. Most module pages remain placeholders.
+- M18 security/performance/accessibility audit: Not complete. Dependency high-severity audit CI gate passed; this is not a full product security audit.
+- M19 integration/release: Not complete; real-device install/run, full UI verification and release evidence remain open.
 
 ## Latest CI evidence
 - M0 audit tests: https://github.com/ishak6/FOODWISE/actions/runs/47179112805 — success.
@@ -32,4 +31,4 @@ See **[MASTER_WORK_CHECKLIST.md](MASTER_WORK_CHECKLIST.md)** for the complete M0
 This is a working foundation and partially deployed Website shell, not the complete FOODWISE product. Hosted Android build and emulator database instrumentation passed. Physical-device installation, all 15 modules, full Android runtime UI, cross-platform parity and final release are not claimed.
 
 ## Next work
-Follow the ordered queue in [MASTER_WORK_CHECKLIST.md](MASTER_WORK_CHECKLIST.md), starting with M4 backup/export/restore and M5 source-specific data mapping/import validation.
+Follow the strict sequential queue in [MASTER_WORK_CHECKLIST.md](MASTER_WORK_CHECKLIST.md): finish M1 architecture exit criteria first, then proceed to M2/M3 and later milestones. Do not skip ahead while a milestone has unresolved defects or failed checks.
