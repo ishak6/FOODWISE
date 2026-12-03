@@ -22,7 +22,7 @@
 | M0 requirements and audit harness | [x] Done | M0 audit workflow #47179112805 passed. |
 | M1 architecture | [x] Done | ADR-009 finalized; system, dependency, local-first, import, Online AI consent, optional sync and 14-context ownership diagrams committed. |
 | M2 design baseline | [x] Done | Tokens, six core design comps, screen specifications for all 14 active modules. Design comps are not runtime UI. |
-| M3 Android/Web foundations | [~] Partial | Web tests/build and Android assembleDebug/JVM tests passed; Gradle wrapper, required lint/static analysis, license checks and reproducible release setup remain open. |
+| M3 Android/Web foundations | [~] Partial | Verified Gradle Wrapper committed; Android lint and Web tests/build/npm audit/SBOM passed; ktlint, Android SBOM, release build and complete license notices are being validated. |
 | M4 database foundation | [~] Partial | Room v1 + IndexedDB CRUD; Room emulator instrumentation passed in #47179112913. Backup/restore and migration coverage remain open. |
 | M5 food/nutrition schema | [~] Partial | Contracts, null semantics, units, source/license validator and allergen evidence model exist. Dataset-specific mapping/import and expert approval remain open. |
 | Website/PWA | [~] Partial | Responsive shell deployed by workflow #47179112789; core food CRUD/theme/navigation exist, many modules are still placeholders. |
