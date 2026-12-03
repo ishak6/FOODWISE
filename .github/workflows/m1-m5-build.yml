@@ -46,8 +46,16 @@ jobs:
           adb version
           if [[ -e /dev/kvm ]]; then
             ls -l /dev/kvm
+            id
+            if [[ -r /dev/kvm && -w /dev/kvm ]]; then
+              echo "KVM is accessible to the runner."
+            else
+              echo "::error::/dev/kvm exists but is not accessible to the runner."
+              exit 1
+            fi
           else
-            echo "::warning::/dev/kvm is unavailable; emulator may fall back to software acceleration."
+            echo "::error::/dev/kvm is unavailable on this runner."
+            exit 1
           fi
       - uses: gradle/actions/setup-gradle@v6
         with:
@@ -76,6 +84,7 @@ jobs:
           heap-size: 512M
           disk-size: 6G
           emulator-boot-timeout: 600
+          disable-linux-hw-accel: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
           disable-animations: true
           script: gradle connectedDebugAndroidTest
