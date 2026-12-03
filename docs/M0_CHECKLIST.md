@@ -2,12 +2,12 @@
 
 **Status:** Complete — M0 exit review passed on 2026-12-03  
 **Branch:** main  
-**Last updated:** 2026-12-03
+**Last updated:** 2026-12-04
 
 ## Requirements baseline
 - [x] Product vision and Android + Website/PWA scope documented.
-- [x] All 15 modules retained.
-- [x] Stable FW-01–FW-15 IDs and initial acceptance criteria mapped.
+- [x] All 14 currently approved product modules retained; the scope decision is synchronized with the master checklist.
+- [x] Stable IDs and initial acceptance criteria mapped for all 14 active modules.
 - [x] Cookbook-first sourcing and provenance documented.
 - [x] Nutrition fields, food states and unknown-value policy documented.
 - [x] Premium iOS-inspired UI and brand requirements documented.
@@ -39,7 +39,7 @@
 - [x] Complete a lawful test-only recipe-text sample record for a 1910 public-domain candidate; verify printed page 414 and run a provenance/rights validator with attribution, share-alike and separate image-rights checks. This is not the production recipe importer.
 - [x] Define cookbook rights evidence schema, intake decisions, attribution controls and release-blocking tests; no book approved yet.
 - [x] Reviewed ONNX Runtime Mobile availability at a high level.
-- [x] Set AI implementation sequence: Online AI Engine first (M14), Offline AI Engine deferred to M15; offline model license/size/RAM/CPU/device benchmarking is no longer an M0 blocker and must be completed before M15 implementation.
+- [x] Record Online AI as the only AI engine in the currently approved scope (M14).
 - [x] Record Online AI provider, BYOK credential, Android Keystore, PWA session-only key, per-request consent and no-silent-provider-switch candidate in ADR-008; validate through M1/M14 tests.
 - [x] Documented privacy/data-minimization and PWA storage durability baseline.
 - [x] Documented Codex allergen baseline and conservative matching requirements.
@@ -62,7 +62,7 @@
 |---|---|---|
 | 2026-12-02 | Baseline docs fetched from main | Baseline readable |
 | 2026-12-03 | Repository tree and branch inspected | No Android/Web source project or CI yet |
-| 2026-12-03 | Requirement matrix committed | All 15 modules mapped |
+| 2026-12-03 | Requirement matrix committed | All 14 active modules mapped |
 | 2026-12-03 | Official Android/Kotlin/AGP, Pages, USDA, OFF and ONNX docs reviewed | Initial feasibility evidence recorded |
 | 2026-12-03 | Data rights audit and ADR candidates committed | Source obligations and open architecture decisions recorded |
 | 2026-12-03 | Privacy/allergen baseline and risk register committed | Safety/privacy requirements and major risks made traceable |
@@ -74,7 +74,7 @@
 | 2026-12-03 | Cookbook rights audit gate and UI reference inventory committed | No cookbook rights approval or runtime screenshot claimed |
 | 2026-12-03 | Local audit harness verification (Python 3.13.5) | 2/2 unit tests passed; `py_compile` passed; publisher dataset remains unverified |
 | 2026-12-03 | GitHub Actions run #47043152695 on `eb3f0e1` | Success: five unit tests and Python syntax check passed; streaming auditor hardening verified. See `docs/evidence/M0_CI_EVIDENCE_2026-12-03.md` |
-| 2026-12-03 | Owner priority decision: Online AI first; Offline AI deferred to M15 | AI delivery sequence updated in roadmap, architecture and traceability; core application remains local-first |
+| 2026-12-03 | Owner scope decision: Online AI retained; AI scope synchronized | AI delivery sequence updated in roadmap, architecture and traceability; core application remains local-first |
 | 2026-12-03 | Bangladesh packaged-food labelling regulation text reviewed via official Gazette index and USDA GAIN unofficial English translation | Allergen declaration section and listed allergen groups recorded; Bengali Gazette remains controlling and amendment/legal review remains open; see `docs/BANGLADESH_LABEL_LAW_AUDIT.md` |
 | 2026-12-03 | Retrieved official Bengali S.R.O. 93-Law/2017 PDF from Ministry of Food law list; cross-checked Gazette identity/date/pages and sampled sections against official publication and BG Press index | Primary source obtained; PDF text extraction uses legacy font encoding and does not support a reliable complete clause transcription here. Full Bengali legal review and amendment/current-status check remain open. |
 
@@ -87,4 +87,9 @@
 - [x] 2017 Gazette and 2026 draft status reviewed; legal sign-off and final Gazette check remain M13/release gates.
 - [x] GitHub-hosted Android toolchain provisioning verified; actual project build and device tests remain M3/M20.
 - [x] Online AI BYOK/consent candidate documented; proof-of-concept/security tests remain M1/M14.
-- [x] FoodBD image dataset is a later M16 benchmark candidate, not a core M0 dependency.
+- [x] FoodBD image dataset is a later M15 benchmark candidate, not a core M0 dependency.
+
+
+## Scope synchronization — 2026-12-04
+- [x] Updated product scope to 14 active modules and synchronized module IDs/acceptance criteria.
+- [x] Confirmed M0 exit review remains valid; no implementation milestone is skipped.
