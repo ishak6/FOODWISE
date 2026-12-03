@@ -1,0 +1,78 @@
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m1[90m:1:[0m File must end with a newline (\n) [90m(standard:final-newline)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m1[90m:1:[0m Unexpected indentation (1) (should be 4) [90m(standard:indent)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m1[90m:11:[0m Missing newline after '{' [90m(standard:statement-wrapping)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m1[90m:44:[0m Unnecessary semicolon [90m(standard:no-semi)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m1[90m:45:[0m Missing newline after ';' [90m(standard:statement-wrapping)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m1[90m:83:[0m Unnecessary semicolon [90m(standard:no-semi)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m1[90m:85:[0m Missing newline after ';' [90m(standard:statement-wrapping)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m1[90m:129:[0m Unnecessary semicolon [90m(standard:no-semi)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m1[90m:132:[0m Missing newline after ';' [90m(standard:statement-wrapping)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m1[90m:163:[0m Unnecessary semicolon [90m(standard:no-semi)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m1[90m:167:[0m Missing newline after ';' [90m(standard:statement-wrapping)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m2[90m:3:[0m Missing newline before '}' [90m(standard:statement-wrapping)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m2[90m:20:[0m Missing spacing around "=" [90m(standard:op-spacing)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m2[90m:31:[0m Missing newline after '{' [90m(standard:statement-wrapping)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m2[90m:53:[0m Missing spacing around "=" [90m(standard:op-spacing)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m3[90m:7:[0m Unnecessary semicolon [90m(standard:no-semi)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m3[90m:12:[0m Missing newline after ';' [90m(standard:statement-wrapping)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m3[90m:28:[0m Unexpected indentation (1) (should be 4) [90m(standard:indent)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m3[90m:35:[0m Missing spacing around "=" [90m(standard:op-spacing)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m3[90m:48:[0m Unexpected indentation (5) (should be 8) [90m(standard:indent)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m3[90m:50:[0m Missing newline after '{' [90m(standard:statement-wrapping)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m3[90m:64:[0m Missing spacing around "=" [90m(standard:op-spacing)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m3[90m:80:[0m Missing spacing around "=" [90m(standard:op-spacing)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m3[90m:84:[0m Unnecessary semicolon [90m(standard:no-semi)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m3[90m:90:[0m Missing newline after ';' [90m(standard:statement-wrapping)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m3[90m:91:[0m Unexpected indentation (5) (should be 8) [90m(standard:indent)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m3[90m:98:[0m Missing spacing around "=" [90m(standard:op-spacing)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m3[90m:101:[0m Unnecessary semicolon [90m(standard:no-semi)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m3[90m:104:[0m Line is exceeding max line length. Break line after '=' in binary expression [90m(standard:binary-expression-wrapping)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m3[90m:108:[0m Missing newline after ';' [90m(standard:statement-wrapping)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m3[90m:111:[0m Unexpected indentation (5) (should be 8) [90m(standard:indent)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m3[90m:115:[0m Missing spacing before "=" [90m(standard:op-spacing)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m3[90m:121:[0m Unnecessary semicolon [90m(standard:no-semi)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m3[90m:129:[0m Missing newline after ';' [90m(standard:statement-wrapping)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m3[90m:134:[0m Unexpected indentation (5) (should be 8) [90m(standard:indent)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m3[90m:142:[0m Unnecessary semicolon [90m(standard:no-semi)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m3[90m:151:[0m Missing newline after ';' [90m(standard:statement-wrapping)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m3[90m:157:[0m Missing spacing around "=" [90m(standard:op-spacing)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m3[90m:158:[0m Unexpected indentation (5) (should be 8) [90m(standard:indent)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m3[90m:174:[0m Unnecessary semicolon [90m(standard:no-semi)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m3[90m:180:[0m Unexpected indentation (5) (should be 12) [90m(standard:indent)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m4[90m:2:[0m Missing newline after ';' [90m(standard:statement-wrapping)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m4[90m:18:[0m Unexpected indentation (5) (should be 8) [90m(standard:indent)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m5[90m:14:[0m Missing spacing around "=" [90m(standard:op-spacing)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m5[90m:21:[0m Missing newline before '}' [90m(standard:statement-wrapping)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m5[90m:61:[0m Missing spacing around "=" [90m(standard:op-spacing)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m5[90m:64:[0m Unexpected indentation (1) (should be 4) [90m(standard:indent)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m5[90m:70:[0m Unexpected indentation (1) (should be 4) [90m(standard:indent)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m5[90m:89:[0m Line is exceeding max line length. Break line after '=' in binary expression [90m(standard:binary-expression-wrapping)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m5[90m:101:[0m Missing newline after '{' [90m(standard:statement-wrapping)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m5[90m:107:[0m Missing spacing before "=" [90m(standard:op-spacing)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m5[90m:107:[0m Unexpected indentation (1) (should be 4) [90m(standard:indent)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m6[90m:21:[0m Unexpected indentation (5) (should be 8) [90m(standard:indent)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m6[90m:33:[0m Unnecessary semicolon [90m(standard:no-semi)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m8[90m:8:[0m Missing newline after ';' [90m(standard:statement-wrapping)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m8[90m:23:[0m Missing spacing around "=" [90m(standard:op-spacing)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m8[90m:38:[0m Unexpected indentation (5) (should be 8) [90m(standard:indent)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m9[90m:1:[0m Missing newline before '}' [90m(standard:statement-wrapping)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m9[90m:10:[0m Unexpected indentation (5) (should be 12) [90m(standard:indent)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m10[90m:30:[0m Unexpected indentation (1) (should be 4) [90m(standard:indent)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m10[90m:36:[0m Unexpected indentation (1) (should be 4) [90m(standard:indent)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m12[90m:20:[0m Unexpected indentation (1) (should be 4) [90m(standard:indent)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m13[90m:50:[0m Unexpected indentation (1) (should be 4) [90m(standard:indent)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m14[90m:58:[0m Unexpected indentation (1) (should be 4) [90m(standard:indent)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m15[90m:39:[0m Unexpected indentation (1) (should be 4) [90m(standard:indent)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m16[90m:46:[0m Unexpected indentation (1) (should be 4) [90m(standard:indent)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m18[90m:23:[0m Unexpected indentation (1) (should be 4) [90m(standard:indent)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m19[90m:36:[0m Unexpected indentation (1) (should be 4) [90m(standard:indent)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m20[90m:30:[0m Unexpected indentation (1) (should be 4) [90m(standard:indent)[0m
+[90m/home/runner/work/FOODWISE/FOODWISE/app/[0mbuild.gradle.kts[90m:[0m21[90m:20:[0m Unexpected indentation (1) (should be 4) [90m(standard:indent)[0m
+
+Summary error count (descending) by rule:
+  standard:indent: 26
+  standard:statement-wrapping: 18
+  standard:op-spacing: 12
+  standard:no-semi: 11
+  standard:binary-expression-wrapping: 2
+  standard:final-newline: 1
