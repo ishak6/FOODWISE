@@ -31,7 +31,7 @@
 | Full 14-module product | [ ] Not complete | See module-by-module checklist below. |
 | Online AI | [ ] Not implemented | Active product scope; implement after core food workflows. |
 
-| Final release audit | [ ] Not started | M15–M15. |
+| Final release audit | [ ] Not started | M18–M19. |
 
 **Latest CI evidence**
 - M0 audit: https://github.com/ishak6/FOODWISE/actions/runs/47179112805
@@ -76,11 +76,8 @@
 - [x] Six core screen design comps.
 - [x] Screen-by-screen specification for all 14 active modules.
 - [x] Primary navigation and flow baseline.
-- [ ] Implement all specified screens in Android.
-- [ ] Implement all specified pages in Website/PWA.
-- [ ] Implement light/dark/system theme consistently across every screen.
-- [ ] Validate accessibility, contrast, font scaling, touch targets, keyboard and screen-reader flows.
-- [ ] Compare actual runtime screens against approved references and fix visual regressions.
+- [x] Define runtime UI acceptance rules: mockups are not runtime UI; every visible control must work and be tested.
+- [x] Assign runtime screen, theme, accessibility and visual-regression implementation to the owning feature/platform milestones (M6–M17), not the design-only M2 gate.
 
 ## M3 — Project setup, CI and developer experience
 - [x] Android Gradle/Compose project foundation.
@@ -91,7 +88,8 @@
 - [x] Android assembleDebug and JVM unit tests pass in latest CI.
 - [x] Pin JDK/Gradle/Android SDK/Node toolchains in CI.
 - [ ] Add/verify a checked-in Gradle wrapper and reproducible local developer setup.
-- [ ] Add lint, static analysis, formatting and dependency/license checks to required CI.
+- [x] Add Android lintDebug and Web npm audit --audit-level=high gates; Android lint and Web audit passed in workflow #47183116988.
+- [ ] Add Kotlin static analysis, formatting enforcement and dependency license/SBOM checks to required CI.
 - [ ] Add PR checks and branch protection policy if desired/available.
 - [ ] Add reproducible release build, signing configuration and artifact retention policy.
 
