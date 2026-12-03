@@ -73,7 +73,7 @@ jobs:
       - name: Kotlin formatting check
         run: ./gradlew --no-daemon :app:ktlintCheck
       - name: Android lint, SBOM, assemble and unit tests
-        run: ./gradlew --no-daemon cyclonedxBom lintDebug assembleDebug testDebugUnitTest
+        run: ./gradlew --no-daemon cyclonedxBom lintDebug assembleDebug testDebugUnitTest assembleRelease
       - uses: actions/upload-artifact@v4
         if: success()
         with:
@@ -84,6 +84,11 @@ jobs:
         with:
           name: foodwise-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: foodwise-release-unsigned-apk
+          path: app/build/outputs/apk/release/app-release-unsigned.apk
       - uses: actions/upload-artifact@v4
         if: success()
         with:
