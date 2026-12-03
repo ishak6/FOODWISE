@@ -17,7 +17,6 @@ All milestones require implementation and evidence before closure.
 | M12 | Budget engine | Planned |
 | M13 | Food safety and waste | Planned |
 | M14 | Online AI (first) | Planned |
-| M15 | Offline AI (deferred) | Deferred until after Online AI |
 | M15 | Food image intelligence | Planned |
 | M16 | Optional cloud sync | Planned |
 | M17 | Website PWA and cross-platform parity | Planned |
