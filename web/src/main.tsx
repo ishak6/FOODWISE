@@ -20,7 +20,6 @@ const modules:ModuleInfo[]=[
 {id:"nutrition",name:"Nutrition",subtitle:"Understand your intake",icon:"◉",group:"Insights",status:"planned",description:"Evidence-backed nutrient tracking, comparisons and analytics."},
 {id:"budget",name:"Food Budget",subtitle:"Spend with a plan",icon:"৳",group:"Insights",status:"planned",description:"Track food expenses, recipe costs and budget trends."},
 {id:"online-ai",name:"FOODWISE AI",subtitle:"Your food assistant",icon:"✳",group:"Intelligence",status:"planned",description:"Online AI assistant with selectable providers and transparent answers."},
-{id:"offline-ai",name:"Offline AI",subtitle:"On-device intelligence",icon:"⌁",group:"Intelligence",status:"planned",description:"Private on-device assistant planned after Online AI is stable."},
 {id:"camera",name:"Food Scanner",subtitle:"Recognise food",icon:"▧",group:"Intelligence",status:"planned",description:"Food image recognition with confidence and human confirmation."},
 {id:"studio",name:"Recipe Studio",subtitle:"Create & organise",icon:"✎",group:"Create",status:"planned",description:"Create, edit, import and organise recipes with provenance checks."},
 {id:"safety",name:"Food Safety",subtitle:"Allergens & storage",icon:"♡",group:"Wellbeing",status:"planned",description:"Evidence-backed allergen warnings, storage guidance and safety checks."},
