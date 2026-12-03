@@ -1,6 +1,6 @@
 # FOODWISE Architecture Blueprint
 
-**Status:** Proposed baseline; confirm and refine during M1. This is not evidence of implemented architecture.
+**Status:** Accepted architecture baseline — 2026-12-04. See ADR-009 and M1_ARCHITECTURE_DIAGRAMS.md.
 
 ## 1. System context
 
@@ -9,9 +9,9 @@
 - Shared domain: Kotlin Multiplatform is proposed for reusable business rules where platform support and build complexity justify it.
 - Local persistence: Room/SQLite on Android; IndexedDB on Web.
 - Optional backend: Kotlin Ktor API and PostgreSQL for account, backup, and optional synchronization.
-- AI delivery priority: implement the Online AI Engine first (FW-09); defer the Offline AI Engine (FW-08) to the later milestone after online functionality is stable.
+- AI scope: Online AI Engine only (FW-09) in the current approved product scope.
 - Online inference: provider-adapter architecture with explicit per-request consent, user-configurable provider/model, secure credential handling and deterministic fallback. A free tier is optional and never guaranteed; no paid provider is mandatory.
-- Offline inference: later evaluate ONNX Runtime and/or LiteRT with quantized models; select per task/device only after license, artifact-size, RAM, latency and thermal benchmarks.
+
 - Image processing: evaluate OpenCV or platform-native alternatives.
 - API contracts: REST with OpenAPI.
 - Quality: Kotlin/JUnit tests, browser automation (e.g. Playwright), GitHub Actions.
@@ -41,11 +41,11 @@ Dependency direction: Presentation → Domain; Data implements Domain interfaces
 
 ## 4. AI routing and delivery order
 
-**Delivery order:** Online AI Engine first; Offline AI Engine later. This changes AI implementation priority only. FOODWISE core data, pantry, recipes, planning and calculations remain local-first and must continue to work without a network.
+**Current AI scope:** Online AI Engine only. This does not change the local-first requirement for FOODWISE core data, pantry, recipes, planning and calculations. FOODWISE core data, pantry, recipes, planning and calculations remain local-first and must continue to work without a network.
 
 Online-first request flow: task classifier → check user AI setting and per-request/data-category consent → select configured provider/model → send only the minimum approved context → validate schema, provenance and safety constraints → display uncertainty and provider status. On missing consent, no network, quota/rate limit or provider error, use deterministic/rule-based functionality where possible and explain that AI is unavailable. Never silently transmit personal data or silently switch to a different provider.
 
-Provider credentials must never be embedded in APK/PWA source. Support secure user-managed credentials where the provider requires them; any shared server-side key requires a separately reviewed backend, explicit budget/hosting decision and abuse controls. A provider free tier is best-effort, not a product guarantee. Offline model execution and downloads are deferred to the later Offline AI milestone.
+Provider credentials must never be embedded in APK/PWA source. Support secure user-managed credentials where the provider requires them; any shared server-side key requires a separately reviewed backend, explicit budget/hosting decision and abuse controls. A provider free tier is best-effort, not a product guarantee. 
 
 AI must not be the sole source of allergen safety decisions, medical advice, financial prices, or factual nutrition values. AI-generated recipe variants must be distinguished from sourced book recipes.
 
@@ -73,11 +73,11 @@ Do not assume volume-to-mass equivalence across ingredients. Cups/spoons to gram
 ## 7. Hosting and cost constraints
 GitHub Pages can host static PWA assets, not a persistent Ktor/PostgreSQL service. Backend hosting must be evaluated separately; free tiers have quotas and may change. Core local features must not depend on a paid or always-on backend.
 
-## 8. Architecture decisions to close in M1
+## 8. Architecture decisions recorded in M1
 - React/TypeScript PWA versus supported Kotlin web approach.
 - Exact shared KMP module boundaries.
 - Ktor hosting and PostgreSQL provider strategy within zero-budget constraints.
-- Local AI model families, licenses, device minimums, and download sizes.
+
 - Food database source combination, licensing, attribution, and update cadence.
 - Sync protocol, conflict policy, and account provider.
 - Minimum Android SDK and supported browser matrix.
