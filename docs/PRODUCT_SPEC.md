@@ -14,7 +14,7 @@ The product must not claim features are implemented until code, tests, and runti
 
 ## 2. Non-negotiable product principles
 
-- All 15 modules below remain in scope; do not silently omit or downgrade requirements.
+- All 14 modules below remain in the currently approved scope; do not silently omit or downgrade requirements.
 - Android and Website experiences share consistent product behavior and branding.
 - Offline-first: core personal data and supported features remain usable without an account or network.
 - Guest Mode is the default; accounts and cloud sync are optional.
@@ -24,7 +24,7 @@ The product must not claim features are implemented until code, tests, and runti
 - Clearly label estimates, unknown values, source confidence, and limitations.
 - Privacy, user control, accessibility, responsive behavior, and data integrity are release requirements.
 
-## 3. Complete 15-module scope
+## 3. Complete 14-module scope
 
 ### 01 — Personal Food Dashboard
 Today's meals; calorie and nutrient summary; expenses; grocery status; recommendations; quick actions; water intake; weekly overview.
@@ -47,29 +47,26 @@ Calories, protein, carbohydrates, total/saturated/unsaturated fat, fiber, sugar,
 ### 07 — Food Budget Engine
 Daily/weekly/monthly/per-meal budgets; expense tracking; recipe cost calculator; low-cost plans; optimization; history. Prices must be user-entered, locally recorded with date/region, or from a trusted current source.
 
-### 08 — Offline AI Engine
-On-device capabilities where feasible: local recipe search/recommendations, ingredient matching, meal suggestions, supported food knowledge/chat, optional local image model. Include model download, storage, device compatibility, and fallback handling. Offline capability may be reduced and must be described honestly.
-
-### 09 — Online AI Engine
+### 08 — Online AI Engine
 Recipe and meal-plan assistance, natural-language search, substitutions, explanations, discovery, and configurable provider adapters. No paid API is mandatory. Show users when personal data is sent to an online provider and obtain appropriate consent.
 
-### 10 — Food Image Intelligence
+### 09 — Food Image Intelligence
 Food/ingredient recognition, classification, approximate portion estimation, photo journal, and recipe image discovery. Recognition and nutrition outputs are estimates unless verified by reliable data.
 
-### 11 — Recipe Creator Studio
+### 10 — Recipe Creator Studio
 Create/edit/delete/import recipes; notes; collections; cookbook management; lawful PDF upload and OCR; share permitted user-created content; distinguish source recipe from AI-modified recipe.
 
-### 12 — Food Safety & Allergy Center
+### 11 — Food Safety & Allergy Center
 User allergy profile; deterministic ingredient/allergen matching; warnings; storage and expiry guidance; food handling information; dietary preferences. AI must never be the only safety authority.
 
-### 13 — Food Waste Reduction
+### 12 — Food Waste Reduction
 Expiry alerts; leftovers; leftover recipe suggestions; pantry-use recommendations; waste history and analytics.
 
-### 14 — Optional Cross-device Synchronization
+### 13 — Optional Cross-device Synchronization
 Optional Android↔Web sync, backup/restore, device management, shared lists, pending offline queue, version checks, conflict detection, safe merge, and explicit user choice where needed. No silent destructive overwrite.
 
-### 15 — Settings & Customization
-Language, theme, currency, units, dietary preferences, allergies, budgets, AI provider/model, offline storage, privacy, export/delete, account, and sync controls.
+### 14 — Settings & Customization
+Language, theme, currency, units, dietary preferences, allergies, budgets, AI provider/model, privacy, export/delete, account, and sync controls.
 
 ## 4. Accounts and data ownership
 
