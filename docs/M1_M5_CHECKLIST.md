@@ -29,7 +29,8 @@
 - [x] Android assembleDebug and JVM unit tests pass on hosted runner (#47179112913).
 - [x] Pin JDK21, Gradle8.14.3, Android SDK/build-tools and Node22 toolchains in CI.
 - [x] Add Android lint task and Web high-severity dependency audit to CI; latest result pending.
-- [ ] Generate and commit verified Gradle Wrapper scripts/JAR with pinned distribution SHA-256; bootstrap workflow added, generation result pending.
+- [x] Generate and commit standard Gradle Wrapper scripts/JAR with Gradle 8.14.3 distribution SHA-256; wrapper JAR checksum verified in bootstrap workflow #47183562367.
+- [ ] Validate wrapper-based build and emulator tests on latest main CI.
 - [ ] Add formatting enforcement, Kotlin static analysis and dependency license/SBOM checks.
 - [ ] Full Android UI/browser end-to-end coverage is a later M17/M19 release gate.
 
