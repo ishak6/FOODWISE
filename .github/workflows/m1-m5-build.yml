@@ -72,8 +72,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
       - name: Kotlin formatting check
         run: ./gradlew --no-daemon :app:ktlintCheck
-      - name: Android lint, SBOM, assemble and unit tests
-        run: ./gradlew --no-daemon cyclonedxBom lintDebug assembleDebug testDebugUnitTest assembleRelease
+      - name: Generate Android CycloneDX SBOM
+        timeout-minutes: 5
+        run: ./gradlew --no-daemon cyclonedxBom
+      - name: Android lint, assemble, unit and release builds
+        timeout-minutes: 12
+        run: ./gradlew --no-daemon lintDebug assembleDebug testDebugUnitTest assembleRelease
       - uses: actions/upload-artifact@v4
         if: success()
         with:
