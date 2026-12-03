@@ -70,8 +70,18 @@ jobs:
             exit 1
           fi
       - uses: gradle/actions/setup-gradle@v6
-      - name: Android lint, assemble and unit tests
-        run: ./gradlew --no-daemon :app:ktlintCheck cyclonedxBom lintDebug assembleDebug testDebugUnitTest
+      - name: Kotlin formatting check
+        id: ktlint
+        continue-on-error: true
+        run: ./gradlew --no-daemon :app:ktlintCheck
+      - name: Print ktlint diagnostics
+        if: always()
+        run: find app/build/reports/ktlint -type f -name '*.txt' -print -exec cat {} \\; 2>/dev/null || true
+      - name: Enforce Kotlin formatting gate
+        if: steps.ktlint.outcome != 'success'
+        run: exit 1
+      - name: Android lint, SBOM, assemble and unit tests
+        run: ./gradlew --no-daemon cyclonedxBom lintDebug assembleDebug testDebugUnitTest
       - uses: actions/upload-artifact@v4
         if: success()
         with:
