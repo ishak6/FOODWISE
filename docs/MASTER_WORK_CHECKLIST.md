@@ -91,7 +91,7 @@
 - [ ] Verify wrapper-based build and emulator tests on latest main.
 - [x] Add Android lintDebug, Web npm audit --audit-level=high, TypeScript build and ktlintCheck gates; lint/audit/typecheck and ktlint passed in CI.
 - [~] Generate CycloneDX SBOMs for Web and Android; Web SBOM passed (85 components with license metadata; see WEB_DEPENDENCY_LICENSE_AUDIT.md); Android SBOM run pending. Ship third-party notices including CC-BY attribution.
-- [ ] Complete reproducible signed/unsigned release configuration and release artifact verification.
+- [~] Unsigned release APK build and artifact retention configured; validate the artifact in CI. Production signing/keystore and final release verification remain open.
 - [ ] Add PR checks and branch protection policy if desired/available.
 - [ ] Add reproducible release build, signing configuration and artifact retention policy.
 
