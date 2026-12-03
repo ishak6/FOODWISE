@@ -1,10 +1,10 @@
-# FOODWISE M0–M20 Roadmap
+# FOODWISE M0–M19 Roadmap
 All milestones require implementation and evidence before closure.
 | Milestone | Scope | Status |
 |---|---|---|
 | M0 | Requirements, feasibility, scope and risks | **Complete — 2026-12-03** |
-| M1 | Architecture and technology decisions | **Complete — ADR-009, architecture/data-flow diagrams and repository/use-case boundary** |
-| M2 | UI/UX design system and screen flows | **Complete — visual tokens, icon, six core prototypes, all-15-module screen specifications and navigation flows** |
+| M1 | Architecture and technology decisions | **In progress — core ADR and diagrams exist; complete import, sync, Online AI and module data-ownership views plus boundary review** |
+| M2 | UI/UX design system and screen flows | **Complete — visual tokens, icon, six core prototypes, all-14-module screen specifications and navigation flows** |
 | M3 | Android/Web project setup and CI | **Complete — Android/Web builds and unit tests pass in hosted CI; emulator instrumentation remains an M4 verification gate** |
 | M4 | Local database, schema, migrations and persistence | **In progress — Room v1, source-linked nutrient/allergen tables, atomic save and IndexedDB; emulator persistence test pending** |
 | M5 | Global food schema | **In progress — food/nutrient/allergen/source contracts and import validator implemented; dataset-specific mapping/staging import pending** |
@@ -18,11 +18,11 @@ All milestones require implementation and evidence before closure.
 | M13 | Food safety and waste | Planned |
 | M14 | Online AI (first) | Planned |
 | M15 | Offline AI (deferred) | Deferred until after Online AI |
-| M16 | Food image intelligence | Planned |
-| M17 | Optional cloud sync | Planned |
-| M18 | Website PWA and cross-platform parity | Planned |
-| M19 | Security and performance audit | Planned |
-| M20 | Final integration and release | Planned |
+| M15 | Food image intelligence | Planned |
+| M16 | Optional cloud sync | Planned |
+| M17 | Website PWA and cross-platform parity | Planned |
+| M18 | Security and performance audit | Planned |
+| M19 | Final integration and release | Planned |
 
 ## Milestone gate
 Every milestone requires acceptance criteria, code, unit/integration/UI tests, build/run checks, security/privacy/performance/accessibility review, evidence and a truthful limitations list. No milestone is complete while required checks remain open.
