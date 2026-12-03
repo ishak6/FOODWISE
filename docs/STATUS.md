@@ -8,7 +8,7 @@ See **[MASTER_WORK_CHECKLIST.md](MASTER_WORK_CHECKLIST.md)** for the complete M0
 
 ## Milestone status
 - M0: Complete — audit scripts/tests; latest M0 workflow #47179112805 passed.
-- M1: Partial — ADR-009 and core boundaries exist; sync, Online AI provider, import-pipeline and module data-ownership diagrams remain before M1 exit.
+- M1: Complete — ADR-009 finalized; system, dependency, local-first, import, Online AI consent, optional sync and 14-context ownership diagrams committed.
 - M2: Complete design baseline — brand tokens, six core-screen design comps, 15-module screen specifications and navigation flows. Design comps are not implemented runtime screens.
 - M3: Complete foundation — Android Kotlin/Compose and React/TypeScript/Vite PWA projects, manifest/service worker and CI. Latest Web tests/build and Android assembleDebug/JVM tests passed.
 - M4: Partial — Room v1 Food/DataSource/FoodNutrient/FoodAllergen entities, source-linked foreign keys, atomic saveBundle, repository and IndexedDB v1. **Room emulator instrumentation passed** in latest CI #47179112913. Backup/export/import/restore and migration coverage remain open.
