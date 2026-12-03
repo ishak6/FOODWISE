@@ -1,46 +1,23 @@
 # FOODWISE
+**Personal Food & Nutrition Intelligence Platform** — native Android + responsive Website/PWA.
 
-**Personal Food & Nutrition Intelligence Platform** — Android + responsive Website/PWA.
+All 15 modules remain in scope: dashboard, cookbook/recipe library, meal planner, pantry, grocery manager, nutrition, budget, Offline AI (later), Online AI (first), food image intelligence, recipe studio, food safety/allergy, food waste, optional sync and settings.
 
-FOODWISE brings cookbook-based recipes, nutrition intelligence, meal planning, pantry and grocery management, budgeting, food safety, food-waste reduction, and offline/online AI assistance into one offline-first product.
+## Current status
+M0 is complete. M1–M5 foundation work is in progress; see docs/M1_M5_CHECKLIST.md and docs/STATUS.md. The current source contains an Android Compose starter with Room-backed local food records and a React/TypeScript Web starter with local guest food records. This is not yet the full product.
 
-> **Project state:** M0 documentation baseline. Planned features are not yet implemented. See [Project Status](docs/STATUS.md).
+## Build
+- Android (JDK 21, Android SDK 35, Gradle 8.14.3): gradle assembleDebug testDebugUnitTest.
+- Web (Node 22): cd web && npm install && npm test && npm run build.
+- CI: .github/workflows/m1-m5-build.yml. A debug APK is uploaded only after a successful Android build.
 
-## Product scope
-All 15 modules are required: Dashboard; Global Cookbook/Recipe Library; Meal Planner; Ingredient Intelligence/Pantry; Grocery Manager; Nutrition Intelligence; Budget Engine; Offline AI; Online AI; Food Image Intelligence; Recipe Creator Studio; Food Safety & Allergy Center; Food Waste Reduction; Optional Cloud Sync; Settings & Customization.
+## Product and design rules
+Local-first guest use; optional account/sync; zero mandatory paid APIs; cookbook-first recipes with verified provenance and rights; nutrition unknowns stay null; allergens are deterministic and evidence-backed; Online AI precedes Offline AI. Forest-green and warm-cream visual direction; see docs/UI_UX_SPEC.md.
 
-## Design direction
-Premium, modern, iOS-inspired UI across Android screens: forest-green and warm cream/white palette, deep forest/charcoal dark theme, rounded cards, clean typography, minimal line icons, high-quality food photography, clean navigation, and subtle motion. FOODWISE branding appears from the first splash/launch screen. See the [Premium UI Reference v2](docs/UI_DESIGN_REFERENCE_V2.md) and its six screen assets in [docs/ui-final](docs/ui-final/), alongside the [UI Design Reference Guide](docs/UI_DESIGN_REFERENCE.md), legacy [UI Reference Images](docs/ui-references/), and [UI/UX Specification](docs/UI_UX_SPEC.md).
-
-## Documentation
-- [Complete Product & Feature Specification](docs/PRODUCT_SPEC.md)
-- [Development Rules & Working Agreement](docs/WORK_RULES.md)
-- [Architecture Blueprint](docs/ARCHITECTURE.md)
-- [UI Design Reference Guide](docs/UI_DESIGN_REFERENCE.md)
-- [UI/UX & Branding Specification](docs/UI_UX_SPEC.md)
-- [M0–M20 Roadmap](docs/ROADMAP.md)
-- [QA & Release Criteria](docs/QA_RELEASE.md)
-- [Cookbook, Recipe & Food Data Policy](docs/RECIPE_DATA_POLICY.md)
-- [Current Project Status](docs/STATUS.md)
-
-## Key product rules
-- Guest Mode and local-first core use; account and cloud sync are optional.
-- Cookbook/recipe-book sources are the primary recipe provenance.
-- Preserve book title, author, publisher, edition/year, page, ISBN/source where available, and license/permission status.
-- Never redistribute copyrighted cookbook content without permission.
-- Never invent nutrition facts, prices, source metadata, or test results.
-- Allergen safety and critical calculations must use deterministic, traceable data.
-- Paid APIs are not mandatory; budget target is ৳0.
-
-## Development workflow
-Follow [WORK_RULES.md](docs/WORK_RULES.md). Requirements are traceable; every milestone has build/test/review gates; bugs use evidence-based diagnosis; features are not “verified” without real test evidence.
-
-## Roadmap
-See [M0–M20 Roadmap](docs/ROADMAP.md). Current state and next steps are in [STATUS.md](docs/STATUS.md).
-
-## Build status
-No APK, production Website, or runtime verification is claimed by this documentation baseline. Setup and build instructions will be added after the M1/M3 technology and project setup decisions are verified.
-
-
-## Photo UI reference
-- [Six-screen FOODWISE UI photo reference (JPG)](docs/ui-photo-reference/foodwise-all-six-screens.jpg)
+## Key documents
+- Product specification: docs/PRODUCT_SPEC.md
+- Architecture and ADR-009: docs/ARCHITECTURE.md, docs/ADR/ADR-009-M1-ARCHITECTURE-DECISIONS.md
+- UI/UX specification: docs/UI_UX_SPEC.md
+- M0–M20 roadmap: docs/ROADMAP.md
+- M1–M5 execution checklist: docs/M1_M5_CHECKLIST.md
+- QA/release criteria: docs/QA_RELEASE.md

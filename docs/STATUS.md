@@ -1,73 +1,31 @@
 # FOODWISE Project Status
-
-**Last updated:** 2026-12-03
-**M0 status:** COMPLETE — exit review passed  
+**Updated:** 2026-12-03  
 **Repository:** https://github.com/ishak6/FOODWISE  
-**Working branch:** main
+**Branch:** main  
+**M0:** Complete.  
+**M1–M5:** Foundation implementation in progress; none is yet declared complete.
 
-## Current state
-- Requirements traceability: FW-01–FW-15 and cross-cutting requirements committed; all 15 modules remain in scope.
-- M0 feasibility: complete. All M0 checklist exit criteria passed; downstream production/legal/device gates are tracked against M3/M5/M7/M13/M14/M16/M20 and are not silently treated as approved.
-- Bangladesh nutrition candidates: official FAO FCT 2013 XLSX and a pinned third-party FoodNetBD CSV mirror have now been downloaded and structurally audited. FAO workbook: 11 sheets, 381 coded foods, 15 groups, component-level missingness measured. FoodNetBD mirror: 600×56, 600 bilingual names, 38 repeated Bengali labels, no blank cells but many numeric zero values and low completeness-score rows. Both are still blocked from production ingestion pending source/provenance and expert review. FoodBD 2025 remains an image benchmark candidate only.
-- Bangladesh labelling law: all 15 pages of the official Bengali 2017 Gazette have been visually reviewed; the allergen clause is Section 8. BFSA posted a 2026 draft on 26-Jan-2026; public reporting on 15–16 Oct says it remained with the Ministry and was not finalised. The draft has a material apparent sulphite-threshold discrepancy. Qualified legal sign-off and final Gazette recheck remain open (see `docs/BANGLADESH_LABEL_LAW_AUDIT.md`).
-- Initial architecture options: ADR-001 through ADR-006 drafted as candidates; not final until M1 proof-of-concept. ADR-008 records the Online AI BYOK/consent candidate. Owner's AI sequencing decision is recorded: Online AI first (M14), Offline AI later (M15); core app remains local-first.
-- Android: Kotlin + Jetpack Compose proposed. Website: React + TypeScript leading candidate. Shared domain boundary remains open.
-- Food data: USDA FDC and Open Food Facts remain supplementary candidates with different license/quality constraints.
-- Recipe content: preliminary rights screen and a test-only Baked Custard sample from the 1910 Fannie Merritt Farmer edition are complete. Printed page 414 was verified; provenance validator enforces text license, attribution/share-alike and separate image rights. No images imported; production recipe importer and per-title rights checks remain M6/M7 gates.
-- UI reference audit: six SVG comps plus one PNG are inventoried; screenshot comparison protocol is committed. No runtime screenshot exists because no app has been built.
-- Safety/privacy: local-first, consent, data minimization and conservative allergen matching requirements documented; legal review remains open.
-- UI/UX: premium iOS-inspired forest-green/cream direction documented; six SVG design comps committed, not running-app screenshots.
-- Build environment: local container has Java 21 and Node 22/npm but no Android SDK/Gradle/adb. GitHub-hosted Ubuntu 26.04 runner has now passed a toolchain-only probe: Temurin 21, Android SDK platform 35, build-tools 35.0.0, ADB and Gradle 8.14.3. No Android app project exists yet, so no APK/app build is claimed.
-- M0 data validation tooling: streaming CSV auditor now reports numeric zero counts separately from missing values; XLSX structural auditor reports sheets, dimensions, formulas, non-empty cells and previews. Source audit workflow run #47046646081 successfully downloaded and audited the FAO XLSX and pinned FoodNetBD mirror. Unit tests passed on run #47046664256 before the latest zero-count enhancement; run #47046930324 is validating the latest change. Reports and source binaries are retained as GitHub Actions artifacts.
-- Source implementation: not started. APK not built. Website not deployed. Runtime UI tests/screenshots not established. M0 closure is a planning/feasibility milestone only.
+## Implemented and committed
+- Architecture baseline: Android native Kotlin/Compose, React/TypeScript/Vite PWA, local-first guest mode, Room/SQLite on Android, no mandatory backend; ADR-009.
+- UI foundation: forest-green/cream tokens and responsive direction; approved SVG comps remain references, not runtime screenshots.
+- Android project: Gradle app module, Compose launcher screen, Room database v1.
+- Database: Food, DataSource, FoodNutrient and FoodAllergen entities; DAO read/upsert/delete methods.
+- Domain: explicit food states, nullable nutrient values, units, basis grams, source references and serving-size scaling.
+- Web: React/TypeScript/Vite shell; guest food list stored locally in browser localStorage.
+- Tests: Android unit tests for known/unknown nutrient scaling; Web tests for scaling, unknown preservation and invalid serving size.
+- CI: m1-m5-build.yml builds Web and Android and uploads debug APK if Android build succeeds.
 
-- Data acquisition: official FAO Bangladesh FCT XLSX was downloaded and structurally audited; a pinned third-party FoodNetBD CSV mirror was downloaded and audited. Both evidence artifacts were generated by GitHub Actions run #47046646081. The mirror is not yet byte-for-byte verified against publisher download; both datasets remain blocked from production until expert review. See `docs/BANGLADESH_DATA_ACQUISITION.md` and `docs/M0_DATASET_AUDIT_FINDINGS.md`.
-- GitHub Actions trigger broadened to every push/PR on `main`; verified successful runs now exist for commits `fdfb12b`, `496cc44` and `31ce49e`. Latest run evidence is recorded in `docs/evidence/M0_CI_EVIDENCE_2026-12-03.md`.
+## Current CI evidence
+- Web build and tests passed on run #47057923681: https://github.com/ishak6/FOODWISE/actions/runs/47057923681
+- Android build/test was still running at last check. Do not treat it as passed until the run completes.
+- Earlier Android run #47057760405 failed because SDK setup attempted to install obsolete tools; workflow corrected to install platform-tools, platform 35 and build-tools 35.0.0.
+- Earlier M0 dataset-audit tests remain separately evidenced in M0_EXIT_REVIEW.md.
 
-- FAO Bangladesh FCT 2013 PDF and XLSX reviewed: 381 coded foods, 87 components, 15 food-group counts, 100 g edible-portion basis, unique food codes and raw/cooked yield-retention notes documented. XLSX structure and nutrient missingness audited; reuse clearance and scientific review remain open; see `docs/FAO_BANGLADESH_FCT_2013_PDF_AUDIT.md`.
+## M1–M5 remaining acceptance work
+See M1_M5_CHECKLIST.md. Main gaps: architecture diagrams and repository/use-case proof; full screen-by-screen UI prototypes and theme/accessibility checks; Android build, wrapper and UI tests; Room schema export, migration and transactional tests; Web IndexedDB; canonical nutrient catalogue, source/food-code mapping, unit normalization, importer validation and nutrition expert review.
 
-## Work log — 2026-12-03
-1. Re-checked main and committed requirement traceability.
-2. Added official-source feasibility notes for Android Compose, Kotlin web maturity, GitHub Pages, ONNX Runtime Mobile and food data APIs.
-3. Added data source/content rights audit and M1 architecture decision candidates.
-4. Added privacy, Android permissions, PWA storage durability and Codex-based allergen baseline.
-5. Added initial project risk register.
-6. Reviewed FAO's Bangladesh FCT 2013 PDF/XLSX record, FoodNetBD 2026 v1 metadata/license, and FoodBD 2025 image dataset metadata/license.
-7. Verified the Bangladesh Government Press 09-May-2017 Extraordinary Gazette archive entry for S.R.O. 93-Law/2017.
-8. Reviewed Bangladesh packaged-food labelling regulation index, USDA GAIN unofficial English translation (including allergen section), and BFSA's 2023 draft list.
-9. Inspected local build environment; Android toolchain is absent here.
-10. Re-fetched committed files from GitHub to verify publication.
-11. Ran the committed dataset-audit unit tests locally: 2 tests passed; Python syntax compilation passed. Evidence: `docs/evidence/M0_LOCAL_TEST_RUN_2026-12-03.md`.
-12. Verified GitHub Actions run #47042410983 on latest `main` commit `31ce49e`: audit-tool unit tests and Python syntax check passed.
-13. Recorded the Bangladesh 2017 allergen declaration provisions and preliminary risk/cost scores; controlling-language legal review remains open.
-
-## Next milestone
-
-M0 is closed. M1 (architecture and technology decisions) is next and has not been started in this task.
-1. Verify FoodNetBD mirror byte-for-byte against the publisher's original payload; review zero values, completeness scores, source citations and energy anomalies with a nutrition reviewer. Map FAO units and food states; do not silently convert blanks or zeros.
-2. Complete a full-page lawful recipe-text sample import/parser test. The current cookbook rights screen is metadata-only; no recipe importer exists yet.
-3. Obtain qualified Bangladesh legal interpretation; monitor whether the 2026 draft is gazetted and clarify its sulphite threshold before any compliance feature ships.
-4. Validate the provisional API 26+ support assumption against the actual physical Android 13 device and additional emulator versions during M3/M20.
-5. Validate ADR-008 through M1/M14 proof-of-concept and security tests; offline model feasibility remains deferred until M15.
-6. Revisit cost/risk scores and architecture decisions in M1 using measured implementation evidence.
-7. Conduct formal M0 exit review after the external recipe, nutrition and legal gates are resolved. Do not begin M1 while a release-blocking M0 gate remains open.
+## Product/data release gates
+All 15 modules remain in scope. Online AI is first (M14); Offline AI deferred to M15. FoodNetBD mirror authenticity and nutrition expert approval, FAO reuse/unit mapping, cookbook per-title rights, Bangladesh regulatory legal review, and FoodBD image dataset audit remain downstream gates. Do not silently import unverified data or convert unknown values to zero.
 
 ## Truthful delivery status
-No application code, APK, deployed website or runtime screenshot is claimed. The CSV mirror and official FAO XLSX have been structurally audited, but the FoodNetBD mirror has not been byte-verified against the publisher payload and neither dataset has received expert nutrition approval. The latest zero-count enhancement test run is still in progress. No milestone may be marked complete without its build/run/test evidence.
-
-
-## M0 exit evidence — 2026-12-03
-
-- Android hosted-runner probe: https://github.com/ishak6/FOODWISE/actions/runs/47046527014 — success.
-- Source acquisition and audit: https://github.com/ishak6/FOODWISE/actions/runs/47047164417 — FoodNetBD mirror and official FAO XLSX jobs both success.
-- Audit/unit tests with zero-count and recipe provenance checks: https://github.com/ishak6/FOODWISE/actions/runs/47047291090 — 14 tests and syntax check success.
-- M0 exit review: `docs/M0_EXIT_REVIEW.md`.
-
-## Downstream gates
-
-- M5/M11: verify FoodNetBD mirror against publisher payload, review nutrient zeros/completeness/energy anomalies, validate source-level data and obtain nutrition expert approval before production ingestion.
-- M6/M7: implement production recipe import/search and repeat item-level rights checks for every source; current Baked Custard record is test-only.
-- M13: qualified Bangladesh legal review, final 2026 Gazette check, resolve sulphite threshold discrepancy before any compliance claim.
-- M3/M20: build actual Android project and test on physical device/emulator matrix.
-- M1/M14: prove Online AI provider adapters, BYOK credentials, consent, security and deterministic fallback.
-- M16: audit FoodBD image dataset, consent/label quality and model feasibility.
+No production-ready app, APK verified on a physical device, deployed website, complete UI, or complete M1–M5 milestone closure is claimed. The committed app is an initial functional foundation (local food add/list on Android and Web), not the full FOODWISE product.
