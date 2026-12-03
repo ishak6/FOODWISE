@@ -22,15 +22,13 @@ abstract class FoodwiseDatabase : RoomDatabase() {
         @Volatile
         private var instance: FoodwiseDatabase? = null
 
-        fun get(context: Context): FoodwiseDatabase {
-            return instance ?: synchronized(this) {
-                instance ?: Room.databaseBuilder(
-                    context.applicationContext,
-                    FoodwiseDatabase::class.java,
-                    "foodwise.db"
-                ).build().also { database ->
-                    instance = database
-                }
+        fun get(context: Context): FoodwiseDatabase = instance ?: synchronized(this) {
+            instance ?: Room.databaseBuilder(
+                context.applicationContext,
+                FoodwiseDatabase::class.java,
+                "foodwise.db"
+            ).build().also { database ->
+                instance = database
             }
         }
     }
