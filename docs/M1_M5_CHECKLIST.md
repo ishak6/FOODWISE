@@ -21,15 +21,17 @@
 - [x] Specify light/dark/system themes, accessibility, touch targets and responsive states.
 - [ ] Implement and runtime-verify themes/navigation in the application (implementation/release gate, not design-baseline blocker).
 
-## M3 — Project setup — COMPLETE FOUNDATION
+## M3 — Project setup — IN PROGRESS
 - [x] Create Android Gradle project, Compose launcher and application module.
 - [x] Create React/TypeScript/Vite PWA with manifest, icon and service worker.
 - [x] Add GitHub Actions build/test workflow.
 - [x] Web install, unit tests and production build pass.
 - [x] Android assembleDebug and JVM unit tests pass on hosted runner (#47179112913).
 - [x] Pin JDK21, Gradle8.14.3, Android SDK/build-tools and Node22 toolchains in CI.
-- [ ] Add Gradle wrapper as a local developer convenience; CI currently installs pinned Gradle.
-- [ ] Full Android UI/browser end-to-end coverage is a later M18/M20 release gate.
+- [x] Add Android lint task and Web high-severity dependency audit to CI; latest result pending.
+- [ ] Generate and commit verified Gradle Wrapper scripts/JAR with pinned distribution SHA-256; bootstrap workflow added, generation result pending.
+- [ ] Add formatting enforcement, Kotlin static analysis and dependency license/SBOM checks.
+- [ ] Full Android UI/browser end-to-end coverage is a later M17/M19 release gate.
 
 ## M4 — Database — IN PROGRESS
 - [x] Add Room/SQLite database schema version 1 and configure Room schema export.
