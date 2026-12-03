@@ -33,7 +33,7 @@
 - [x] Generate and commit standard Gradle Wrapper scripts/JAR with Gradle 8.14.3 distribution SHA-256; wrapper JAR checksum verified in bootstrap workflow #47183562367.
 - [ ] Validate wrapper-based build and emulator tests on latest main CI.
 - [x] Add ktlint formatting enforcement and Android lint / TypeScript static-analysis gates.
-- [~] Web CycloneDX SBOM generated (85 components, all with license metadata); Android SBOM configured, awaiting latest CI. License policy and attribution review remain open.
+- [~] Web CycloneDX SBOM generated (85 components, all with license metadata; audit recorded in docs/WEB_DEPENDENCY_LICENSE_AUDIT.md); Android SBOM configured, awaiting latest CI. Ship third-party notices including CC-BY attribution.
 - [ ] Full Android UI/browser end-to-end coverage is a later M17/M19 release gate.
 
 ## M4 — Database — IN PROGRESS
