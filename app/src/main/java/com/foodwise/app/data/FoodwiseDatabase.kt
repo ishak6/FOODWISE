@@ -22,8 +22,7 @@ abstract class FoodwiseDatabase : RoomDatabase() {
         @Volatile
         private var instance: FoodwiseDatabase? = null
 
-        fun get(context: Context): FoodwiseDatabase =
-            instance ?: synchronized(this) {
+        fun get(context: Context): FoodwiseDatabase = instance ?: synchronized(this) {
                 instance
                     ?: Room.databaseBuilder(
                         context.applicationContext,
