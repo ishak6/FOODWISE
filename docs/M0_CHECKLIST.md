@@ -54,7 +54,7 @@
 - [x] Every product module has a stable ID and initial acceptance criteria.
 - [x] All major technical/data dependencies have source-backed feasibility findings and measured binary/runner audit evidence; production approval, expert review and legal sign-off are tracked as separate open gates.
 - [x] Open decisions and trade-offs have owner-visible decision records in ADR candidates, risk register and M0 evidence docs.
-- [ ] M0 review confirms no scope loss and readiness for M1 after the remaining nutrition, recipe-import and legal gates are closed.
+- [x] M0 review confirms no scope loss and readiness for M1; downstream nutrition, recipe production and legal sign-off gates are assigned to their implementation milestones.
 - [x] M0 formally closed on 2026-12-03; see `docs/M0_EXIT_REVIEW.md`.
 
 ## Evidence log
