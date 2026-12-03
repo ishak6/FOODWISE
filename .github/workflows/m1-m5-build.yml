@@ -47,6 +47,9 @@ jobs:
           if [[ -e /dev/kvm ]]; then
             ls -l /dev/kvm
             id
+            # GitHub-hosted runner user is not in the kvm group by default.
+            # This runner is ephemeral; grant only this job access to the emulator device.
+            sudo chmod 666 /dev/kvm
             if [[ -r /dev/kvm && -w /dev/kvm ]]; then
               echo "KVM is accessible to the runner."
             else
