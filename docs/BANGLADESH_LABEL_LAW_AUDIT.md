@@ -27,7 +27,7 @@
 ## 2026 BFSA draft — not yet a final regulation
 
 BFSA publicly posted a draft titled Safe Food (Packaged Food Labelling) Regulations, 2026 on 26 January 2026 and invited comments by 15 February 2026:
-- Official BFSA draft notice: https://bfsa.gov.bd/pages/laws/হarmonized-draft-safe-food-packaged-food-labelling-regulations-2026
+- Official BFSA draft notice: https://bfsa.gov.bd/pages/laws/%E0%A6%B9%E0%A6%BE%E0%A6%B0%E0%A6%AE%E0%A7%8B%E0%A6%A8%E0%A6%BE%E0%A6%87%E0%A6%9C%E0%A6%95%E0%A7%83%E0%A6%A4-%E0%A6%96%E0%A6%B8%E0%A7%9C%E0%A6%BE-%E0%A6%A8%E0%A6%BF%E0%A6%B0%E0%A6%BE%E0%A6%AA%E0%A6%A6-%E0%A6%96%E0%A6%BE%E0%A6%A6%E0%A7%8D%E0%A6%AF-%E0%A6%AE%E0%A7%8B%E0%A7%9C%E0%A6%95%E0%A6%BE%E0%A6%AC%E0%A6%A6%E0%A7%8D%E0%A6%A7-%E0%A6%96%E0%A6%BE%E0%A6%A6%E0%A7%8D%E0%A6%AF-%E0%A6%B2%E0%A7%87%E0%A6%AC%E0%A7%87%E0%A6%B2%E0%A6%BF%E0%A6%82-%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AC%E0%A6%BF%E0%A6%A7%E0%A6%BE%E0%A6%A8%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%BE-%E0%A7%A8%E0%A6%A6%E0%A6%B6%E0%A7%pdf-uu213j-69771ee9e2b9ffd37495d0e8
 - Draft PDF: https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bfsa/2026/0/62d56fb0-3dd3-4ccb-8106-2355316416b6.pdf
 
 The draft has an unfilled S.R.O. number/date and says it would commence six months after notification. It is not itself a gazetted, effective regulation.

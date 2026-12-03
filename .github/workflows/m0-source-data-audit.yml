@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
     paths:
+      - "scripts/audit_food_dataset.py"
+      - "tests/test_audit_food_dataset.py"
       - "scripts/audit_food_xlsx.py"
       - "tests/test_audit_food_xlsx.py"
       - ".github/workflows/m0-source-data-audit.yml"
