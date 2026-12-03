@@ -65,4 +65,6 @@ jobs:
             exit 0
           fi
           git commit -m "build: add verified Gradle 8.14.3 wrapper"
+          git fetch origin main
+          git rebase origin/main
           git push origin HEAD:main
