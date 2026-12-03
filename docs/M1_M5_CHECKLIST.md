@@ -28,10 +28,12 @@
 - [x] Web install, unit tests and production build pass.
 - [x] Android assembleDebug and JVM unit tests pass on hosted runner (#47179112913).
 - [x] Pin JDK21, Gradle8.14.3, Android SDK/build-tools and Node22 toolchains in CI.
-- [x] Add Android lint task and Web high-severity dependency audit to CI; latest result pending.
+- [x] Android lintDebug passed in workflow #47183116988; Web npm audit, tests and build passed in workflow #47185123392.
+- [x] ktlintCheck passed in workflow #47185123392.
 - [x] Generate and commit standard Gradle Wrapper scripts/JAR with Gradle 8.14.3 distribution SHA-256; wrapper JAR checksum verified in bootstrap workflow #47183562367.
 - [ ] Validate wrapper-based build and emulator tests on latest main CI.
-- [ ] Add formatting enforcement, Kotlin static analysis and dependency license/SBOM checks.
+- [x] Add ktlint formatting enforcement and Android lint / TypeScript static-analysis gates.
+- [~] Web CycloneDX SBOM generated (85 components, all with license metadata); Android SBOM configured, awaiting latest CI. License policy and attribution review remain open.
 - [ ] Full Android UI/browser end-to-end coverage is a later M17/M19 release gate.
 
 ## M4 — Database — IN PROGRESS
