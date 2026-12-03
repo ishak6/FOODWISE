@@ -33,16 +33,27 @@ function App(){
  const[food,setFood]=React.useState("");
  const[items,setItems]=React.useState<FoodItem[]>([]);
  const[error,setError]=React.useState("");
- const[theme,setTheme]=React.useState<"light"|"dark">(()=>localStorage.getItem("foodwise-theme")==="dark"?"dark":"light");
+ type ThemePreference="light"|"dark"|"system";
+ const[theme,setTheme]=React.useState<ThemePreference>(()=>{const saved=localStorage.getItem("foodwise-theme");return saved==="light"||saved==="dark"||saved==="system"?saved:"system";});
+ const[effectiveTheme,setEffectiveTheme]=React.useState<"light"|"dark">(()=>window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
  const[query,setQuery]=React.useState("");
  const[menuOpen,setMenuOpen]=React.useState(false);
+ const[mobileSearchOpen,setMobileSearchOpen]=React.useState(false);
  React.useEffect(()=>{listFoods().then(setItems).catch(()=>setError("This browser could not open local storage."));},[]);
- React.useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem("foodwise-theme",theme);},[theme]);
+ React.useEffect(()=>{
+  const media=window.matchMedia("(prefers-color-scheme: dark)");
+  const apply=()=>{const next=theme==="system"?(media.matches?"dark":"light"):theme;setEffectiveTheme(next);document.documentElement.dataset.theme=next;};
+  apply();
+  media.addEventListener("change",apply);
+  localStorage.setItem("foodwise-theme",theme);
+  return()=>media.removeEventListener("change",apply);
+ },[theme]);
+ React.useEffect(()=>{const onKeyDown=(event:KeyboardEvent)=>{if(event.key==="Escape"){setMenuOpen(false);setMobileSearchOpen(false);setQuery("");}};window.addEventListener("keydown",onKeyDown);return()=>window.removeEventListener("keydown",onKeyDown);},[]);
  async function addFood(e?:React.FormEvent){e?.preventDefault();const name=food.trim();if(!name)return;try{await saveFood({id:crypto.randomUUID(),name,createdAt:Date.now()});setItems(await listFoods());setFood("");setError("");}catch{setError("Could not save this food on this device.");}}
  async function removeFood(id:string){try{await deleteFood(id);setItems(await listFoods());}catch{setError("Could not remove this food.");}}
  const current=modules.find(m=>m.id===active)??modules[0];
  const filtered=modules.filter(m=>(m.name+" "+m.subtitle).toLowerCase().includes(query.toLowerCase()));
- const choose=(id:string)=>{setActive(id);setMenuOpen(false);setQuery("");};
+ const choose=(id:string)=>{setActive(id);setMenuOpen(false);setMobileSearchOpen(false);setQuery("");};
  return <div className="app-shell">
   <aside className={menuOpen?"sidebar open":"sidebar"}>
    <button className="brand" onClick={()=>choose("dashboard")} aria-label="FOODWISE home"><span className="brand-mark">f</span><span><b>FOODWISE</b><small>FOOD & NUTRITION</small></span></button>
@@ -52,7 +63,7 @@ function App(){
   </aside>
   {menuOpen&&<button className="scrim" onClick={()=>setMenuOpen(false)} aria-label="Close menu"/>}
   <main className="main-area">
-   <header className="topbar"><div className="top-left"><button className="mobile-menu" onClick={()=>setMenuOpen(true)} aria-label="Open navigation">☰</button><div className="breadcrumb">Workspace <span>/</span> <b>{current.name}</b></div></div><div className="top-actions"><label className="search-box"><span>⌕</span><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search modules..." aria-label="Search modules"/></label><button className="icon-button" onClick={()=>setTheme(theme==="light"?"dark":"light")} aria-label="Toggle theme">{theme==="light"?"☾":"☀"}</button><div className="top-avatar">G</div></div></header>
+   <header className="topbar"><div className="top-left"><button className="mobile-menu" onClick={()=>setMenuOpen(true)} aria-label="Open navigation" aria-expanded={menuOpen}>☰</button><div className="breadcrumb">Workspace <span>/</span> <b>{current.name}</b></div></div><div className="top-actions"><label className={"search-box "+(mobileSearchOpen?"is-open":"")}><span>⌕</span><input autoFocus={mobileSearchOpen} value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search modules..." aria-label="Search modules"/></label><button className="icon-button mobile-search-toggle" onClick={()=>setMobileSearchOpen(v=>!v)} aria-label={mobileSearchOpen?"Close search":"Open search"} aria-expanded={mobileSearchOpen}>⌕</button><button className="icon-button theme-toggle" onClick={()=>setTheme(effectiveTheme==="light"?"dark":"light")} aria-label="Toggle theme">{effectiveTheme==="light"?"☾":"☀"}</button><div className="top-avatar">G</div></div></header>
    <div className="page-content">
     {query?<section className="search-results"><div className="eyebrow">MODULE SEARCH</div><h2>Find a workspace</h2><div className="module-grid">{filtered.map(m=><ModuleCard key={m.id} item={m} onClick={()=>choose(m.id)}/>)}</div>{!filtered.length&&<p className="muted">No modules match “{query}”.</p>}</section>:active==="dashboard"?<Dashboard items={items} food={food} setFood={setFood} addFood={addFood} removeFood={removeFood} error={error} choose={choose}/>:active==="settings"?<Settings theme={theme} setTheme={setTheme}/>:<ModulePage item={current} onBack={()=>choose("dashboard")}/>}
     <footer className="page-footer"><span>© 2026 FOODWISE</span><span>Guest mode · Local-first · Built for better food choices</span></footer>
@@ -75,5 +86,5 @@ function Dashboard({items,food,setFood,addFood,removeFood,error,choose}:{items:F
 }
 function Stat({label,value,detail,icon}:{label:string;value:string;detail:string;icon:string}){return <div className="stat-card"><div className="stat-top"><span>{label}</span><i>{icon}</i></div><strong>{value}</strong><small>{detail}</small></div>}
 function ModulePage({item,onBack}:{item:ModuleInfo;onBack:()=>void}){return <section className="module-detail"><button className="back-link" onClick={onBack}>← Back to overview</button><div className="detail-icon">{item.icon}</div><div className="eyebrow">{item.group.toUpperCase()} MODULE</div><h1>{item.name}</h1><p className="detail-subtitle">{item.description}</p><div className="implementation-note"><span className="note-icon">✦</span><div><b>{item.status==="active"?"Available in this build":"Implementation planned"}</b><p>{item.status==="active"?"This module is part of the current website foundation.":"This module is included in the product roadmap, but its working features are not yet implemented. It will be delivered in its milestone with real data, validation and tested interactions."}</p></div></div><div className="detail-checklist"><h3>Module principles</h3><ul><li>Responsive layout for desktop and mobile</li><li>Local-first data handling where applicable</li><li>Clear empty, loading, error and success states</li><li>Evidence-backed information; unknown values stay unknown</li></ul></div></section>}
-function Settings({theme,setTheme}:{theme:"light"|"dark";setTheme:(v:"light"|"dark")=>void}){return <section className="settings-page"><div className="eyebrow">PREFERENCES</div><h1>Settings</h1><p>Make FOODWISE feel right for you.</p><div className="setting-row"><div><b>Appearance</b><small>Choose a comfortable interface theme.</small></div><div className="theme-switch"><button className={theme==="light"?"chosen":""} onClick={()=>setTheme("light")}>☀ Light</button><button className={theme==="dark"?"chosen":""} onClick={()=>setTheme("dark")}>☾ Dark</button></div></div><div className="setting-row"><div><b>Privacy</b><small>Food records stay in this browser on this device.</small></div><span className="status-live">Local-first</span></div><div className="setting-row"><div><b>Account & cloud sync</b><small>Optional sign-in and sync are not enabled in this build.</small></div><span className="status-planned">Planned</span></div></section>}
+function Settings({theme,setTheme}:{theme:"light"|"dark"|"system";setTheme:(v:"light"|"dark"|"system")=>void}){return <section className="settings-page"><div className="eyebrow">PREFERENCES</div><h1>Settings</h1><p>Make FOODWISE feel right for you.</p><div className="setting-row"><div><b>Appearance</b><small>Choose light, dark, or follow your device setting.</small></div><div className="theme-switch"><button aria-pressed={theme==="light"} className={theme==="light"?"chosen":""} onClick={()=>setTheme("light")}>☀ Light</button><button aria-pressed={theme==="dark"} className={theme==="dark"?"chosen":""} onClick={()=>setTheme("dark")}>☾ Dark</button><button aria-pressed={theme==="system"} className={theme==="system"?"chosen":""} onClick={()=>setTheme("system")}>◐ System</button></div></div><div className="setting-row"><div><b>Privacy</b><small>Food records stay in this browser on this device.</small></div><span className="status-live">Local-first</span></div><div className="setting-row"><div><b>Account & cloud sync</b><small>Optional sign-in and sync are not enabled in this build.</small></div><span className="status-planned">Planned</span></div></section>}
 createRoot(document.getElementById("root")!).render(<React.StrictMode><App/></React.StrictMode>);
