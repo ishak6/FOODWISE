@@ -12,7 +12,7 @@
 - Initial architecture options: ADR-001 through ADR-006 drafted as candidates; not final until M1 proof-of-concept.
 - Android: Kotlin + Jetpack Compose proposed. Website: React + TypeScript leading candidate. Shared domain boundary remains open.
 - Food data: USDA FDC and Open Food Facts remain supplementary candidates with different license/quality constraints.
-- Recipe content: title/edition-level rights audit required; no bulk cookbook ingestion approved.
+- Recipe content: title/edition-level rights audit template and release gates committed; no cookbook has passed item-level review, so no bulk ingestion is approved.\n- UI reference audit: six SVG comps plus one PNG are inventoried; screenshot comparison protocol is committed. No runtime screenshot exists because no app has been built.
 - Safety/privacy: local-first, consent, data minimization and conservative allergen matching requirements documented; legal review remains open.
 - UI/UX: premium iOS-inspired forest-green/cream direction documented; six SVG design comps committed, not running-app screenshots.
 - Build environment: current container has Java 21 and Node 22/npm, but no Gradle, Android SDK or adb. Android build/run cannot be truthfully claimed from this container; a GitHub Actions runner must be validated for Android builds.
@@ -33,7 +33,7 @@
 
 ## Next gates — M0 remains open
 1. Obtain and audit actual Bangladesh FCT XLSX and FoodNetBD CSV with the committed audit harness; calculate food-group coverage and per-nutrient missingness.
-2. Complete item-level cookbook/open-license source audit and a lawful sample import.
+2. Apply the committed cookbook rights audit to a real candidate title and perform a lawful sample import only if its license/permission permits it.
 3. Verify authoritative Bangladesh Gazette text, amendments and commencement status for labelling/allergen rules.
 4. Evaluate offline model license, artifact size and target-device runtime feasibility.
 5. Confirm target Android OS/device range and test GitHub Actions Android toolchain.

@@ -31,6 +31,7 @@
 - [x] Create a deterministic CSV audit CLI, unit-test cases and GitHub Actions workflow for repeatable dataset validation.
 - [ ] Obtain publisher source CSV/XLSX files and run the audit; CI execution is not yet observed.
 - [ ] Complete item-level cookbook/open-license source audit and sample import.
+- [x] Define cookbook rights evidence schema, intake decisions, attribution controls and release-blocking tests; no book approved yet.
 - [x] Reviewed ONNX Runtime Mobile availability at a high level.
 - [ ] Evaluate candidate model licenses, sizes, RAM/CPU and device performance.
 - [x] Documented privacy/data-minimization and PWA storage durability baseline.
@@ -60,3 +61,4 @@
 | 2026-12-03 | FoodNetBD and FoodBD Mendeley landing pages inspected | Candidate bilingual nutrition and meal-image datasets identified; binaries not yet downloaded or parsed |
 | 2026-12-03 | Execution environment inspected | Java/Node available; Android SDK, adb and Gradle absent; no Android build claimed |
 | 2026-12-03 | Food dataset audit CLI, unit tests and GitHub Actions workflow committed | Tooling published; real source-file audit and CI run still pending |
+| 2026-12-03 | Cookbook rights audit gate and UI reference inventory committed | No cookbook rights approval or runtime screenshot claimed |
