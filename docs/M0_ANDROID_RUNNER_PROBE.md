@@ -1,29 +1,15 @@
-# M0 Android hosted-runner capability probe
+# M0 Android runner probe — execution log
 
-**Purpose:** establish whether a clean GitHub-hosted Ubuntu runner can provision the Android toolchain before an application project exists.
+## Attempt 1 — 2026-12-03
 
-## Probe contract
+- Run: https://github.com/ishak6/FOODWISE/actions/runs/47046444718
+- Runner: GitHub-hosted Ubuntu 26.04 (ubuntu-26.04)
+- Java: Temurin 21.0.13 installed successfully.
+- Failure: android-actions/setup-android@v3 used its default package list 'tools platform-tools'; Google's current SDK repository no longer contains the legacy 'tools' package. The action stopped before SDK platform/build-tools and Gradle verification.
+- Root cause confirmed by the workflow log: 'Warning: Failed to find package tools'.
+- Fix: override the action package list to platform-tools only; current command-line tools are managed by the action. Update checkout/setup-java to current supported major versions.
+- This failure is an action configuration issue, not evidence that GitHub-hosted Android runners are unavailable.
 
-Workflow: `.github/workflows/m0-android-runner-probe.yml`
+## Status
 
-- Runner: `ubuntu-latest`
-- JDK: Temurin 21
-- Android SDK: setup-android action
-- Installed packages: platform-tools, Android platform 35, build-tools 35.0.0
-- Gradle: 8.14.3 provisioned with the official Gradle setup action
-- Assertions: Java, ANDROID_HOME, sdkmanager, adb, platform directory, build-tools directory and Gradle executable/version.
-
-## Interpretation
-
-- A successful run proves the hosted runner can provision the selected baseline toolchain.
-- It does **not** prove an Android app compiles: the repository has no Gradle Android project or Gradle Wrapper yet.
-- AGP/Gradle/Kotlin versions and compile/target SDK must be locked in M1 against official compatibility data.
-- A later M3 workflow must build the real Android project and run unit/lint/instrumented tests. This probe is not a substitute.
-
-## Device matrix assumption for planning
-
-Until the owner supplies a narrower support range, plan Android 8.0 (API 26) as the minimum supported OS and test API 26, 29, 33, 35 plus the owner's Android 13 physical device when available. This is a provisional product assumption, not a measured compatibility claim.
-
-## Current evidence
-
-The probe is committed and will run on push to main. Record the workflow run URL, job result, installed SDK packages and Gradle version here after GitHub Actions completes. No result is claimed before that run finishes.
+A corrected workflow is being run. Do not mark Android runner capability verified until the corrected run completes all SDK and Gradle checks.
