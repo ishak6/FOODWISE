@@ -34,6 +34,7 @@
 - [ ] Validate wrapper-based build and emulator tests on latest main CI.
 - [x] Add ktlint formatting enforcement and Android lint / TypeScript static-analysis gates.
 - [~] Web CycloneDX SBOM generated (85 components, all with license metadata; audit recorded in docs/WEB_DEPENDENCY_LICENSE_AUDIT.md); Android SBOM configured, awaiting latest CI. Ship third-party notices including CC-BY attribution.
+- [~] Unsigned assembleRelease APK build and artifact retention are configured; production signing and release verification remain open.
 - [ ] Full Android UI/browser end-to-end coverage is a later M17/M19 release gate.
 
 ## M4 — Database — IN PROGRESS
