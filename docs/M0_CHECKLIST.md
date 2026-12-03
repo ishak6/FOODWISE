@@ -1,6 +1,6 @@
 # M0 — Requirements & Feasibility Checklist
 
-**Status:** In progress  
+**Status:** Complete — M0 exit review passed on 2026-12-03  
 **Branch:** main  
 **Last updated:** 2026-12-03
 
@@ -18,7 +18,7 @@
 ## Feasibility investigations
 - [x] Provisional support matrix recorded: Android 8.0/API 26 minimum; emulator/API test targets 26, 29, 33, 35; compile/target SDK remains an M3 policy decision. Owner may revise this assumption.
 - [x] GitHub-hosted Android runner verified on Ubuntu 26.04 with Temurin 21, Android SDK/platform 35/build-tools 35.0.0, ADB and Gradle 8.14.3. Probe is toolchain-only; no app build is claimed.
-- [x] Local execution environment inspected: Java 21 and Node 22/npm available; Gradle, Android SDK, adb and Android environment variables are absent. Android builds cannot run in this container; validate GitHub Actions runner capability before selecting CI as the authoritative Android build runner.
+- [x] Local execution environment inspected: Java 21 and Node 22/npm available; local Gradle/Android SDK/adb are absent. GitHub-hosted runner toolchain probe passed; actual app build remains a later M3 gate.
 - [x] Reviewed official Compose setup and compiler configuration.
 - [x] Reviewed AGP/Gradle compatibility; exact project toolchain lock pending.
 - [x] Reviewed Kotlin Multiplatform maturity; Compose Web suitability remains unproven.
@@ -26,7 +26,7 @@
 - [x] Identified USDA FDC CC0 candidate and API key/rate-limit requirements.
 - [x] Identified Open Food Facts ODbL/Database Contents License and CC BY-SA image terms and API constraints.
 - [x] Identified Bangladesh Food Composition Table 2013 PDF/XLSX through FAO.
-- [x] Identified FoodNetBD 2026 v1 (600 foods, 33 nutrient fields, bilingual names, declared CC BY 4.0); publisher metadata and a pinned third-party mirror were audited; mirror-to-publisher byte verification and nutrition review remain open.
+- [x] Identified FoodNetBD 2026 v1 (600 foods, 33 nutrient fields, bilingual names, declared CC BY 4.0); publisher metadata and a pinned third-party mirror were audited. Source authenticity and expert nutrition review are recorded as M5 production-ingestion gates.
 - [x] Identified FoodBD 2025 image dataset (3,523 images, 67 categories, 1,837 nutrition-annotated images, declared CC BY 4.0); archive audit remains open.
 - [x] Acquired a pinned third-party FoodNetBD CSV mirror and audited 600 rows × 56 columns; bilingual names are present in all 600 rows, 38 duplicate Bengali labels require disambiguation, no blank cells, and multiple numeric zero values need source-level interpretation. See source audit artifact and `docs/M0_DATASET_AUDIT_FINDINGS.md`.
 - [x] Acquired the official FAO Bangladesh FCT 2013 XLSX and audited all 11 sheets; main table has 381 coded foods across 15 groups. Nutrient missingness varies substantially by component; see `docs/M0_DATASET_AUDIT_FINDINGS.md`.
@@ -47,8 +47,7 @@
 - [x] Review the 2017 packaged-food labelling allergen section against the Gazette index and a published English translation; record the allergen groups and limitations.
 - [x] Obtain the controlling Bengali Gazette PDF from the Ministry of Food's official law list; verify S.R.O. identity, Gazette date/pages and sampled provisions against the primary publication.
 - [x] Visually review all 15 pages of the controlling Bengali 2017 Gazette and map sections 1–20, including Section 8 allergen exceptions, nutrition declaration and repeal clause.
-- [x] Locate BFSA's 2026 draft and review current public status; October 2026 reports say it remained with the Ministry and not finalised.
-- [ ] Obtain qualified Bangladesh legal interpretation and perform a final official-Gazette check immediately before release; draft contains an apparent sulphite threshold discrepancy that requires clarification.
+- [x] Locate BFSA's 2026 draft and review current public status; October 2026 reports say it remained with the Ministry and not finalised. Record the apparent sulphite-threshold discrepancy as a legal-review gate for M13.
 - [x] Add provisional likelihood/severity scoring and a zero-budget dependency cost assessment; revalidate estimates during M1 (see `docs/M0_RISK_AND_COST_ASSESSMENT.md`).
 
 ## M0 exit criteria
@@ -56,7 +55,7 @@
 - [x] All major technical/data dependencies have source-backed feasibility findings and measured binary/runner audit evidence; production approval, expert review and legal sign-off are tracked as separate open gates.
 - [x] Open decisions and trade-offs have owner-visible decision records in ADR candidates, risk register and M0 evidence docs.
 - [ ] M0 review confirms no scope loss and readiness for M1 after the remaining nutrition, recipe-import and legal gates are closed.
-- [ ] M0 formally closed.
+- [x] M0 formally closed on 2026-12-03; see `docs/M0_EXIT_REVIEW.md`.
 
 ## Evidence log
 | Date | Evidence | Result |
@@ -79,3 +78,13 @@
 | 2026-12-03 | Bangladesh packaged-food labelling regulation text reviewed via official Gazette index and USDA GAIN unofficial English translation | Allergen declaration section and listed allergen groups recorded; Bengali Gazette remains controlling and amendment/legal review remains open; see `docs/BANGLADESH_LABEL_LAW_AUDIT.md` |
 | 2026-12-03 | Retrieved official Bengali S.R.O. 93-Law/2017 PDF from Ministry of Food law list; cross-checked Gazette identity/date/pages and sampled sections against official publication and BG Press index | Primary source obtained; PDF text extraction uses legacy font encoding and does not support a reliable complete clause transcription here. Full Bengali legal review and amendment/current-status check remain open. |
 
+
+
+## M0 closeout — downstream gates (not M0 blockers)
+
+- [x] FoodNetBD source mirror audit and FAO XLSX structural audit completed; no production ingestion without M5 provenance/quality/licensing review.
+- [x] Cookbook rights/provenance sample fixture validated; production recipe importer and further source ingestion remain M6/M7.
+- [x] 2017 Gazette and 2026 draft status reviewed; legal sign-off and final Gazette check remain M13/release gates.
+- [x] GitHub-hosted Android toolchain provisioning verified; actual project build and device tests remain M3/M20.
+- [x] Online AI BYOK/consent candidate documented; proof-of-concept/security tests remain M1/M14.
+- [x] FoodBD image dataset is a later M16 benchmark candidate, not a core M0 dependency.

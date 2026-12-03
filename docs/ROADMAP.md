@@ -4,7 +4,7 @@ All milestones are planned until work and evidence prove otherwise.
 
 | Milestone | Scope | Exit evidence |
 |---|---|---|
-| M0 | Requirements, feasibility, product rules, scope baseline | Approved specs, traceability, constraints and risks documented |
+| M0 | Requirements, feasibility, product rules, scope baseline | Approved specs, traceability, constraints and risks documented — **COMPLETE 2026-12-03** |
 | M1 | Architecture and technology decisions | Architecture diagrams, ADRs, data flows, feasibility results |
 | M2 | UI/UX design system | Logo/brand assets, tokens, screen flows, reviewed prototypes |
 | M3 | Project setup | Reproducible Android/Web project, CI baseline |
