@@ -1,6 +1,6 @@
 # FOODWISE M0 Exit Review
 
-**Date:** 2026-12-03  
+**Date:** 2026-12-04 (scope synchronization addendum)  
 **Branch:** main  
 **Decision:** M0 COMPLETE; M1 is next and has not been started in this task.
 
@@ -8,7 +8,7 @@
 
 | Criterion | Evidence | Result |
 |---|---|---|
-| Product scope and all modules traceable | FW-01–FW-15, requirements traceability and M0 checklist | Pass |
+| Product scope and all modules traceable | 14 active modules, requirements traceability and updated M0 checklist | Pass |
 | Technical feasibility findings source-backed | Android/Compose, PWA/Pages, APIs, storage, AI, CI and cost/risk records | Pass |
 | Android build runner capability | GitHub Actions runner probe #47046527014; Java 21, Android SDK platform 35, build-tools 35.0.0, ADB, Gradle 8.14.3 | Pass |
 | Bangladesh nutrition source binaries acquired and structurally audited | FoodNetBD mirror and official FAO XLSX audit run #47047164417; SHA-256 and reports in artifacts | Pass for feasibility; not production approval |
@@ -44,8 +44,8 @@ These are tracked implementation/release gates, not hidden M0 work. They must be
 
 ## Scope and assumptions
 
-- All 15 FOODWISE modules remain in scope.
-- Online AI is first (M14); Offline AI remains deferred (M15).
+- The 14 currently approved FOODWISE modules remain in scope.
+- Online AI is the only AI engine in the currently approved scope (M14).
 - Core app remains local-first; no paid API is mandatory.
 - Provisional Android minimum support assumption: API 26; emulator targets API 26/29/33/35. Final compile/target SDK is selected in M3 against current Android policy.
 - The actual Android project, APK, website deployment and runtime UI have not been created in M0.
@@ -53,3 +53,8 @@ These are tracked implementation/release gates, not hidden M0 work. They must be
 ## Final decision
 
 M0 exit criteria are met. M0 is formally closed. Proceed to M1 only as the next milestone; do not treat any downstream gate above as approved or complete merely because M0 is closed.
+
+
+## 2026-12-04 scope synchronization addendum
+
+The owner removed the previously proposed Offline AI feature from the current product scope. The active product module count is now 14. This is a scope reduction, not a deferred implementation milestone. M0 remains closed because requirements, feasibility and traceability were synchronized before proceeding to M1. Future reconsideration requires a new explicit scope decision.
