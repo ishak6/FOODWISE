@@ -10,7 +10,7 @@
 - Global search opens food, ingredient, recipe and cookbook results with source/region filters.
 - Every destructive action has confirmation and undo where safe.
 
-## Screen specifications by module
+## Screen specifications by the 14 active modules
 
 ### FW-01 Personal Food Dashboard
 Cards: today's meals, nutrient summary, budget used/remaining, grocery progress, water intake, weekly overview. Quick actions: add meal, log water, add grocery item, open planner. Empty state guides first setup; error state retains cached local summary.
@@ -32,9 +32,6 @@ Food search/detail; diary by meal; per-100g/per-serving switch; macro/micronutri
 
 ### FW-07 Food Budget Engine
 Daily/weekly/monthly/per-meal budget, expenses, recipe cost, low-cost plans and history. Every price shows currency and date; stale or missing prices are not presented as current.
-
-### FW-08 Offline AI Engine (M15, deferred)
-Model availability, license, download size, storage use, device compatibility and offline capabilities. Do not expose a working chat action until a supported model is installed and validated. Online AI remains first.
 
 ### FW-09 Online AI Engine (M14, first)
 Provider/model selector, credential status, task selection and conversation. Before each data category leaves device, show exactly what will be sent and request consent. No API key embedded in app/web source; no silent provider switch. Show timeout, quota, offline and invalid-response states with deterministic fallback.
@@ -67,4 +64,4 @@ Language, light/dark/system theme, currency, units, dietary preferences, allergi
 - Light/dark/system themes must preserve contrast and food-status meaning without relying on color alone.
 
 ## Design reference coverage
-The six approved SVG comps cover Dashboard, Recipe Library, Meal Planner, Nutrition Dashboard, Grocery Manager and AI Assistant. The approved photo reference is an inspiration/reference asset only. Remaining module screens follow the component and state contracts above and require implementation screenshots during M20.
+The six approved SVG comps cover Dashboard, Recipe Library, Meal Planner, Nutrition Dashboard, Grocery Manager and AI Assistant. The approved photo reference is an inspiration/reference asset only. Remaining module screens follow the component and state contracts above and require implementation screenshots during M19.
