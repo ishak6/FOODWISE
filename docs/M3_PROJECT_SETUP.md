@@ -38,8 +38,9 @@ The M1–M5 workflow provisions JDK 21 and Android SDK 36/build-tools 36.0.0, va
 ## M3 remaining exit criteria
 - [x] Commit standard Gradle Wrapper scripts/JAR and pin Gradle 8.14.3 distribution SHA-256; bootstrap generation and official JAR checksum validation passed in workflow #47183562367.
 - [ ] Verify the checked-in wrapper end-to-end in the latest Android CI run.
-- [ ] Add formatting enforcement and Kotlin static-analysis configuration.
-- [ ] Add dependency license/SBOM report and policy gate for Android and Web.
+- [x] Add ktlint formatting enforcement; ktlintCheck passed in workflow #47185123392.
+- [x] Android lintDebug and Web TypeScript build provide platform static-analysis gates; Android lint passed in workflow #47183116988.
+- [~] Web CycloneDX SBOM generated successfully (85 components; license metadata present for all components). Android SBOM generation is configured and awaiting CI; formal license policy/attribution review remains open.
 - [ ] Add reproducible release build configuration and artifact retention/verification.
 - [ ] Confirm all new CI gates pass on the latest main commit.
 - [ ] Document local setup and validate from a clean checkout.
