@@ -28,6 +28,8 @@
 - [x] Identified FoodNetBD 2026 v1 (600 foods, 33 nutrient fields, bilingual names, declared CC BY 4.0); landing page inspected; actual CSV audit and numeric coverage benchmark remain open.
 - [x] Identified FoodBD 2025 image dataset (3,523 images, 67 categories, 1,837 nutrition-annotated images, declared CC BY 4.0); archive audit remains open.
 - [ ] Measure Bangladesh/South Asia food-data coverage and missing nutrient rates from the actual source files.
+- [x] Review FAO FCTB 2013 PDF structure and methodology; 381 foods, 87 components, 15 group counts and provenance/food-state rules documented in `docs/FAO_BANGLADESH_FCT_2013_PDF_AUDIT.md`.
+- [ ] Parse the official XLSX binary and perform cell-level audit; PDF text extraction is not a substitute.
 - [x] Create a deterministic CSV audit CLI, unit-test cases and GitHub Actions workflow for repeatable dataset validation.
 - [ ] Obtain publisher source CSV/XLSX files and run the audit; CI execution is not yet observed.
 - [x] Cross-check FoodNetBD publisher metadata against NLM and record FAO official XLSX/PDF source links plus FoodBD v2 benchmark metadata; binary acquisition remains blocked (see `docs/BANGLADESH_DATA_ACQUISITION.md`).

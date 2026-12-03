@@ -23,6 +23,8 @@
 - Data acquisition follow-up: publisher metadata for FoodNetBD v1 was cross-checked against NLM; FAO Bangladesh FCT official XLSX/PDF links and FoodBD v2 image benchmark were recorded. Binary downloads remain blocked; see `docs/BANGLADESH_DATA_ACQUISITION.md`.
 - GitHub Actions trigger broadened to every push/PR on `main` so documentation-only evidence commits can also expose whether Actions is enabled; no CI success is assumed until a run is observed.
 
+- FAO Bangladesh FCT 2013 searchable PDF reviewed: 381 foods, 87 components, 15 food-group counts, 100 g edible-portion basis, unique food codes and raw/cooked yield-retention notes documented. XLSX cell-level audit and reuse clearance remain open; see `docs/FAO_BANGLADESH_FCT_2013_PDF_AUDIT.md`.
+
 ## Work log — 2026-12-03
 1. Re-checked main and committed requirement traceability.
 2. Added official-source feasibility notes for Android Compose, Kotlin web maturity, GitHub Pages, ONNX Runtime Mobile and food data APIs.
