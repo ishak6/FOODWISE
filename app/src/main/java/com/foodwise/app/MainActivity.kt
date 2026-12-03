@@ -100,6 +100,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+@Suppress("ktlint:standard:function-naming")
 @Composable
 private fun FoodListScreen(
     foods: List<FoodRecord>,
