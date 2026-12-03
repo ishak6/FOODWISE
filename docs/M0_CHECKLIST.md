@@ -30,8 +30,8 @@
 - [ ] Measure Bangladesh/South Asia food-data coverage and missing nutrient rates from the actual source files.
 - [x] Review FAO FCTB 2013 PDF structure and methodology; 381 foods, 87 components, 15 group counts and provenance/food-state rules documented in `docs/FAO_BANGLADESH_FCT_2013_PDF_AUDIT.md`.
 - [ ] Parse the official XLSX binary and perform cell-level audit; PDF text extraction is not a substitute.
-- [x] Create a deterministic CSV audit CLI, unit-test cases and GitHub Actions workflow for repeatable dataset validation.
-- [x] Verify GitHub Actions execution for the audit tooling; latest code-bearing commit `31ce49e` run #47042410983 passed both unit tests and Python syntax check. Actual publisher CSV/XLSX acquisition and source-data audit remain open.
+- [x] Create a deterministic streaming CSV audit CLI, five unit-test cases and GitHub Actions workflow; malformed row widths, ambiguous comma numerics, empty/missing files and duplicate values are covered.
+- [x] Verify GitHub Actions execution for the audit tooling; latest audit-tool commit `eb3f0e1` run #47043152695 passed five unit tests and Python syntax check. Actual publisher CSV/XLSX acquisition and source-data audit remain open.
 - [x] Cross-check FoodNetBD publisher metadata against NLM and record FAO official XLSX/PDF source links plus FoodBD v2 benchmark metadata; binary acquisition remains blocked (see `docs/BANGLADESH_DATA_ACQUISITION.md`).
 - [ ] Complete item-level cookbook/open-license source audit and sample import.
 - [x] Define cookbook rights evidence schema, intake decisions, attribution controls and release-blocking tests; no book approved yet.
@@ -67,6 +67,6 @@
 | 2026-12-03 | Food dataset audit CLI, unit-test cases and GitHub Actions workflow committed | Tooling published; real source-file audit remains pending; CI success verified on `31ce49e` |
 | 2026-12-03 | Cookbook rights audit gate and UI reference inventory committed | No cookbook rights approval or runtime screenshot claimed |
 | 2026-12-03 | Local audit harness verification (Python 3.13.5) | 2/2 unit tests passed; `py_compile` passed; publisher dataset remains unverified |
-| 2026-12-03 | GitHub Actions run #47042410983 on `31ce49e` | Success: checkout, Python setup, audit-tool unit tests and syntax check all completed successfully; see `docs/evidence/M0_CI_EVIDENCE_2026-12-03.md` |
+| 2026-12-03 | GitHub Actions run #47043152695 on `eb3f0e1` | Success: five unit tests and Python syntax check passed; streaming auditor hardening verified. See `docs/evidence/M0_CI_EVIDENCE_2026-12-03.md` |
 | 2026-12-03 | Bangladesh packaged-food labelling regulation text reviewed via official Gazette index and USDA GAIN unofficial English translation | Allergen declaration section and listed allergen groups recorded; Bengali Gazette remains controlling and amendment/legal review remains open; see `docs/BANGLADESH_LABEL_LAW_AUDIT.md` |
 

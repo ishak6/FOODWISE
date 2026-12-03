@@ -1,36 +1,47 @@
-# M0 CI Evidence — 2026-12-03
+# M0 CI Evidence — Dataset Audit Hardening
 
 **Repository:** https://github.com/ishak6/FOODWISE  
 **Branch:** `main`  
-**Commit:** `31ce49e518f8dfcf75d8863823be51d88871f48c`  
-**Workflow:** FOODWISE M0 data-audit tool tests  
-**Run:** [#47042410983](https://github.com/ishak6/FOODWISE/actions/runs/47042410983)  
-**Conclusion:** Success
+**Commit:** `eb3f0e1d779cbef11cdee04b3929eb80d6bf3b53`  
+**Workflow run:** [#47043152695](https://github.com/ishak6/FOODWISE/actions/runs/47043152695)  
+**Conclusion:** Success  
+**Runner:** GitHub-hosted Ubuntu; Python 3.12
 
-## Verified job steps
+## Verified steps
 
 | Step | Result |
 |---|---|
-| actions/checkout@v4 | Success |
-| actions/setup-python@v5 | Success |
+| Checkout | Success |
+| Set up Python | Success |
 | Run audit tool unit tests | Success |
 | Check Python syntax | Success |
 | Complete job | Success |
 
-The workflow executes:
+The workflow runs:
 
 ```sh
 PYTHONPATH=scripts python -m unittest discover -s tests -v
 python -m py_compile scripts/audit_food_dataset.py
 ```
 
-The CI run confirms that the two committed unit-test cases and Python syntax check passed on GitHub-hosted Ubuntu/Python 3.12 for this commit.
+The expanded suite contains five tests covering:
+1. Expected-shape reporting, missing-value counts and Bengali Unicode names.
+2. Duplicate normalized English/Bengali names and negative numeric candidates.
+3. Short/long CSV rows and rejection of ambiguous comma-formatted numbers.
+4. Missing input-file handling.
+5. Empty-file behavior and explicit schema issues.
 
-## Scope and limitations
+## Implementation hardening in this commit
 
-- This is a successful test of the audit tooling, not an audit of the publisher's FoodNetBD CSV or FAO XLSX.
-- No production dataset binary was present in the workflow; no row-level nutrient completeness, numeric validity, provenance or coverage result is claimed.
-- This workflow does not build Android, compile a PWA, install an APK, or validate device runtime.
-- Earlier successful runs were also observed for commits `fdfb12b` and `496cc44`.
+- Stream rows rather than retaining the entire CSV in memory.
+- Report row-width mismatches with row numbers, missing header cells and extra-field counts.
+- Do not silently turn an ambiguous value such as `1,2` into `12`.
+- Preserve missing nutrient values as missing; never fill them with zero.
+- Include bounded duplicate-name examples and cap malformed-row details in the JSON report.
+- Keep negative numeric values as review flags, not automatic corrections.
 
-**Gate:** audit-tool CI verification = DONE. Publisher dataset audit and Android build-runner validation = OPEN.
+## Scope limitations
+
+This run validates the audit tool only. No publisher CSV/XLSX binary was available in CI, so no actual food coverage, nutrient missingness, source accuracy, clinical label or production-ingestion approval is claimed. Android and PWA builds are outside this workflow.
+
+**Gate:** audit-tool regression suite and syntax check = DONE. Actual publisher-file audit = OPEN.
