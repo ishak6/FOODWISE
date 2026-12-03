@@ -64,7 +64,7 @@ jobs:
           fi
       - uses: gradle/actions/setup-gradle@v6
       - name: Android lint, assemble and unit tests
-        run: ./gradlew --no-daemon lintDebug assembleDebug testDebugUnitTest
+        run: ./gradlew --no-daemon :app:ktlintCheck lintDebug assembleDebug testDebugUnitTest
       - uses: actions/upload-artifact@v4
         if: success()
         with:
