@@ -87,7 +87,8 @@
 - [x] Web tests and production build pass in latest CI.
 - [x] Android assembleDebug and JVM unit tests pass in latest CI.
 - [x] Pin JDK/Gradle/Android SDK/Node toolchains in CI.
-- [ ] Add/verify a checked-in Gradle wrapper and reproducible local developer setup.
+- [x] Generate and commit standard Gradle Wrapper scripts/JAR with pinned Gradle 8.14.3 distribution SHA-256; official wrapper JAR checksum verified in bootstrap workflow #47183562367.
+- [ ] Verify wrapper-based build and emulator tests on latest main.
 - [x] Add Android lintDebug and Web npm audit --audit-level=high gates; Android lint and Web audit passed in workflow #47183116988.
 - [ ] Add Kotlin static analysis, formatting enforcement and dependency license/SBOM checks to required CI.
 - [ ] Add PR checks and branch protection policy if desired/available.
