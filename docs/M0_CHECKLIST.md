@@ -46,14 +46,16 @@
 - [x] Verified Bangladesh Government Press Extraordinary Gazette archive entry dated 09-May-2017 for S.R.O. 93-Law/2017, Packaged Food Labelling Regulations 2017; amendment/current-status legal review remains open.
 - [x] Review the 2017 packaged-food labelling allergen section against the Gazette index and a published English translation; record the allergen groups and limitations.
 - [x] Obtain the controlling Bengali Gazette PDF from the Ministry of Food's official law list; verify S.R.O. identity, Gazette date/pages and sampled provisions against the primary publication.
-- [ ] Complete clause-by-clause Bengali text review, verify subsequent amendments/repeal/current legal status with BFSA records, and obtain qualified Bangladesh legal interpretation.
+- [x] Visually review all 15 pages of the controlling Bengali 2017 Gazette and map sections 1–20, including Section 8 allergen exceptions, nutrition declaration and repeal clause.
+- [x] Locate BFSA's 2026 draft and review current public status; October 2026 reports say it remained with the Ministry and not finalised.
+- [ ] Obtain qualified Bangladesh legal interpretation and perform a final official-Gazette check immediately before release; draft contains an apparent sulphite threshold discrepancy that requires clarification.
 - [x] Add provisional likelihood/severity scoring and a zero-budget dependency cost assessment; revalidate estimates during M1 (see `docs/M0_RISK_AND_COST_ASSESSMENT.md`).
 
 ## M0 exit criteria
 - [x] Every product module has a stable ID and initial acceptance criteria.
 - [x] All major technical/data dependencies have source-backed feasibility findings and measured binary/runner audit evidence; production approval, expert review and legal sign-off are tracked as separate open gates.
 - [x] Open decisions and trade-offs have owner-visible decision records in ADR candidates, risk register and M0 evidence docs.
-- [ ] M0 review confirms no scope loss and readiness for M1.
+- [ ] M0 review confirms no scope loss and readiness for M1 after the remaining nutrition, recipe-import and legal gates are closed.
 - [ ] M0 formally closed.
 
 ## Evidence log
