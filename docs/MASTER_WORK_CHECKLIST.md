@@ -89,8 +89,9 @@
 - [x] Pin JDK/Gradle/Android SDK/Node toolchains in CI.
 - [x] Generate and commit standard Gradle Wrapper scripts/JAR with pinned Gradle 8.14.3 distribution SHA-256; official wrapper JAR checksum verified in bootstrap workflow #47183562367.
 - [ ] Verify wrapper-based build and emulator tests on latest main.
-- [x] Add Android lintDebug and Web npm audit --audit-level=high gates; Android lint and Web audit passed in workflow #47183116988.
-- [ ] Add Kotlin static analysis, formatting enforcement and dependency license/SBOM checks to required CI.
+- [x] Add Android lintDebug, Web npm audit --audit-level=high, TypeScript build and ktlintCheck gates; lint/audit/typecheck and ktlint passed in CI.
+- [~] Generate CycloneDX SBOMs for Web and Android; Web SBOM passed (85 components with license metadata); Android SBOM run pending. Complete license policy/attribution review.
+- [ ] Complete reproducible signed/unsigned release configuration and release artifact verification.
 - [ ] Add PR checks and branch protection policy if desired/available.
 - [ ] Add reproducible release build, signing configuration and artifact retention policy.
 
