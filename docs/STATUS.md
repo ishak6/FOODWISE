@@ -17,7 +17,7 @@
 - Safety/privacy: local-first, consent, data minimization and conservative allergen matching requirements documented; legal review remains open.
 - UI/UX: premium iOS-inspired forest-green/cream direction documented; six SVG design comps committed, not running-app screenshots.
 - Build environment: current container has Java 21 and Node 22/npm, but no Gradle, Android SDK or adb. Android build/run cannot be truthfully claimed from this container; a GitHub Actions runner must be validated for Android builds.
-- M0 data validation tooling: deterministic CSV audit CLI, two unit-test cases and a GitHub Actions workflow are committed. Both unit tests and Python syntax compilation passed locally under Python 3.13.5 on 2026-12-03. GitHub Actions run #47042410983 for latest commit `31ce49e` completed successfully: unit tests and syntax check passed. Publisher source CSV/XLSX files still need to be acquired and audited.
+- M0 data validation tooling: deterministic CSV audit CLI, two unit-test cases and a GitHub Actions workflow are committed. Both unit tests and Python syntax compilation passed locally under Python 3.13.5 on 2026-12-03. GitHub Actions run #47042410983 for code-bearing commit `31ce49e` completed successfully: unit tests and syntax check passed. Publisher source CSV/XLSX files still need to be acquired and audited.
 - Source implementation: not started. APK not built. Website not deployed. Runtime UI tests/screenshots not established.
 
 - Data acquisition follow-up: publisher metadata for FoodNetBD v1 was cross-checked against NLM; FAO Bangladesh FCT official XLSX/PDF links and FoodBD v2 image benchmark were recorded. Binary downloads remain blocked; see `docs/BANGLADESH_DATA_ACQUISITION.md`.

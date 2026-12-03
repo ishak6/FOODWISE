@@ -31,7 +31,7 @@
 - [x] Review FAO FCTB 2013 PDF structure and methodology; 381 foods, 87 components, 15 group counts and provenance/food-state rules documented in `docs/FAO_BANGLADESH_FCT_2013_PDF_AUDIT.md`.
 - [ ] Parse the official XLSX binary and perform cell-level audit; PDF text extraction is not a substitute.
 - [x] Create a deterministic CSV audit CLI, unit-test cases and GitHub Actions workflow for repeatable dataset validation.
-- [x] Verify GitHub Actions execution for the audit tooling; latest `main` commit run #47042410983 passed both unit tests and Python syntax check. Actual publisher CSV/XLSX acquisition and source-data audit remain open.
+- [x] Verify GitHub Actions execution for the audit tooling; latest code-bearing commit `31ce49e` run #47042410983 passed both unit tests and Python syntax check. Actual publisher CSV/XLSX acquisition and source-data audit remain open.
 - [x] Cross-check FoodNetBD publisher metadata against NLM and record FAO official XLSX/PDF source links plus FoodBD v2 benchmark metadata; binary acquisition remains blocked (see `docs/BANGLADESH_DATA_ACQUISITION.md`).
 - [ ] Complete item-level cookbook/open-license source audit and sample import.
 - [x] Define cookbook rights evidence schema, intake decisions, attribution controls and release-blocking tests; no book approved yet.
