@@ -1,5 +1,5 @@
 # M1–M5 Execution Checklist
-**Current state:** M1–M3 foundations complete; M4–M5 implementation and evidence gates remain in progress.
+**Current state:** M1–M3 foundations complete; M4–M5 implementation and evidence gates remain in progress. The complete project checklist is [MASTER_WORK_CHECKLIST.md](MASTER_WORK_CHECKLIST.md).
 
 ## M1 — Architecture — COMPLETE
 - [x] Choose native Kotlin/Compose Android and React/TypeScript PWA.
@@ -24,9 +24,9 @@
 - [x] Create React/TypeScript/Vite PWA with manifest, icon and service worker.
 - [x] Add GitHub Actions build/test workflow.
 - [x] Web install, unit tests and production build pass.
-- [x] Android assembleDebug and JVM unit tests pass on hosted runner (run #47060005426).
-- [x] Pin JDK, Gradle, Android SDK/build-tools and Node toolchains in CI.
-- [ ] Add Gradle wrapper as a local developer convenience; CI already installs pinned Gradle.
+- [x] Android assembleDebug and JVM unit tests pass on hosted runner (#47179112913).
+- [x] Pin JDK21, Gradle8.14.3, Android SDK/build-tools and Node22 toolchains in CI.
+- [ ] Add Gradle wrapper as a local developer convenience; CI currently installs pinned Gradle.
 - [ ] Full Android UI/browser end-to-end coverage is a later M18/M20 release gate.
 
 ## M4 — Database — IN PROGRESS
@@ -35,8 +35,8 @@
 - [x] Add source foreign keys, cascade behavior and atomic saveBundle transaction.
 - [x] Add Food repository and Add/Delete use cases.
 - [x] Add browser IndexedDB v1 guest-food storage and CRUD unit tests.
-- [ ] Pass Room database instrumentation test on Android emulator (workflow run #47060005426 is in progress).
-- [ ] Commit generated Room schema artifact and add migration test when schema version changes.
+- [x] Pass Room database instrumentation test on Android emulator in CI #47179112913.
+- [ ] Commit/review generated Room schema artifact and add migration tests when schema version changes.
 - [ ] Add export/import, backup and restore tests.
 
 ## M5 — Food & nutrition schema — IN PROGRESS
