@@ -41,7 +41,7 @@
 
 ---
 
-# Part A — Milestone checklist (M0–M15)
+# Part A — Milestone checklist (M0–M19)
 
 ## M0 — Requirements, feasibility and audit harness
 - [x] Capture product vision, platform scope and zero-budget constraint.
@@ -276,7 +276,7 @@
 - [ ] Test low-light, mixed dishes, multiple foods and poor-quality images.
 - [ ] Android camera flow and Web support where browser permissions allow.
 
-## M15 — Optional cross-device cloud sync
+## M16 — Optional cross-device cloud sync
 - [ ] Keep sync optional; local guest mode must remain usable without account.
 - [ ] Account creation/sign-in only if required and user-approved.
 - [ ] Explicit guest-to-account migration preview and consent.
@@ -291,7 +291,7 @@
 - [ ] Sync-disabled, interrupted, duplicate and stale-version tests.
 - [!] Choose zero-cost hosting/backend only after capacity, privacy and maintenance trade-offs are documented.
 
-## M15 — Website/PWA and Android-Web feature parity
+## M17 — Website/PWA and Android-Web feature parity
 - [~] React/TypeScript/Vite web foundation.
 - [~] PWA manifest, icon and service-worker app shell.
 - [~] Responsive forest-green/cream dashboard shell and navigation for 14 modules.
@@ -308,7 +308,7 @@
 - [ ] Verify PWA install/update/cache invalidation and base-path routing on GitHub Pages.
 - [ ] Test Chrome, Firefox and other target browsers; document unsupported behavior.
 
-## M15 — Security, privacy, performance and accessibility audit
+## M18 — Security, privacy, performance and accessibility audit
 - [ ] Threat model Android, Website, local database, imports, AI and optional sync.
 - [ ] Secret scanning and credential hygiene.
 - [ ] Dependency vulnerability audit for Android and Web; resolve critical/high findings.
@@ -322,7 +322,7 @@
 - [ ] WCAG-oriented keyboard, contrast, focus and screen-reader checks.
 - [ ] Fix findings and rerun all affected tests; document accepted residual risks explicitly.
 
-## M15 — Final integration, release and handoff
+## M19 — Final integration, release and handoff
 - [ ] Complete cross-module integration and data-flow regression tests.
 - [ ] Full Android build and all unit/instrumentation/UI tests pass.
 - [ ] Full Web tests, production build and browser E2E tests pass.
@@ -341,7 +341,7 @@
 
 ---
 
-# Part B — The 15 product modules: acceptance checklist
+# Part B — The 14 active product modules: acceptance checklist
 
 This section is the product-level view. The detailed implementation tasks live in the matching milestones above. A module cannot be marked complete until every applicable row is implemented and tested on Android and Website/PWA.
 
@@ -422,7 +422,7 @@ This section is the product-level view. The detailed implementation tasks live i
 - [ ] Safety/provenance guardrails and uncertainty labels.
 - [ ] Provider failure/rate-limit handling and tests.
 
-## 08. Food Image Intelligence
+## 09. Food Image Intelligence
 - [ ] Camera/gallery image input.
 - [ ] Food and ingredient recognition.
 - [ ] Approximate portion estimate with uncertainty.
@@ -430,7 +430,7 @@ This section is the product-level view. The detailed implementation tasks live i
 - [ ] Photo journal and deletion controls.
 - [ ] Privacy and image quality tests.
 
-## 08. Recipe Creator Studio
+## 10. Recipe Creator Studio
 - [ ] Create/edit/delete user recipes.
 - [ ] Recipe notes, collections and cookbook management.
 - [ ] Lawful PDF upload and OCR review.
@@ -438,7 +438,7 @@ This section is the product-level view. The detailed implementation tasks live i
 - [ ] Distinguish original, edited and AI-modified recipes.
 - [ ] Android + Web UI and tests.
 
-## 08. Food Safety & Allergy Center
+## 11. Food Safety & Allergy Center
 - [ ] User allergy and dietary profile.
 - [ ] Deterministic ingredient/allergen matching.
 - [ ] Unknown/ambiguous status handled conservatively.
@@ -447,14 +447,14 @@ This section is the product-level view. The detailed implementation tasks live i
 - [ ] AI cannot override safety warning.
 - [ ] Regulatory/content review and tests.
 
-## 08. Food Waste Reduction
+## 12. Food Waste Reduction
 - [ ] Expiry alerts and leftover tracking.
 - [ ] Pantry-first and leftover recipe suggestions.
 - [ ] Waste history and analytics.
 - [ ] Notification controls.
 - [ ] Android + Web UI and tests.
 
-## 08. Optional Cross-device Cloud Sync
+## 13. Optional Cross-device Cloud Sync
 - [ ] Sync off by default and local mode remains complete for supported features.
 - [ ] Optional account/device management.
 - [ ] Guest migration preview and explicit consent.
@@ -463,7 +463,7 @@ This section is the product-level view. The detailed implementation tasks live i
 - [ ] Encryption, export/delete and privacy controls.
 - [ ] No silent overwrites; integration tests.
 
-## 08. Settings & Customization
+## 14. Settings & Customization
 - [ ] Language and localization.
 - [ ] Light/dark/system theme.
 - [ ] Currency, units and region.
