@@ -1,0 +1,71 @@
+name: FOODWISE M0 source data acquisition and audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audit_food_xlsx.py"
+      - "tests/test_audit_food_xlsx.py"
+      - ".github/workflows/m0-source-data-audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  foodnetbd-mirror-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download pinned third-party mirror
+        run: |
+          mkdir -p build/source-audit
+          curl --fail --location --retry 3 --retry-all-errors --connect-timeout 20 --max-time 180 \
+            "https://raw.githubusercontent.com/minhaz2000/nirapod/cd1f7bea96afe7b8c29919898e9f40240e89adbd/data/raw/nutrition/FoodNetBD.csv" \
+            --output build/source-audit/FoodNetBD.csv
+          test -s build/source-audit/FoodNetBD.csv
+          sha256sum build/source-audit/FoodNetBD.csv | tee build/source-audit/FoodNetBD.sha256
+          printf '%s\n' \
+            "Mirror repository: https://github.com/minhaz2000/nirapod" \
+            "Pinned commit: cd1f7bea96afe7b8c29919898e9f40240e89adbd" \
+            "Upstream publisher record: https://data.mendeley.com/datasets/23f7yxnvy7/1" \
+            "Mirror README declares CC BY 4.0; independent byte-for-byte comparison with publisher payload is not yet established." \
+            > build/source-audit/FoodNetBD-provenance.txt
+      - name: Audit CSV
+        run: python scripts/audit_food_dataset.py build/source-audit/FoodNetBD.csv --report build/source-audit/FoodNetBD-audit.json
+      - name: Upload audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: foodnetbd-source-audit
+          path: build/source-audit/
+
+  fao-xlsx-structure-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install XLSX audit dependency
+        run: python -m pip install openpyxl==3.1.5
+      - name: Download official FAO workbook
+        run: |
+          mkdir -p build/fao-audit
+          curl --fail --location --retry 4 --retry-all-errors --connect-timeout 30 --max-time 300 \
+            "https://www.fao.org/fileadmin/templates/food_composition/documents/FCDB_7_4_14.xlsx" \
+            --output build/fao-audit/FCDB_7_4_14.xlsx
+          test -s build/fao-audit/FCDB_7_4_14.xlsx
+          sha256sum build/fao-audit/FCDB_7_4_14.xlsx | tee build/fao-audit/FAO-XLSX.sha256
+      - name: Audit workbook structure
+        run: python scripts/audit_food_xlsx.py build/fao-audit/FCDB_7_4_14.xlsx --report build/fao-audit/FAO-XLSX-audit.json
+      - name: Upload workbook evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fao-bangladesh-xlsx-audit
+          path: build/fao-audit/
