@@ -9,7 +9,7 @@ M0, M1 and M2 are complete. M3 project setup/CI is in progress: the verified Gra
 **The single source of truth for all completed, partial, deferred and remaining work is [docs/MASTER_WORK_CHECKLIST.md](docs/MASTER_WORK_CHECKLIST.md). Update it after every task; do not silently omit requirements.**
 
 ## Build
-- Android (JDK 21, Android SDK 35, Gradle 8.14.3): `./gradlew :app:ktlintCheck cyclonedxBom lintDebug assembleDebug testDebugUnitTest`.
+- Android (JDK 21, Android SDK 35, Gradle 8.14.3): `./gradlew :app:ktlintCheck cyclonedxBom lintDebug assembleDebug testDebugUnitTest assembleRelease`.
 - Web (Node 22): `cd web && npm install && npm test && npm run build`.
 - CI: `.github/workflows/m1-m5-build.yml`.
 - Website: https://ishak6.github.io/FOODWISE/
