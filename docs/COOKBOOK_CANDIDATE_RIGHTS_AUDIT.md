@@ -1,33 +1,25 @@
-# M0 cookbook candidate rights screen — metadata-only fixture
+# M0 cookbook candidate rights audit and sample import
 
-**Candidate title:** The Boston Cooking-School Cook Book  
-**Candidate edition:** Revised 1910 edition (not the 1918 posthumous edition)  
+**Candidate:** The Boston Cooking-School Cook Book, revised 1910 edition  
 **Author:** Fannie Merritt Farmer (1857–1915)  
 **Publisher:** Little, Brown, and Company, Boston  
-**Publication:** 1910  
-**Primary digitized source:** https://www.gutenberg.org/files/65061/old/65061-h/65061-h.htm  
-**Bibliographic/edition evidence:** Project Gutenberg identifies the 1910 edition and author; Smithsonian record identifies Farmer's dates and a later 1918 edition separately.  
-**Rights basis:** Bangladesh Copyright Act, 2023, section 22(1) gives a life-plus-60-year term for published literary works. The 1910 edition was published during Farmer's lifetime; on the recorded author death year 1915, the ordinary term has expired. Project Gutenberg independently labels its transcription public domain in the United States.  
-**Scope restriction:** This screen applies only to the 1910 edition's original text. Do not substitute the 1918 posthumous revised edition, later editions, modern editorial introductions, modern annotations, typography, scans or photographs without separate rights review.
+**Publication year:** 1910  
+**Primary text source:** https://www.gutenberg.org/files/65061/65061-h/65061-h.htm  
+**Scanned page evidence:** https://en.wikisource.org/wiki/Page:The_Boston_cooking-school_cook_book_(1910).djvu/480  
+**Verified printed page:** 414 (Baked Custard appears on the scanned page; the printed page number is visible in the scan).  
+**Rights:** original edition copyright notices list 1896–1906, published during the author's lifetime. Fannie Merritt Farmer died in 1915. Bangladesh Copyright Act 2023 s.22's ordinary life-plus-60 term supports public-domain status for the original work in Bangladesh; the Wikisource transcription is CC BY-SA 4.0. This legal assessment is preliminary, not counsel's opinion.
 
-## Item-level sample record (metadata only)
+## Sample recipe provenance/import test
 
-- Recipe title: Baked Custard
-- Edition/page locator: pages 347–348 (page locator corroborated by a secondary scholarly citation to the 1910 Boston Cooking-School Cook Book)
-- Recipe text: NOT imported into FOODWISE in this M0 step.
-- Images: NOT imported.
-- ISBN: not assigned/available for this historical edition.
-- Source URL: Project Gutenberg 1910 edition above.
-- Rights status: provisional public-domain basis for original text under Bangladesh s.22(1); counsel review still recommended before commercial redistribution.
-- Attribution: Fannie Merritt Farmer, The Boston Cooking-School Cook Book, revised edition, Little, Brown, and Company, Boston, 1910, pp. 347–348.
+- Recipe: Baked Custard, printed p. 414.
+- Test fixture: data/recipe-source-fixtures/fannie-farmer-1910-baked-custard.json
+- Validator: scripts/validate_recipe_provenance.py
+- Text: a short test transcription/adaptation is included for provenance-validator tests and is attributed to the Wikisource CC BY-SA 4.0 transcription.
+- Images: none imported; image rights are tracked separately and required by the validator if an image is ever added.
+- AI generation: false.
+- ISBN: not assigned for this historical edition.
+- Later/posthumous editions: excluded; do not mix in the 1918 edition or modern introductions, annotations, scans or images without a separate rights review.
 
-## Decision
+## Gate decision
 
-This candidate passes a preliminary book/edition rights screen for a metadata-only test fixture. It is not a production recipe source approval and does not satisfy the recipe-text parser/import test. A 1918 posthumous edition is explicitly excluded from this candidate because posthumous material and added matter require a separate term/rights assessment.
-
-## Sources
-
-- Project Gutenberg 1910 edition: https://www.gutenberg.org/files/65061/old/65061-h/65061-h.htm
-- Smithsonian author/book record: https://www.si.edu/object/boston-cooking-school-cook-book-fannie-merritt-farmer%3Asiris_sil_418003
-- Bangladesh Copyright Act, 2023, section 22: https://bdlaws.minlaw.gov.bd/act-1452/section-52648.html?lang=bn
-- Secondary page locator for Baked Custard: https://repository.up.ac.za/bitstreams/52dff873-f15b-4111-b81e-77a464553141/download
+The candidate's source, edition, printed page, author/publisher, text rights evidence and attribution have been captured. The sample metadata/content record passes the M0 provenance validator. This is a test fixture only; it is not a production cookbook approval or a production recipe importer. Before any release, preserve the exact license attribution/share-alike obligations and have counsel confirm the territorial rights analysis.

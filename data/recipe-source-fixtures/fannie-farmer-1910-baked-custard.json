@@ -1,0 +1,42 @@
+{
+  "record_status": "test_fixture",
+  "record_type": "cookbook_recipe_provenance",
+  "book": {
+    "title": "The Boston Cooking-School Cook Book",
+    "author": "Fannie Merritt Farmer",
+    "publisher": "Little, Brown, and Company",
+    "edition": "Revised 1910 edition",
+    "publication_year": 1910,
+    "isbn": null,
+    "source_url": "https://www.gutenberg.org/files/65061/65061-h/65061-h.htm",
+    "source_page_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/The_Boston_cooking-school_cook_book_%281910%29.djvu/page480-1920px-The_Boston_cooking-school_cook_book_%281910%29.djvu.jpg"
+  },
+  "recipe": {
+    "title": "Baked Custard",
+    "page_start": 414,
+    "page_end": 414,
+    "ingredients": [
+      "4 cups scalded milk",
+      "4 to 6 eggs",
+      "1/2 cup sugar",
+      "1/4 teaspoon salt",
+      "A few gratings of nutmeg"
+    ],
+    "method": "Beat eggs slightly, add sugar and salt, pour on slowly the scalded milk; strain in a buttered mould, set in a pan of hot water. Sprinkle with nutmeg, and bake in a slow oven until firm. During baking, keep the surrounding water below boiling point; cook the egg-and-milk mixture at a low temperature."
+  },
+  "rights": {
+    "text_license_status": "CC-BY-SA-4.0",
+    "underlying_work_status": "public_domain_in_Bangladesh_provisional",
+    "jurisdiction": "Bangladesh",
+    "evidence_url": "https://en.wikisource.org/wiki/Page:The_Boston_cooking-school_cook_book_(1910).djvu/480",
+    "attribution": "Fannie Merritt Farmer, The Boston Cooking-School Cook Book, revised 1910 edition, Little, Brown, and Company, Boston, p. 414; transcription adapted from Wikisource page transcription.",
+    "share_alike": true,
+    "license_note": "Underlying 1910 work appears public domain in Bangladesh under the life-plus-60-year term in Copyright Act 2023 s.22; Wikisource transcription is CC BY-SA 4.0. This is a test-only provenance record, not production/legal clearance."
+  },
+  "assets": {
+    "image_included": false,
+    "image_license_status": "not_used",
+    "image_evidence_url": null
+  },
+  "generated_by_ai": false
+}
