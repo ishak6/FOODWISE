@@ -30,6 +30,7 @@
 - [ ] Measure Bangladesh/South Asia food-data coverage and missing nutrient rates from the actual source files.
 - [x] Create a deterministic CSV audit CLI, unit-test cases and GitHub Actions workflow for repeatable dataset validation.
 - [ ] Obtain publisher source CSV/XLSX files and run the audit; CI execution is not yet observed.
+- [x] Cross-check FoodNetBD publisher metadata against NLM and record FAO official XLSX/PDF source links plus FoodBD v2 benchmark metadata; binary acquisition remains blocked (see `docs/BANGLADESH_DATA_ACQUISITION.md`).
 - [ ] Complete item-level cookbook/open-license source audit and sample import.
 - [x] Define cookbook rights evidence schema, intake decisions, attribution controls and release-blocking tests; no book approved yet.
 - [x] Reviewed ONNX Runtime Mobile availability at a high level.

@@ -3,15 +3,8 @@ name: FOODWISE M0 data-audit tool tests
 on:
   push:
     branches: [main]
-    paths:
-      - "scripts/**"
-      - "tests/**"
-      - ".github/workflows/m0-data-audit.yml"
   pull_request:
-    paths:
-      - "scripts/**"
-      - "tests/**"
-      - ".github/workflows/m0-data-audit.yml"
+    branches: [main]
   workflow_dispatch:
 
 permissions:

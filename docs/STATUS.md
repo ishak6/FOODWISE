@@ -20,6 +20,9 @@
 - M0 data validation tooling: deterministic CSV audit CLI, two unit-test cases and a GitHub Actions workflow are committed. Both unit tests and Python syntax compilation passed locally under Python 3.13.5 on 2026-12-03. GitHub Actions still has no observed run; publisher source CSV/XLSX files still need to be acquired and audited.
 - Source implementation: not started. APK not built. Website not deployed. Runtime UI tests/screenshots not established.
 
+- Data acquisition follow-up: publisher metadata for FoodNetBD v1 was cross-checked against NLM; FAO Bangladesh FCT official XLSX/PDF links and FoodBD v2 image benchmark were recorded. Binary downloads remain blocked; see `docs/BANGLADESH_DATA_ACQUISITION.md`.
+- GitHub Actions trigger broadened to every push/PR on `main` so documentation-only evidence commits can also expose whether Actions is enabled; no CI success is assumed until a run is observed.
+
 ## Work log — 2026-12-03
 1. Re-checked main and committed requirement traceability.
 2. Added official-source feasibility notes for Android Compose, Kotlin web maturity, GitHub Pages, ONNX Runtime Mobile and food data APIs.
