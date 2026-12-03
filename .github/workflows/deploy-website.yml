@@ -30,6 +30,12 @@ jobs:
       - name: Install dependencies
         working-directory: web
         run: npm install
+      - name: Apply compatible dependency security fixes
+        working-directory: web
+        run: npm audit fix
+      - name: Enforce dependency security
+        working-directory: web
+        run: npm audit --audit-level=high
       - name: Run web tests
         working-directory: web
         run: npm test
