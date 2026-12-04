@@ -33,7 +33,7 @@ test("saved recipe can be scheduled and pantry ingredient can be added to grocer
  await page.getByLabel("Ingredients (one line or comma separated)").fill("Rice, lentils, water");
  await page.getByLabel("Preparation steps").fill("Wash, combine and cook.");
  await page.getByRole("button",{name:"Save recipe"}).click();
- await expect(page.getByText("Simple Khichuri",{exact:true})).toBeVisible();
+ await expect(page.locator(".fw-list")).toContainText("Simple Khichuri");
 
  await page.locator("nav").getByRole("button",{name:/Meal Planner/}).click();
  await page.getByLabel("Date").fill("2026-12-04");
@@ -54,7 +54,7 @@ test("saved recipe can be scheduled and pantry ingredient can be added to grocer
 
 test("nutrition and food expenses are stored as real records",async({page})=>{
  await page.locator("nav").getByRole("button",{name:/Nutrition/}).click();
- await page.getByLabel("Food").fill("Cooked rice");
+ await page.getByLabel("Food",{exact:true}).fill("Cooked rice");
  await page.getByLabel("Energy (kcal)").fill("130");
  await page.getByLabel("Protein (g)").fill("2.7");
  await page.getByLabel("Data source / food state").fill("Food label, cooked");
