@@ -1,6 +1,6 @@
 import React from "react";
 import {deleteRecord,listRecords,saveRecord} from "./storage";
-type PantryItem={id:string;name:string;quantity:number;unit:string;category:string;expiry:string;updatedAt:number};
+type PantryItem={id:string;name:string;quantity:number;unit:string;category:string;expiry:string;updatedAt:number;[key:string]:unknown};
 const LEGACY_KEY="foodwise-pantry-v1";
 const units=["pcs","g","kg","ml","L","pack","bottle"];
 const categories=["Vegetables","Fruits","Grains","Dairy","Protein","Spices","Other"];
