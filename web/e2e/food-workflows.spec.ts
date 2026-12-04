@@ -66,4 +66,10 @@ test("nutrition and food expenses are stored as real records",async({page})=>{
  await page.getByLabel("Amount").fill("80");
  await page.getByRole("button",{name:"Save expense"}).click();
  await expect(page.getByText("Rice purchase",{exact:true})).toBeVisible();
+
+ // Dashboard cards must reflect the actual records, not hard-coded placeholders.
+ await page.getByRole("button",{name:"FOODWISE home"}).click();
+ await expect(page.locator(".stat-card").filter({hasText:"Meal plans"})).toContainText("1");
+ await expect(page.locator(".stat-card").filter({hasText:"Nutrition log"})).toContainText("1");
+ await expect(page.locator(".stat-card").filter({hasText:"Food budget"})).toContainText("1");
 });
