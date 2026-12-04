@@ -4,6 +4,7 @@ import "./style.css";
 import {deleteFood,listFoods,saveFood} from "./storage";
 import type {FoodItem} from "./storage";
 import Pantry from "./Pantry";
+import FunctionalModule from "./FunctionalModule";
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
@@ -66,7 +67,7 @@ function App(){
   <main className="main-area">
    <header className="topbar"><div className="top-left"><button className="mobile-menu" onClick={()=>setMenuOpen(true)} aria-label="Open navigation" aria-expanded={menuOpen}>☰</button><div className="breadcrumb">Workspace <span>/</span> <b>{current.name}</b></div></div><div className="top-actions"><label className={"search-box "+(mobileSearchOpen?"is-open":"")}><span>⌕</span><input autoFocus={mobileSearchOpen} value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search modules..." aria-label="Search modules"/></label><button className="icon-button mobile-search-toggle" onClick={()=>setMobileSearchOpen(v=>!v)} aria-label={mobileSearchOpen?"Close search":"Open search"} aria-expanded={mobileSearchOpen}>⌕</button><button className="icon-button theme-toggle" onClick={()=>setTheme(effectiveTheme==="light"?"dark":"light")} aria-label="Toggle theme">{effectiveTheme==="light"?"☾":"☀"}</button><div className="top-avatar">G</div></div></header>
    <div className="page-content">
-    {query?<section className="search-results"><div className="eyebrow">MODULE SEARCH</div><h2>Find a workspace</h2><div className="module-grid">{filtered.map(m=><ModuleCard key={m.id} item={m} onClick={()=>choose(m.id)}/>)}</div>{!filtered.length&&<p className="muted">No modules match “{query}”.</p>}</section>:active==="dashboard"?<Dashboard items={items} food={food} setFood={setFood} addFood={addFood} removeFood={removeFood} error={error} choose={choose}/>:active==="settings"?<Settings theme={theme} setTheme={setTheme}/>:active==="pantry"?<Pantry/>:<ModulePage item={current} onBack={()=>choose("dashboard")}/>}
+    {query?<section className="search-results"><div className="eyebrow">MODULE SEARCH</div><h2>Find a workspace</h2><div className="module-grid">{filtered.map(m=><ModuleCard key={m.id} item={m} onClick={()=>choose(m.id)}/>)}</div>{!filtered.length&&<p className="muted">No modules match “{query}”.</p>}</section>:active==="dashboard"?<Dashboard items={items} food={food} setFood={setFood} addFood={addFood} removeFood={removeFood} error={error} choose={choose}/>:active==="settings"?<Settings theme={theme} setTheme={setTheme}/>:active==="pantry"?<Pantry/>:<FunctionalModule id={active}/>}
     <footer className="page-footer"><span>© 2026 FOODWISE</span><span>Guest mode · Local-first · Built for better food choices</span></footer>
    </div>
   </main>
