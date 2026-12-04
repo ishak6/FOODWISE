@@ -43,7 +43,7 @@ test("saved recipe can be scheduled and pantry ingredient can be added to grocer
  await expect(page.getByText("Simple Khichuri",{exact:true})).toBeVisible();
 
  await page.locator("nav").getByRole("button",{name:/Grocery Manager/}).click();
- await page.getByLabel("Choose from your pantry (optional)").selectOption({label:/Lentils/});
+ await page.getByLabel("Choose from your pantry (optional)").selectOption({label:"Lentils · 500 g"});
  await page.getByRole("button",{name:"Add to list"}).click();
  await expect(page.getByText("Lentils",{exact:true})).toBeVisible();
  await page.getByRole("checkbox").check();
