@@ -26,7 +26,7 @@ const modules:ModuleInfo[]=[
 {id:"studio",name:"Recipe Studio",subtitle:"Create & organise",icon:"✎",group:"Create",status:"active",description:"Create, edit, import and organise recipes with provenance checks."},
 {id:"safety",name:"Food Safety",subtitle:"Allergens & storage",icon:"♡",group:"Wellbeing",status:"partial",description:"Evidence-backed allergen warnings, storage guidance and safety checks."},
 {id:"waste",name:"Food Waste",subtitle:"Use what you have",icon:"↻",group:"Wellbeing",status:"partial",description:"Manage leftovers, expiry reminders and waste insights."},
-{id:"sync",name:"Cloud Sync",subtitle:"Your devices",icon:"☁",group:"Account",status:"planned",description:"Optional encrypted backup, sync and conflict resolution."},
+{id:"sync",name:"Backup & Restore",subtitle:"Move data between devices",icon:"☁",group:"Account",status:"partial",description:"Manual local data export and restore are available; automatic encrypted cloud sync is not configured."},
 {id:"settings",name:"Settings",subtitle:"Make it yours",icon:"⚙",group:"Account",status:"active",description:"Theme, language, units, privacy and local data controls."}
 ];
 const groups=["Workspace","Discover","Plan","Manage","Insights","Intelligence","Create","Wellbeing","Account"];
