@@ -71,13 +71,13 @@ jobs:
           fi
       - uses: gradle/actions/setup-gradle@v6
       - name: Kotlin formatting check
-        run: ./gradlew --no-daemon :app:ktlintCheck
+        run: ./gradlew --no-daemon --max-workers=1 :app:ktlintCheck
       - name: Generate Android CycloneDX SBOM
         timeout-minutes: 5
-        run: ./gradlew --no-daemon cyclonedxBom
+        run: ./gradlew --no-daemon --max-workers=1 cyclonedxBom
       - name: Android lint, assemble, unit and release builds
         timeout-minutes: 12
-        run: ./gradlew --no-daemon lintDebug assembleDebug testDebugUnitTest assembleRelease
+        run: ./gradlew --no-daemon --max-workers=1 lintDebug assembleDebug testDebugUnitTest assembleRelease
       - uses: actions/upload-artifact@v4
         if: success()
         with:
