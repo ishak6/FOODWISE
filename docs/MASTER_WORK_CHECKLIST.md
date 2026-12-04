@@ -536,3 +536,20 @@ This section is the product-level view. The detailed implementation tasks live i
 ## Checklist maintenance rule
 
 For every task: assign/retain its ID or section, update status, add implementation path(s), test name/result, workflow URL or runtime evidence, and any blocker. Work strictly in milestone order: do not start the next milestone until the current milestone's exit criteria, defect fixes and tests pass. If work is incomplete, leave it [~], [ ], [D] or [!]. Never mark it [x] based only on intention, design, code presence or a successful unrelated build.
+
+
+## Automatic Food Intelligence contract (2026-12-04)
+- [x] Define the user's direction: FOODWISE should automatically calculate, connect, explain and recommend across food workflows after minimum user input.
+- [x] Define provenance, unknown-data, food-state, currency and safety constraints.
+- [x] Define cross-module workflows for food capture, recipes, meals, pantry, grocery, nutrition, budget, AI/scanner, safety, waste, dashboard and sync.
+- [ ] Implement shared canonical food records and automatic cross-module updates.
+- [ ] Implement source-backed nutrition lookup and deterministic serving/recipe calculations.
+- [ ] Implement pantry-aware meal planning and generated grocery requirements.
+- [ ] Implement price-backed meal/recipe costing and budget forecasts.
+- [ ] Implement expiry-driven waste suggestions and detailed explainability.
+- [ ] Implement AI consent, secure provider handling and graceful no-key fallback.
+- [ ] Implement evidence-backed safety/allergen matching and uncertainty reporting.
+- [ ] Pass browser end-to-end tests for each workflow and verify deployed website rendering.
+- [ ] Implement Android parity after Web acceptance.
+
+Detailed contract: `docs/AUTOMATIC_FOOD_INTELLIGENCE_SPEC.md`. This is a specification, not a claim that these automated capabilities are already implemented.
