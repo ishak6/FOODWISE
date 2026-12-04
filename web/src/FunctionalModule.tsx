@@ -1,5 +1,5 @@
 import React from "react";
-import {deleteFood,deleteRecord,listFoods,listRecords,saveFood,saveRecord,type FoodStoreName} from "./storage";
+import {deleteFood,deleteRecord,listFoods,listRecords,saveFood,saveRecord,type FoodStoreName,type StoredRecord} from "./storage";
 
 type Row={id:string;[key:string]:string|number|boolean};
 const STORE_BY_KEY:Record<string,FoodStoreName>={"recipes":"recipes","recipe-studio":"recipes","meal-plans":"meals","grocery":"groceries","nutrition-log":"nutrition","budget":"expenses","safety":"safety","food-waste":"waste"};
