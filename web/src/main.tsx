@@ -23,7 +23,7 @@ const modules:ModuleInfo[]=[
 {id:"budget",name:"Food Budget",subtitle:"Spend with a plan",icon:"৳",group:"Insights",status:"active",description:"Track food expenses, recipe costs and budget trends."},
 {id:"online-ai",name:"FOODWISE AI",subtitle:"Your food assistant",icon:"✳",group:"Intelligence",status:"active",description:"Online AI assistant with selectable providers and transparent answers."},
 {id:"camera",name:"Food Scanner",subtitle:"Recognise food",icon:"▧",group:"Intelligence",status:"partial",description:"Food image recognition with confidence and human confirmation."},
-{id:"studio",name:"Recipe Studio",subtitle:"Create & organise",icon:"✎",group:"Create",status:"active",description:"Create, edit, import and organise recipes with provenance checks."},
+{id:"studio",name:"Recipe Studio",subtitle:"Create & organise",icon:"✎",group:"Create",status:"partial",description:"Create, edit, import and organise recipes with provenance checks."},
 {id:"safety",name:"Food Safety",subtitle:"Allergens & storage",icon:"♡",group:"Wellbeing",status:"partial",description:"Evidence-backed allergen warnings, storage guidance and safety checks."},
 {id:"waste",name:"Food Waste",subtitle:"Use what you have",icon:"↻",group:"Wellbeing",status:"partial",description:"Manage leftovers, expiry reminders and waste insights."},
 {id:"sync",name:"Backup & Restore",subtitle:"Move data between devices",icon:"☁",group:"Account",status:"partial",description:"Manual local data export and restore are available; automatic encrypted cloud sync is not configured."},
