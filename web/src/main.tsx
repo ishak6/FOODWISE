@@ -12,20 +12,20 @@ if ("serviceWorker" in navigator) {
   });
 }
 
-type ModuleInfo = {id:string;name:string;subtitle:string;icon:string;group:string;status:"active"|"planned";description:string};
+type ModuleInfo = {id:string;name:string;subtitle:string;icon:string;group:string;status:"active"|"partial"|"planned";description:string};
 const modules:ModuleInfo[]=[
 {id:"dashboard",name:"Overview",subtitle:"Your daily food snapshot",icon:"⌂",group:"Workspace",status:"active",description:"Your personal food and nutrition overview."},
-{id:"recipes",name:"Recipe Library",subtitle:"Cookbooks & trusted recipes",icon:"▤",group:"Discover",status:"planned",description:"A cookbook-first library with source, author, edition, page and usage-rights details."},
-{id:"meals",name:"Meal Planner",subtitle:"Plan your week",icon:"▦",group:"Plan",status:"planned",description:"Daily, weekly and monthly meal planning with portions and nutrition estimates."},
+{id:"recipes",name:"Recipe Library",subtitle:"Cookbooks & trusted recipes",icon:"▤",group:"Discover",status:"partial",description:"A cookbook-first library with source, author, edition, page and usage-rights details."},
+{id:"meals",name:"Meal Planner",subtitle:"Plan your week",icon:"▦",group:"Plan",status:"active",description:"Daily, weekly and monthly meal planning with portions and nutrition estimates."},
 {id:"pantry",name:"My Pantry",subtitle:"Ingredients & expiry",icon:"◫",group:"Manage",status:"active",description:"Track ingredients, quantities, food states and expiry dates."},
-{id:"grocery",name:"Grocery Manager",subtitle:"Lists & shopping",icon:"☷",group:"Manage",status:"planned",description:"Build shopping lists, track prices and manage purchase history."},
-{id:"nutrition",name:"Nutrition",subtitle:"Understand your intake",icon:"◉",group:"Insights",status:"planned",description:"Evidence-backed nutrient tracking, comparisons and analytics."},
-{id:"budget",name:"Food Budget",subtitle:"Spend with a plan",icon:"৳",group:"Insights",status:"planned",description:"Track food expenses, recipe costs and budget trends."},
-{id:"online-ai",name:"FOODWISE AI",subtitle:"Your food assistant",icon:"✳",group:"Intelligence",status:"planned",description:"Online AI assistant with selectable providers and transparent answers."},
-{id:"camera",name:"Food Scanner",subtitle:"Recognise food",icon:"▧",group:"Intelligence",status:"planned",description:"Food image recognition with confidence and human confirmation."},
-{id:"studio",name:"Recipe Studio",subtitle:"Create & organise",icon:"✎",group:"Create",status:"planned",description:"Create, edit, import and organise recipes with provenance checks."},
-{id:"safety",name:"Food Safety",subtitle:"Allergens & storage",icon:"♡",group:"Wellbeing",status:"planned",description:"Evidence-backed allergen warnings, storage guidance and safety checks."},
-{id:"waste",name:"Food Waste",subtitle:"Use what you have",icon:"↻",group:"Wellbeing",status:"planned",description:"Manage leftovers, expiry reminders and waste insights."},
+{id:"grocery",name:"Grocery Manager",subtitle:"Lists & shopping",icon:"☷",group:"Manage",status:"active",description:"Build shopping lists, track prices and manage purchase history."},
+{id:"nutrition",name:"Nutrition",subtitle:"Understand your intake",icon:"◉",group:"Insights",status:"partial",description:"Evidence-backed nutrient tracking, comparisons and analytics."},
+{id:"budget",name:"Food Budget",subtitle:"Spend with a plan",icon:"৳",group:"Insights",status:"active",description:"Track food expenses, recipe costs and budget trends."},
+{id:"online-ai",name:"FOODWISE AI",subtitle:"Your food assistant",icon:"✳",group:"Intelligence",status:"active",description:"Online AI assistant with selectable providers and transparent answers."},
+{id:"camera",name:"Food Scanner",subtitle:"Recognise food",icon:"▧",group:"Intelligence",status:"partial",description:"Food image recognition with confidence and human confirmation."},
+{id:"studio",name:"Recipe Studio",subtitle:"Create & organise",icon:"✎",group:"Create",status:"active",description:"Create, edit, import and organise recipes with provenance checks."},
+{id:"safety",name:"Food Safety",subtitle:"Allergens & storage",icon:"♡",group:"Wellbeing",status:"partial",description:"Evidence-backed allergen warnings, storage guidance and safety checks."},
+{id:"waste",name:"Food Waste",subtitle:"Use what you have",icon:"↻",group:"Wellbeing",status:"partial",description:"Manage leftovers, expiry reminders and waste insights."},
 {id:"sync",name:"Cloud Sync",subtitle:"Your devices",icon:"☁",group:"Account",status:"planned",description:"Optional encrypted backup, sync and conflict resolution."},
 {id:"settings",name:"Settings",subtitle:"Make it yours",icon:"⚙",group:"Account",status:"active",description:"Theme, language, units, privacy and local data controls."}
 ];
@@ -60,7 +60,7 @@ function App(){
   <aside className={menuOpen?"sidebar open":"sidebar"}>
    <button className="brand" onClick={()=>choose("dashboard")} aria-label="FOODWISE home"><span className="brand-mark">f</span><span><b>FOODWISE</b><small>FOOD & NUTRITION</small></span></button>
    <div className="workspace-label">YOUR WORKSPACE</div>
-   <nav>{groups.map(group=>{const entries=modules.filter(m=>m.group===group);if(!entries.length)return null;return <div className="nav-group" key={group}><div className="nav-heading">{group}</div>{entries.map(m=><button key={m.id} className={"nav-link "+(active===m.id?"selected":"")} onClick={()=>choose(m.id)}><span className="nav-icon">{m.icon}</span><span>{m.name}</span>{m.status==="planned"&&<i className="nav-dot"/>}</button>)}</div>})}</nav>
+   <nav>{groups.map(group=>{const entries=modules.filter(m=>m.group===group);if(!entries.length)return null;return <div className="nav-group" key={group}><div className="nav-heading">{group}</div>{entries.map(m=><button key={m.id} className={"nav-link "+(active===m.id?"selected":"")} onClick={()=>choose(m.id)}><span className="nav-icon">{m.icon}</span><span>{m.name}</span>{m.status!=="active"&&<i className="nav-dot"/>}</button>)}</div>})}</nav>
    <div className="sidebar-bottom"><div className="local-card"><span className="local-icon">✓</span><div><b>Private by default</b><small>Your foods stay on this device</small></div></div><div className="profile-row"><div className="avatar">G</div><div><b>Guest workspace</b><small>No account required</small></div><span className="more">···</span></div></div>
   </aside>
   {menuOpen&&<button className="scrim" onClick={()=>setMenuOpen(false)} aria-label="Close menu"/>}
@@ -73,7 +73,7 @@ function App(){
   </main>
  </div>;
 }
-function ModuleCard({item,onClick}:{item:ModuleInfo;onClick:()=>void}){return <button className="module-card" onClick={onClick}><span className="module-icon">{item.icon}</span><span className="module-copy"><b>{item.name}</b><small>{item.subtitle}</small></span><span className={item.status==="active"?"status-live":"status-planned"}>{item.status==="active"?"Ready":"Planned"}</span><span className="card-arrow">↗</span></button>}
+function ModuleCard({item,onClick}:{item:ModuleInfo;onClick:()=>void}){return <button className="module-card" onClick={onClick}><span className="module-icon">{item.icon}</span><span className="module-copy"><b>{item.name}</b><small>{item.subtitle}</small></span><span className={item.status==="active"?"status-live":"status-planned"}>{item.status==="active"?"Ready":item.status==="partial"?"Partial":"Planned"}</span><span className="card-arrow">↗</span></button>}
 function Dashboard({items,food,setFood,addFood,removeFood,error,choose}:{items:FoodItem[];food:string;setFood:(v:string)=>void;addFood:(e?:React.FormEvent)=>void;removeFood:(id:string)=>void;error:string;choose:(id:string)=>void}){
  const date=new Intl.DateTimeFormat(undefined,{weekday:"long",month:"long",day:"numeric"}).format(new Date());
  return <><section className="welcome-row"><div><div className="eyebrow">{date.toUpperCase()}</div><h1>A healthier plate<br/><em>starts here.</em></h1><p>Your personal space to plan, understand and enjoy the food you eat.</p><button className="primary-button" onClick={()=>document.getElementById("add-food")?.focus()}>＋ Add a food</button></div><div className="hero-art" aria-hidden="true"><div className="plate"><div className="plate-inner"><span className="leaf leaf-one">✦</span><span className="leaf leaf-two">✿</span><span className="leaf leaf-three">❋</span><span className="plate-dot"/></div></div><span className="art-caption">EAT WELL · LIVE WISELY</span></div></section>
