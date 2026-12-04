@@ -3,6 +3,7 @@ import {createRoot} from "react-dom/client";
 import "./style.css";
 import {deleteFood,listFoods,saveFood} from "./storage";
 import type {FoodItem} from "./storage";
+import Pantry from "./Pantry";
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
@@ -15,7 +16,7 @@ const modules:ModuleInfo[]=[
 {id:"dashboard",name:"Overview",subtitle:"Your daily food snapshot",icon:"⌂",group:"Workspace",status:"active",description:"Your personal food and nutrition overview."},
 {id:"recipes",name:"Recipe Library",subtitle:"Cookbooks & trusted recipes",icon:"▤",group:"Discover",status:"planned",description:"A cookbook-first library with source, author, edition, page and usage-rights details."},
 {id:"meals",name:"Meal Planner",subtitle:"Plan your week",icon:"▦",group:"Plan",status:"planned",description:"Daily, weekly and monthly meal planning with portions and nutrition estimates."},
-{id:"pantry",name:"My Pantry",subtitle:"Ingredients & expiry",icon:"◫",group:"Manage",status:"planned",description:"Track ingredients, quantities, food states and expiry dates."},
+{id:"pantry",name:"My Pantry",subtitle:"Ingredients & expiry",icon:"◫",group:"Manage",status:"active",description:"Track ingredients, quantities, food states and expiry dates."},
 {id:"grocery",name:"Grocery Manager",subtitle:"Lists & shopping",icon:"☷",group:"Manage",status:"planned",description:"Build shopping lists, track prices and manage purchase history."},
 {id:"nutrition",name:"Nutrition",subtitle:"Understand your intake",icon:"◉",group:"Insights",status:"planned",description:"Evidence-backed nutrient tracking, comparisons and analytics."},
 {id:"budget",name:"Food Budget",subtitle:"Spend with a plan",icon:"৳",group:"Insights",status:"planned",description:"Track food expenses, recipe costs and budget trends."},
@@ -65,7 +66,7 @@ function App(){
   <main className="main-area">
    <header className="topbar"><div className="top-left"><button className="mobile-menu" onClick={()=>setMenuOpen(true)} aria-label="Open navigation" aria-expanded={menuOpen}>☰</button><div className="breadcrumb">Workspace <span>/</span> <b>{current.name}</b></div></div><div className="top-actions"><label className={"search-box "+(mobileSearchOpen?"is-open":"")}><span>⌕</span><input autoFocus={mobileSearchOpen} value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search modules..." aria-label="Search modules"/></label><button className="icon-button mobile-search-toggle" onClick={()=>setMobileSearchOpen(v=>!v)} aria-label={mobileSearchOpen?"Close search":"Open search"} aria-expanded={mobileSearchOpen}>⌕</button><button className="icon-button theme-toggle" onClick={()=>setTheme(effectiveTheme==="light"?"dark":"light")} aria-label="Toggle theme">{effectiveTheme==="light"?"☾":"☀"}</button><div className="top-avatar">G</div></div></header>
    <div className="page-content">
-    {query?<section className="search-results"><div className="eyebrow">MODULE SEARCH</div><h2>Find a workspace</h2><div className="module-grid">{filtered.map(m=><ModuleCard key={m.id} item={m} onClick={()=>choose(m.id)}/>)}</div>{!filtered.length&&<p className="muted">No modules match “{query}”.</p>}</section>:active==="dashboard"?<Dashboard items={items} food={food} setFood={setFood} addFood={addFood} removeFood={removeFood} error={error} choose={choose}/>:active==="settings"?<Settings theme={theme} setTheme={setTheme}/>:<ModulePage item={current} onBack={()=>choose("dashboard")}/>}
+    {query?<section className="search-results"><div className="eyebrow">MODULE SEARCH</div><h2>Find a workspace</h2><div className="module-grid">{filtered.map(m=><ModuleCard key={m.id} item={m} onClick={()=>choose(m.id)}/>)}</div>{!filtered.length&&<p className="muted">No modules match “{query}”.</p>}</section>:active==="dashboard"?<Dashboard items={items} food={food} setFood={setFood} addFood={addFood} removeFood={removeFood} error={error} choose={choose}/>:active==="settings"?<Settings theme={theme} setTheme={setTheme}/>:active==="pantry"?<Pantry/>:<ModulePage item={current} onBack={()=>choose("dashboard")}/>}
     <footer className="page-footer"><span>© 2026 FOODWISE</span><span>Guest mode · Local-first · Built for better food choices</span></footer>
    </div>
   </main>
