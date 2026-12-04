@@ -1,0 +1,44 @@
+name: FOODWISE browser end-to-end tests
+on:
+  push:
+    branches: [main]
+    paths:
+      - "web/**"
+      - ".github/workflows/web-e2e.yml"
+  pull_request:
+    paths:
+      - "web/**"
+      - ".github/workflows/web-e2e.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install web dependencies
+        run: npm install
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Build production website
+        run: npm run build
+      - name: Test real browser food workflows
+        run: npm run test:e2e
+      - name: Upload browser failure evidence
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: foodwise-playwright-failure
+          path: |
+            web/test-results/
+            web/playwright-report/
+          if-no-files-found: ignore
