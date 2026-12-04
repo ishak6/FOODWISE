@@ -37,12 +37,14 @@ test("saved recipe can be scheduled and pantry ingredient can be added to grocer
 
  await page.locator("nav").getByRole("button",{name:/Meal Planner/}).click();
  await page.getByLabel("Date").fill("2026-12-04");
+ await expect(page.getByLabel("Choose saved recipe (optional)")).toContainText("Simple Khichuri");
  await page.getByLabel("Choose saved recipe (optional)").selectOption({label:"Simple Khichuri"});
  await page.getByRole("button",{name:"Add to plan"}).click();
  await expect(page.getByText("2026-12-04 · Breakfast")).toBeVisible();
  await expect(page.getByText("Simple Khichuri",{exact:true})).toBeVisible();
 
  await page.locator("nav").getByRole("button",{name:/Grocery Manager/}).click();
+ await expect(page.getByLabel("Choose from your pantry (optional)")).toContainText("Lentils · 500 g");
  await page.getByLabel("Choose from your pantry (optional)").selectOption({label:"Lentils · 500 g"});
  await page.getByRole("button",{name:"Add to list"}).click();
  await expect(page.getByText("Lentils",{exact:true})).toBeVisible();
