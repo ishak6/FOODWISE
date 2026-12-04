@@ -37,6 +37,6 @@ jobs:
         with:
           name: foodwise-playwright-failure
           path: |
-            test-results/
-            playwright-report/
+            web/test-results/
+            web/playwright-report/
           if-no-files-found: ignore
